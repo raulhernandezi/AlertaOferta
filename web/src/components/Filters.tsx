@@ -11,6 +11,7 @@ function Campo({
   onCambio,
   tipo = 'text',
   placeholder,
+  normalizar = (v) => v,
 }: {
   id: string
   etiqueta: string
@@ -18,9 +19,12 @@ function Campo({
   onCambio: (v: string) => void
   tipo?: 'text' | 'number' | 'search'
   placeholder?: string
+  /** Forma en que `onCambio` acaba reflejándose en `valor` (p. ej. "0" -> ""). */
+  normalizar?: (v: string) => string
 }) {
   const [borrador, setBorrador] = useState(valor)
-  const ultimoEmitido = useRef(valor)
+  // `valor` que esperamos ver en el estado: evita pisar lo que el usuario está escribiendo.
+  const esperado = useRef(valor)
   const onCambioRef = useRef(onCambio)
   useEffect(() => {
     onCambioRef.current = onCambio
@@ -28,20 +32,22 @@ function Campo({
 
   // Cambios externos (limpiar filtros, navegar en el historial) actualizan el borrador.
   useEffect(() => {
-    if (valor !== ultimoEmitido.current) {
-      ultimoEmitido.current = valor
+    if (valor !== esperado.current) {
+      esperado.current = valor
       setBorrador(valor)
     }
   }, [valor])
 
+  // El texto tecleado se conserva tal cual ("0" no desaparece); solo se aplica el valor normalizado.
   useEffect(() => {
-    if (borrador === ultimoEmitido.current) return
+    const objetivo = normalizar(borrador)
+    if (objetivo === esperado.current) return
     const t = setTimeout(() => {
-      ultimoEmitido.current = borrador
+      esperado.current = objetivo
       onCambioRef.current(borrador)
     }, RETARDO_MS)
     return () => clearTimeout(t)
-  }, [borrador])
+  }, [borrador, normalizar])
 
   return (
     <div className="filtro">
@@ -65,6 +71,7 @@ const aNumero = (v: string): number | null => {
   return v.trim() === '' || !Number.isFinite(n) || n <= 0 ? null : n
 }
 const deNumero = (n: number | null) => (n == null ? '' : String(n))
+const normalizarNumero = (v: string) => deNumero(aNumero(v))
 
 interface Props {
   filtros: Filtros
@@ -148,6 +155,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total, errorT
           id="f-pmin"
           etiqueta="Precio mínimo (€)"
           tipo="number"
+          normalizar={normalizarNumero}
           valor={deNumero(f.precioMin)}
           onCambio={(v) => onCambio({ precioMin: aNumero(v) })}
         />
@@ -156,6 +164,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total, errorT
           id="f-pmax"
           etiqueta="Precio máximo (€)"
           tipo="number"
+          normalizar={normalizarNumero}
           valor={deNumero(f.precioMax)}
           onCambio={(v) => onCambio({ precioMax: aNumero(v) })}
         />
@@ -164,6 +173,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total, errorT
           id="f-desc"
           etiqueta="Descuento mínimo (%)"
           tipo="number"
+          normalizar={normalizarNumero}
           valor={deNumero(f.descuentoMin)}
           onCambio={(v) => onCambio({ descuentoMin: aNumero(v) })}
         />

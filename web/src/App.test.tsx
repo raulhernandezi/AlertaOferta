@@ -14,6 +14,8 @@ vi.mock('./components/ListingsList', () => ({
   },
 }))
 
+vi.mock('./components/ListingDetailHost', () => ({ default: () => null }))
+
 function montar() {
   return render(
     <UserProvider>

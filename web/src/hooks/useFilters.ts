@@ -18,7 +18,8 @@ export function useFilters() {
   const escribir = useCallback((filtros: Filtros, orden: Orden) => {
     const qs = fusionarEnQuery(window.location.search, filtros, orden)
     const url = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
-    window.history.replaceState(null, '', url)
+    // Se conserva `history.state` (AO-15 marca ahí que el detalle lo abrimos nosotros).
+    window.history.replaceState(window.history.state, '', url)
     setEstado({ filtros, orden })
   }, [])
 

@@ -121,3 +121,38 @@ def test_sync_normaliza_filas_antiguas(tmp_path, monkeypatch):
     assert runner.invoke(cli.app, ["sync"]).exit_code == 0
     fila = bodies[0][0]
     assert (fila["provincia"], fila["municipio"]) == ("05", "La Adrada")
+
+
+def _sync_con_csv(tmp_path, monkeypatch, contenido):
+    cfg = _cfg(tmp_path)
+    cfg.data_dir = tmp_path
+    if contenido is not None:
+        (tmp_path / "municipios.csv").write_text(contenido, encoding="utf-8")
+    st = Storage(cfg.db_path)
+    st.record(_lst("C1", municipio="LA ADRADA", provincia="Ávila"), "ok")
+    st.close()
+    bodies: list[list[dict]] = []
+
+    def handler(req):
+        bodies.append(json.loads(req.content))
+        return httpx.Response(201)
+
+    monkeypatch.setattr(cli, "load_config", lambda: cfg)
+    monkeypatch.setattr(cli, "_http_client", httpx.Client(transport=httpx.MockTransport(handler)))
+    return CliRunner(), bodies
+
+
+def test_sync_avisa_si_falta_municipios_csv_y_sigue(tmp_path, monkeypatch):
+    r, bodies = _sync_con_csv(tmp_path, monkeypatch, None)
+    res = r.invoke(cli.app, ["sync"])
+    assert res.exit_code == 0
+    assert "no existe" in res.output and "sin normalizar" in res.output
+    assert bodies[0][0]["provincia"] == "Ávila"
+
+
+def test_sync_avisa_si_municipios_csv_corrupto_y_sigue(tmp_path, monkeypatch):
+    r, bodies = _sync_con_csv(tmp_path, monkeypatch, "columna,rara\n1,2\n")
+    res = r.invoke(cli.app, ["sync"])
+    assert res.exit_code == 0
+    assert "corrupto" in res.output
+    assert len(bodies) == 1

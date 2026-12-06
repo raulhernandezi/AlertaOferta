@@ -1,6 +1,7 @@
 import municipiosJson from '../data/municipios.json'
 import {
   aplicarFiltroFavoritos,
+  type ConsultaFiltrable,
   SELECT_CON_FAVORITOS,
   type FiltroFavoritos,
 } from './favorites'
@@ -153,16 +154,6 @@ export function fusionarEnQuery(search: string, f: Filtros, orden: Orden): strin
   return p.toString()
 }
 
-/** Métodos de PostgREST que usamos; cada uno devuelve el mismo builder. */
-interface ConsultaFiltrable {
-  eq(columna: string, valor: string | boolean): this
-  neq(columna: string, valor: string): this
-  gte(columna: string, valor: number): this
-  lte(columna: string, valor: number): this
-  ilike(columna: string, patron: string): this
-  or(filtros: string): this
-}
-
 /** Quita caracteres con significado en patrones ilike y en la sintaxis de `.or()`. */
 function limpiarPatron(s: string): string {
   return s
@@ -179,7 +170,8 @@ export function nombreProvincia(valor: string | null): string | null {
 
 /** Aplica los filtros a una consulta de `listings`. Se ejecutan en Supabase, no en cliente. */
 export function aplicarFiltros<Q>(consulta: Q, f: Filtros, usuario = ''): Q {
-  // Q sin restricción: comprobar el builder de supabase-js contra la interfaz es demasiado profundo para tsc.
+  // Q sin restricción: comprobar el builder de supabase-js contra la interfaz da TS2589 (tipo
+  // demasiado profundo). Los dos únicos casts están aquí: entrada y salida.
   let q = consulta as unknown as ConsultaFiltrable
   if (f.tipo) q = q.eq('is_auction', f.tipo === 'subasta')
   if (f.fuente) q = q.eq('source', f.fuente)

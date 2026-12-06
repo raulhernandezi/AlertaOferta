@@ -81,10 +81,14 @@ export async function quitarFavorito(usuario: string, source: string, sourceId: 
   if (error) throw new Error(error.message)
 }
 
-/** Parte mínima de la consulta de PostgREST que necesita el filtro. */
+/** Parte mínima del builder de PostgREST que usan los filtros (única, compartida con `filters.ts`). */
 export interface ConsultaFiltrable {
-  eq(columna: string, valor: string): this
+  eq(columna: string, valor: string | boolean): this
   neq(columna: string, valor: string): this
+  gte(columna: string, valor: number): this
+  lte(columna: string, valor: number): this
+  ilike(columna: string, patron: string): this
+  or(filtros: string): this
 }
 
 /** Selección de `listings` que permite filtrar por favoritos (join interno con `favorites`). */
