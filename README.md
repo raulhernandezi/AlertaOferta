@@ -141,6 +141,13 @@ Permisos: `anon` solo lee `listings` (solo `status = 'ok'`); puede leer, crear y
 editar). Al no haber login, cualquiera con la anon key puede tocar favoritos y comentarios
 (decisión asumida: app privada).
 
+### Despliegue de la web en GitHub Pages
+
+El workflow `.github/workflows/pages.yml` publica `web/` en <https://raulhernandezi.github.io/AlertaOferta/>.
+Requiere los secrets `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` del repositorio (`gh secret set <nombre>`
+o *Settings → Secrets and variables → Actions*) y *Settings → Pages → Source: GitHub Actions*. Detalles en
+[`web/README.md`](web/README.md).
+
 ### Copia de seguridad de la base SQLite antigua
 
 Hasta la migración a Supabase el estado vivía en `data/pisos.db` (SQLite). Los 1.888 anuncios (1.845
