@@ -30,7 +30,7 @@ Si faltan las variables, la app muestra un error claro al arrancar.
 
 ## Despliegue en GitHub Pages
 
-Lo hace `.github/workflows/pages.yml` (push a `master` que toque `web/**`, o a mano desde Actions) con
+Lo hace `.github/workflows/pages.yml` (push a `master` que toque `web/**` o el propio workflow, o a mano con `workflow_dispatch` desde Actions) con
 `VITE_BASE=/AlertaOferta/`. Los secrets y la configuración de Pages están en el
 [README de la raíz](../README.md#5-despliegue-en-github-pages). La app no tiene router: el detalle y los filtros
 viajan en la query string (`?anuncio=`, `?fav=`...), así que funcionan bajo el subpath.

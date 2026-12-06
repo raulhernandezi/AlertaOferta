@@ -51,16 +51,19 @@ Requiere [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-cp .env.example .env   # y rellenar: Telegram (abajo) y Supabase (sección «Web»)
-uv run pisos test-notify
-uv run pisos run --dry-run -v   # prueba sin guardar ni enviar (nunca escribe en Supabase)
+cp .env.example .env   # rellena Telegram y Supabase en los pasos siguientes (las líneas SUPABASE_* vienen comentadas: descoméntalas)
 ```
 
-El estado del scraper (anuncios vistos, descartados y avisos enviados) vive en **Supabase**, así que antes
-del primer `pisos run` (sin `--dry-run`) hay que crear el proyecto y cargar el esquema: ver
-[Web](#web-scraper--supabase--frontend). Orden recomendado para montarlo todo desde cero:
-1) `uv sync` y Telegram; 2) proyecto Supabase y `supabase/schema.sql`; 3) `.env` del scraper y primer
-`pisos run`; 4) `web/.env` y desarrollo local; 5) secrets y despliegue en Pages.
+Orden para montarlo todo desde cero (cada paso solo necesita los anteriores):
+
+1. `uv sync` y `cp .env.example .env`.
+2. Telegram (abajo) y `uv run pisos test-notify`.
+3. Proyecto Supabase y `supabase/schema.sql`, y `SUPABASE_URL` / `SUPABASE_SERVICE_KEY` en `.env`: ver
+   [Web](#web-scraper--supabase--frontend). **`pisos run` (también con `--dry-run`) y `pisos list` ya
+   necesitan estas credenciales**: el estado del scraper vive en Supabase.
+4. Primera prueba: `uv run pisos run --dry-run -v` (no guarda ni envía nada; nunca escribe en Supabase) y
+   después `uv run pisos run`.
+5. `web/.env` y desarrollo local; secrets y despliegue en Pages.
 
 ### Telegram
 
@@ -167,6 +170,11 @@ VITE_SUPABASE_ANON_KEY=<clave anon / publishable>
 
 Si faltan las dos primeras, la app muestra un error claro al arrancar.
 
+**Rotación de claves.** Si rotas la clave anon/publishable: actualiza el secret `VITE_SUPABASE_ANON_KEY`
+(y relanza el workflow de Pages) **y** tu `web/.env` local. Si rotas la service key (Dashboard de Supabase →
+*Project Settings → API Keys*): actualiza `SUPABASE_SERVICE_KEY` en el `.env` del scraper y donde se ejecute el
+cron; nunca en GitHub Pages ni en `web/`.
+
 ### 3. Cargar datos
 
 ```bash
@@ -200,8 +208,8 @@ Más detalle (variables, identificación, estructura) en [`web/README.md`](web/R
 ### 5. Despliegue en GitHub Pages
 
 El workflow `.github/workflows/pages.yml` construye `web/` y lo publica en
-<https://raulhernandezi.github.io/AlertaOferta/> en cada push a `master` que toque `web/**`, y a mano desde
-*Actions → Run workflow*. Configuración, una sola vez:
+<https://raulhernandezi.github.io/AlertaOferta/> en cada push a `master` que toque `web/**` o el propio `pages.yml`, y a
+mano desde *Actions → Run workflow* (`workflow_dispatch`). Configuración, una sola vez:
 
 1. Secrets del repositorio (nunca en el código): `gh secret set VITE_SUPABASE_URL` y
    `gh secret set VITE_SUPABASE_ANON_KEY` (te pedirá el valor), o *Settings → Secrets and variables →
