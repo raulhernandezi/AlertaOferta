@@ -123,9 +123,9 @@ export default function CommentsThread({ source, sourceId }: { source: string; s
 
   return (
     <section className="comentarios" aria-labelledby={`comentarios-t-${sufijo}`}>
-      <h3 id={`comentarios-t-${sufijo}`}>
+      <h2 id={`comentarios-t-${sufijo}`}>
         Comentarios{!cargando && !errorCarga ? ` (${lista.length})` : ''}
-      </h3>
+      </h2>
 
       {cargando && <p role="status">Cargando comentarios…</p>}
       {errorCarga && (

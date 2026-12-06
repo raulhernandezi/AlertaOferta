@@ -32,7 +32,7 @@ Si faltan las variables, la app muestra un error claro al arrancar.
 
 Lo hace `.github/workflows/pages.yml` (push a `master` que toque `web/**` o el propio workflow, o a mano con `workflow_dispatch` desde Actions) con
 `VITE_BASE=/AlertaOferta/`. Los secrets y la configuración de Pages están en el
-[README de la raíz](../README.md#5-despliegue-en-github-pages). La app no tiene router: el detalle y los filtros
+[README de la raíz](../README.md#5-despliegue-en-github-pages). La app no tiene router: el detalle (una página completa, no un modal) y los filtros
 viajan en la query string (`?anuncio=`, `?fav=`...), así que funcionan bajo el subpath.
 
 ## Identificación
@@ -41,3 +41,10 @@ Sin login: al entrar se pide un nombre (1 a 50 caracteres, como el CHECK de `use
 `localStorage` (`pisos-baratos:user`). Se lee con el hook `useUser()` (`{ name, setName, clearName }`), disponible
 dentro de `<UserProvider>`. "Cambiar nombre" en la cabecera solo cambia la identidad local: lo guardado antes en la
 base (favoritos, comentarios) sigue asociado al nombre antiguo.
+
+## Diseño
+
+Mobile-first (breakpoints a 640, 1024 y 1440 px). Tokens de color y tipografía como variables CSS en `src/index.css`;
+fuentes autoalojadas con `@fontsource-variable` (Bricolage Grotesque para títulos y precios, Figtree para el texto).
+En escritorio el listado lleva un panel de filtros fijo a la izquierda; en móvil se despliega con el botón "Filtros".
+El detalle es una página (`?anuncio=<fuente>:<id>`): "Volver al listado" y el botón Atrás conservan filtros, scroll y foco.

@@ -19,7 +19,7 @@ interface Estado {
 }
 
 /**
- * Muestra el detalle cuando la URL lleva `?anuncio=<fuente>:<id>`.
+ * Muestra la página de detalle cuando la URL lleva `?anuncio=<fuente>:<id>`.
  * Se monta una sola vez en App; la tarjeta solo llama a `abrirDetalle`.
  */
 export default function ListingDetailHost() {
@@ -72,7 +72,7 @@ function Cargador({ clave: claveProp }: { clave: ClaveAnuncio }) {
       anuncio={estado.anuncio}
       cargando={estado.cargando}
       error={estado.error}
-      onCerrar={cerrarDetalle}
+      onVolver={cerrarDetalle}
       onReintentar={reintentar}
     >
       {estado.anuncio && (

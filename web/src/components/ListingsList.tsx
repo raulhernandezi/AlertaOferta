@@ -19,22 +19,35 @@ export default function ListingsList() {
   })
 
   return (
-    <section aria-label="Listado de anuncios">
-      <Filters filtros={filtros} onCambio={setFiltros} onLimpiar={limpiar} total={total} errorTotal={errorTotal} />
+    <section className="listado" aria-label="Listado de anuncios">
+      <div className="listado-lateral">
+        <Filters
+          filtros={filtros}
+          onCambio={setFiltros}
+          onLimpiar={limpiar}
+          total={total}
+          errorTotal={errorTotal}
+        />
+      </div>
+      <div className="listado-principal">
       <div className="barra-listado">
-        <label htmlFor="orden">Ordenar por</label>
-        <select id="orden" value={orden} onChange={(e) => setOrden(e.target.value as Orden)}>
-          {ORDENES.map((o) => (
-            <option key={o.valor} value={o.valor}>
-              {o.etiqueta}
-            </option>
-          ))}
-        </select>
+        <div className="barra-campo">
+          <label htmlFor="orden">Ordenar por</label>
+          <select id="orden" value={orden} onChange={(e) => setOrden(e.target.value as Orden)}>
+            {ORDENES.map((o) => (
+              <option key={o.valor} value={o.valor}>
+                {o.etiqueta}
+              </option>
+            ))}
+          </select>
+        </div>
         {favoritos && (
-          <FavoritesFilter
-            valor={filtros.favoritos}
-            onChange={(v) => setFiltros({ favoritos: v })}
-          />
+          <div className="barra-campo">
+            <FavoritesFilter
+              valor={filtros.favoritos}
+              onChange={(v) => setFiltros({ favoritos: v })}
+            />
+          </div>
         )}
       </div>
 
@@ -73,6 +86,7 @@ export default function ListingsList() {
           </button>
         </div>
       )}
+      </div>
     </section>
   )
 }

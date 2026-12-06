@@ -2,7 +2,6 @@ import { nombreProvincia } from '../lib/filters'
 import { formatEuros, formatNumero, formatPorcentaje } from '../lib/format'
 import type { Listing } from '../types'
 import { badgesDe } from '../lib/badges'
-import { urlSegura } from '../lib/detalleDatos'
 import { abrirDetalle, urlConAnuncio } from '../lib/detalle'
 import FavoriteButton from './FavoriteButton'
 import FavoritedBy from './FavoritedBy'
@@ -28,7 +27,7 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
           <FavoriteButton source={a.source} sourceId={a.source_id} />
         </div>
         {a.discount != null && a.discount > 0 && (
-          <span className="tarjeta-descuento">{formatPorcentaje(a.discount)} bajo mercado</span>
+          <span className="etiqueta-descuento tarjeta-descuento">{formatPorcentaje(a.discount)} bajo mercado</span>
         )}
       </div>
       <div className="tarjeta-cuerpo">
@@ -42,13 +41,17 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
           </ul>
         )}
         <h3>
-          {urlSegura(a.url) ? (
-            <a href={urlSegura(a.url)!}target="_blank" rel="noopener noreferrer">
-              {titulo}
-            </a>
-          ) : (
-            titulo
-          )}
+          <a
+            className="tarjeta-enlace"
+            href={urlConAnuncio(a)}
+            onClick={(e) => {
+              if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
+              e.preventDefault()
+              abrirDetalle(a)
+            }}
+          >
+            {titulo}
+          </a>
         </h3>
         <p className="meta">📍 {ubicacion}</p>
         <p className="precio">{precio != null ? formatEuros(precio) : 'Precio desconocido'}</p>
@@ -61,17 +64,6 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
             .filter(Boolean)
             .join(' · ') || 'Sin datos de superficie'}
         </p>
-        <a
-          className="boton tarjeta-detalle"
-          href={urlConAnuncio(a)}
-          onClick={(e) => {
-            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
-            e.preventDefault()
-            abrirDetalle(a)
-          }}
-        >
-          Ver detalle
-        </a>
         <FavoritedBy source={a.source} sourceId={a.source_id} />
         <CommentCount source={a.source} sourceId={a.source_id} />
       </div>
