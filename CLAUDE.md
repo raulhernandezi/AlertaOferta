@@ -101,6 +101,16 @@ local backup at `data/backup/pisos.db.pre-migracion` (ignored by VCS; don't dele
   - `market.py`: €/m² reference lookup order: manual `cp:<CP>` → manual `zona:<INE>:<text>` →
     manual INE code → MIVAU by INE → `prov:<code>` median (adds warning). Missing m² or reference never
     rejects a listing; it adds a warning.
+- **Auctions in non-auction sources** (`filters/auction.py`, AO-32): `Pipeline.prefilter` first calls
+  `auction.classify`, which marks a listing `is_auction` when title/description say "subasta", "cesión de remate"... (negations glued to the phrase like "sin subasta"/"fuera de subasta"/"no es subasta" are stripped, never
+  skipping arbitrary words; "adquirido en subasta" is ignored). It sets `auction_fields["via_portal"]=True` (+ `origen` when guessable) and a warning (price is the
+  portal's, no valor de subasta/cargas). From then on the auction rules apply (`subastas.valor_max`, descuento not
+  enforced) and `format.py` words the line as "según el anuncio". Persisted via existing columns (`is_auction`,
+  `origen`, `auction_fields`), no schema change. Already-stored listings are skipped by "touch & skip", so
+  `pisos run --reevaluar [--dry-run] [-s src]` (`runner.reevaluar`) re-evaluates stored rows not yet marked as auction
+  whose text matches, without scraping; it only notifies never-notified listings previously discarded for price whose stored text is complete (not the
+  card's "..." snippet); other discarded→ok ones (e.g. discarded for occupancy) are saved as ok but flagged
+  "SIN AVISAR" in the output for manual review. Existing warnings are kept.
 - **Auction pricing**: effective price = valor de subasta + `cargas` (debts the buyer inherits), compared to
   `subastas.valor_max`, not `precio_max`. `descuento_min` is not enforced on auctions by default
   (`subastas.aplicar_descuento_min`) because judicial valor de subasta ≈ tasación.

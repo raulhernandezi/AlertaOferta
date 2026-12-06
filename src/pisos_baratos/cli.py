@@ -12,6 +12,7 @@ from .config import load_config
 from .models import Listing
 from .notify.format import format_listing
 from .notify.telegram import Telegram
+from .runner import reevaluar as reevaluar_once
 from .runner import run as run_once
 from .supabase_storage import SupabaseStorage
 from .sync import SyncError
@@ -90,6 +91,14 @@ def run(
         ),
     ] = False,
     verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Muestra los descartes")] = False,
+    reevaluar: Annotated[
+        bool,
+        typer.Option(
+            "--reevaluar",
+            help="No rastrea: re-evalúa lo guardado cuyo texto indica subasta. "
+            "Solo avisa de lo descartado antes por precio con texto completo",
+        ),
+    ] = False,
 ) -> None:
     """Rastrea las fuentes activas y avisa de los pisos nuevos que cumplen los criterios."""
     logging.basicConfig(
@@ -117,15 +126,22 @@ def run(
             lock.close()
         raise
     try:
-        stats = run_once(
-            cfg,
-            storage,
-            send=tg.send if tg else None,
-            only=source,
-            dry_run=dry_run,
-            cache=cache,
-            on_reject=on_reject,
-        )
+        if reevaluar:
+            stats = reevaluar_once(
+                cfg, storage, send=tg.send if tg else None, only=source, dry_run=dry_run
+            )
+            for linea in stats.reclasificados:
+                typer.echo(f"  ↻ {linea}")
+        else:
+            stats = run_once(
+                cfg,
+                storage,
+                send=tg.send if tg else None,
+                only=source,
+                dry_run=dry_run,
+                cache=cache,
+                on_reject=on_reject,
+            )
     finally:
         try:
             storage.close()
@@ -138,10 +154,17 @@ def run(
     for listing in stats.aceptados:
         if dry_run or verbose:
             typer.echo("\n" + format_listing(listing, cfg))
-    typer.echo(
-        f"\nVistos: {stats.vistos} · fichas descargadas: {stats.fichas} · "
-        f"aceptados: {len(stats.aceptados)} · notificados: {stats.notificados}"
-    )
+    if reevaluar:
+        typer.echo(
+            f"\nRe-evaluados: {stats.vistos} · reclasificados: {len(stats.reclasificados)} · "
+            f"{'se avisaría de' if dry_run else 'notificados:'} "
+            f"{len(stats.aceptados) if dry_run else stats.notificados}"
+        )
+    else:
+        typer.echo(
+            f"\nVistos: {stats.vistos} · fichas descargadas: {stats.fichas} · "
+            f"aceptados: {len(stats.aceptados)} · notificados: {stats.notificados}"
+        )
     if stats.descartados:
         resumen = ", ".join(
             f"{k}: {v}" for k, v in sorted(stats.descartados.items(), key=lambda x: -x[1])

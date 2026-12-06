@@ -1,4 +1,4 @@
-"""Orden de filtros: precio → tipo → zona → ocupación → descuento.
+"""Orden de filtros (tras detectar subastas en el texto): precio → tipo → zona → ocupación → descuento.
 
 `prefilter` solo mira lo que se conoce en el listado (los campos None se ignoran) y sirve
 para no descargar fichas que ya sabemos que no interesan. `evaluate` decide con la ficha.
@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from ..config import Config
 from ..models import Listing
 from ..text import fmt_eur, norm
-from . import occupancy
+from . import auction, occupancy
 from .geo import Geo
 from .market import Market
 
@@ -79,6 +79,8 @@ class Pipeline:
         return Decision(False, r.excluded, "ocupacion") if r.excluded else OK
 
     def prefilter(self, listing: Listing) -> Decision:
+        # Antes que nada: un anuncio de portal que es una subasta usa las reglas de subasta.
+        auction.classify(listing)
         for check in (self._check_price, self._check_type, self._check_geo, self._check_text):
             d = check(listing)
             if not d.ok:
