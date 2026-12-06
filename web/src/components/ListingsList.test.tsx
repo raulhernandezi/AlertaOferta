@@ -184,15 +184,15 @@ describe('ListingsList', () => {
     const user = userEvent.setup()
     render(<ListingsList />)
     await screen.findByTestId('tarjeta')
-    await user.type(screen.getByLabelText('Municipio'), 'Getafe')
+    await user.type(screen.getByLabelText('Buscar texto'), 'garaje')
     expect(fetchListings).not.toHaveBeenCalledWith(
-      expect.objectContaining({ filtros: expect.objectContaining({ municipio: 'Getafe' }) }),
+      expect.objectContaining({ filtros: expect.objectContaining({ texto: 'garaje' }) }),
     )
-    await waitFor(() => expect(window.location.search).toBe('?municipio=Getafe'))
+    await waitFor(() => expect(window.location.search).toBe('?q=garaje'))
 
     await user.click(screen.getByRole('button', { name: /Limpiar filtros/ }))
     expect(window.location.search).toBe('')
-    expect((screen.getByLabelText('Municipio') as HTMLInputElement).value).toBe('')
+    expect((screen.getByLabelText('Buscar texto') as HTMLInputElement).value).toBe('')
   })
 
   it('descarta la respuesta obsoleta de filtros anteriores', async () => {
@@ -208,5 +208,61 @@ describe('ListingsList', () => {
     await Promise.resolve()
     expect(screen.queryByText('Piso 1')).toBeNull()
     expect(screen.getByText('Piso 2')).toBeTruthy()
+  })
+
+  it('provincia y municipio son desplegables dependientes que guardan código y nombre', async () => {
+    fetchListings.mockResolvedValue([anuncio(1)])
+    const user = userEvent.setup()
+    render(<ListingsList />)
+    await screen.findByTestId('tarjeta')
+    const municipio = screen.getByLabelText('Municipio') as HTMLSelectElement
+    expect(municipio.disabled).toBe(true)
+    await user.selectOptions(screen.getByLabelText('Provincia'), 'Ávila')
+    expect(municipio.disabled).toBe(false)
+    await user.selectOptions(municipio, 'La Adrada')
+    await waitFor(() =>
+      expect(fetchListings).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          filtros: expect.objectContaining({ provincia: '05', municipio: 'La Adrada' }),
+        }),
+      ),
+    )
+    expect(new URLSearchParams(window.location.search).get('provincia')).toBe('05')
+    // Cambiar de provincia vacía el municipio.
+    await user.selectOptions(screen.getByLabelText('Provincia'), 'Madrid')
+    expect(municipio.value).toBe('')
+  })
+
+  it('conserva los parámetros ajenos de la URL al cambiar un filtro', async () => {
+    window.history.replaceState(null, '', '/?anuncio=boe:1#x')
+    fetchListings.mockResolvedValue([anuncio(1)])
+    const user = userEvent.setup()
+    render(<ListingsList />)
+    await screen.findByTestId('tarjeta')
+    await user.selectOptions(screen.getByLabelText('Tipo'), 'venta')
+    expect(new URLSearchParams(window.location.search).get('anuncio')).toBe('boe:1')
+    expect(window.location.search).toContain('tipo=venta')
+    expect(window.location.hash).toBe('#x')
+  })
+
+  it('"Limpiar filtros" cancela el texto pendiente de aplicar', async () => {
+    fetchListings.mockResolvedValue([anuncio(1)])
+    const user = userEvent.setup()
+    render(<ListingsList />)
+    await screen.findByTestId('tarjeta')
+    await user.selectOptions(screen.getByLabelText('Tipo'), 'venta')
+    await user.type(screen.getByLabelText('Buscar texto'), 'garaje')
+    await user.click(screen.getByRole('button', { name: /Limpiar filtros/ }))
+    await new Promise((r) => setTimeout(r, 600))
+    expect(window.location.search).toBe('')
+    expect((screen.getByLabelText('Buscar texto') as HTMLInputElement).value).toBe('')
+  })
+
+  it('si falla el recuento lo indica en vez de quedarse contando', async () => {
+    countListings.mockRejectedValue(new Error('sin red'))
+    fetchListings.mockResolvedValue([anuncio(1)])
+    render(<ListingsList />)
+    expect(await screen.findByText('No se pudo contar los resultados')).toBeTruthy()
+    expect(await screen.findByTestId('tarjeta')).toBeTruthy()
   })
 })

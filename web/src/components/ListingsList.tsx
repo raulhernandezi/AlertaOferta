@@ -1,21 +1,26 @@
+import { useFavorites } from '../hooks/useFavorites'
 import { useFilters } from '../hooks/useFilters'
 import { useListings } from '../hooks/useListings'
 import { useTotal } from '../hooks/useTotal'
 import { ORDENES, type Orden } from '../lib/listings'
 import Filters from './Filters'
+import FavoritesFilter from './FavoritesFilter'
 import ListingCard from './ListingCard'
 
 export default function ListingsList() {
   const { filtros, orden, setFiltros, setOrden, limpiar } = useFilters()
-  const total = useTotal(filtros)
+  const favoritos = useFavorites()
+  const usuario = favoritos?.usuario
+  const { total, error: errorTotal } = useTotal(filtros, usuario)
   const { anuncios, cargando, cargandoMas, error, hayMas, cargarMas, reintentar } = useListings({
     orden,
     filtros,
+    usuario,
   })
 
   return (
     <section aria-label="Listado de anuncios">
-      <Filters filtros={filtros} onCambio={setFiltros} onLimpiar={limpiar} total={total} />
+      <Filters filtros={filtros} onCambio={setFiltros} onLimpiar={limpiar} total={total} errorTotal={errorTotal} />
       <div className="barra-listado">
         <label htmlFor="orden">Ordenar por</label>
         <select id="orden" value={orden} onChange={(e) => setOrden(e.target.value as Orden)}>
@@ -25,6 +30,12 @@ export default function ListingsList() {
             </option>
           ))}
         </select>
+        {favoritos && (
+          <FavoritesFilter
+            valor={filtros.favoritos}
+            onChange={(v) => setFiltros({ favoritos: v })}
+          />
+        )}
       </div>
 
       {cargando && <p className="aviso">Cargando anuncios…</p>}

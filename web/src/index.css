@@ -286,3 +286,40 @@ body {
   font-weight: 600;
 }
 /* ===== fin AO-14 ===== */
+
+/* --- Favoritos (AO-16) --- */
+.favorito-posicion {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+.favorito-boton {
+  font-size: 1.4rem;
+  line-height: 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #6b7280;
+  cursor: pointer;
+}
+.favorito-boton.favorito-activo {
+  color: #dc2626;
+}
+.favorito-error {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: #fee2e2;
+  color: #991b1b;
+}
+.favorito-quien {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: #991b1b;
+}

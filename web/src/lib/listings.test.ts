@@ -4,7 +4,7 @@ const consulta = vi.hoisted(() => {
   const llamadas: [string, unknown[]][] = []
   const resultado = { data: [] as unknown[], error: null as { message: string } | null }
   const builder: Record<string, unknown> = {}
-  for (const m of ['select', 'order', 'range', 'eq', 'gte', 'lte', 'ilike', 'or']) {
+  for (const m of ['select', 'order', 'range', 'eq', 'neq', 'gte', 'lte', 'ilike', 'or']) {
     builder[m] = (...args: unknown[]) => {
       llamadas.push([m, args])
       return m === 'range' ? Promise.resolve(resultado) : builder
@@ -61,7 +61,7 @@ describe('fetchListings', () => {
       filtros: {
         ...FILTROS_VACIOS,
         tipo: 'subasta',
-        provincia: 'Madrid',
+        provincia: '28',
         precioMax: 90000,
         descuentoMin: 20,
         habitaciones: 3,
@@ -73,7 +73,7 @@ describe('fetchListings', () => {
     expect(consulta.llamadas).toEqual(
       expect.arrayContaining([
         ['eq', ['is_auction', true]],
-        ['ilike', ['provincia', '%Madrid%']],
+        ['eq', ['provincia', '28']],
         ['lte', ['effective_price', 90000]],
         ['gte', ['discount', 0.2]],
         ['gte', ['rooms', 3]],
@@ -89,6 +89,11 @@ describe('countListings', () => {
     expect(total).toBe(42)
     expect(consulta.llamadas[0]).toEqual(['select', ['*', { count: 'exact', head: true }]])
     expect(consulta.llamadas).toContainEqual(['eq', ['source', 'boe']])
+  })
+
+  it('con texto usa un recuento estimado (planned) en vez de exact', async () => {
+    await countListings({ ...FILTROS_VACIOS, texto: 'reformar' })
+    expect(consulta.llamadas[0]).toEqual(['select', ['*', { count: 'planned', head: true }]])
   })
 
   it('lanza un error con el mensaje de Supabase', async () => {

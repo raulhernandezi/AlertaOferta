@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { contarActivos, FUENTES, type Filtros, type Tipo } from '../lib/filters'
+import { contarActivos, FUENTES, PROVINCIAS, type Filtros, type Tipo } from '../lib/filters'
 
 const RETARDO_MS = 400
 
@@ -71,10 +71,15 @@ interface Props {
   onLimpiar: () => void
   /** Total de resultados (null mientras se calcula o si falla). */
   total: number | null
+  /** El recuento falló (la lista puede seguir funcionando). */
+  errorTotal?: boolean
 }
 
-export default function Filters({ filtros: f, onCambio, onLimpiar, total }: Props) {
+export default function Filters({ filtros: f, onCambio, onLimpiar, total, errorTotal }: Props) {
+  // Cambiar `generacion` remonta los campos y descarta cualquier borrador pendiente.
+  const [generacion, setGeneracion] = useState(0)
   const activos = contarActivos(f)
+  const provincia = PROVINCIAS.find((p) => p.codigo === f.provincia)
   return (
     <form className="filtros" aria-label="Filtros" onSubmit={(e) => e.preventDefault()}>
       <div className="filtros-rejilla">
@@ -105,19 +110,40 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total }: Prop
             ))}
           </select>
         </div>
+        <div className="filtro">
+          <label htmlFor="f-provincia">Provincia</label>
+          <select
+            id="f-provincia"
+            value={f.provincia}
+            // Al cambiar de provincia el municipio deja de ser válido.
+            onChange={(e) => onCambio({ provincia: e.target.value, municipio: '' })}
+          >
+            <option value="">Todas</option>
+            {PROVINCIAS.map((p) => (
+              <option key={p.codigo} value={p.codigo}>
+                {p.nombre}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="filtro">
+          <label htmlFor="f-municipio">Municipio</label>
+          <select
+            id="f-municipio"
+            value={f.municipio}
+            disabled={!provincia}
+            onChange={(e) => onCambio({ municipio: e.target.value })}
+          >
+            <option value="">Todos</option>
+            {provincia?.municipios.map((m) => (
+              <option key={m} value={m}>
+                {m}
+              </option>
+            ))}
+          </select>
+        </div>
         <Campo
-          id="f-provincia"
-          etiqueta="Provincia"
-          valor={f.provincia}
-          onCambio={(v) => onCambio({ provincia: v })}
-        />
-        <Campo
-          id="f-municipio"
-          etiqueta="Municipio"
-          valor={f.municipio}
-          onCambio={(v) => onCambio({ municipio: v })}
-        />
-        <Campo
+          key={`${generacion}`}
           id="f-pmin"
           etiqueta="Precio mínimo (€)"
           tipo="number"
@@ -125,6 +151,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total }: Prop
           onCambio={(v) => onCambio({ precioMin: aNumero(v) })}
         />
         <Campo
+          key={`${generacion}`}
           id="f-pmax"
           etiqueta="Precio máximo (€)"
           tipo="number"
@@ -132,6 +159,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total }: Prop
           onCambio={(v) => onCambio({ precioMax: aNumero(v) })}
         />
         <Campo
+          key={`${generacion}`}
           id="f-desc"
           etiqueta="Descuento mínimo (%)"
           tipo="number"
@@ -154,6 +182,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total }: Prop
           </select>
         </div>
         <Campo
+          key={`${generacion}`}
           id="f-texto"
           etiqueta="Buscar texto"
           tipo="search"
@@ -174,15 +203,21 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total }: Prop
       </div>
       <div className="filtros-pie">
         <span role="status" className="filtros-total">
-          {total == null
-            ? 'Contando resultados…'
-            : `${total} ${total === 1 ? 'resultado' : 'resultados'}`}
+          {errorTotal
+            ? 'No se pudo contar los resultados'
+            : total == null
+              ? 'Contando resultados…'
+              : // Con texto el recuento es una estimación del planificador (ver countListings).
+                `${f.texto.trim() ? '≈ ' : ''}${total} ${total === 1 ? 'resultado' : 'resultados'}`}
         </span>
         <button
           type="button"
           className="boton boton-secundario"
           disabled={activos === 0}
-          onClick={onLimpiar}
+          onClick={() => {
+            onLimpiar()
+            setGeneracion((g) => g + 1)
+          }}
         >
           Limpiar filtros{activos > 0 ? ` (${activos})` : ''}
         </button>

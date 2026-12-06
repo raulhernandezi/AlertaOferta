@@ -5,6 +5,7 @@ import App from './App'
 import { UserProvider } from './context/UserContext'
 import { CLAVE_USUARIO } from './lib/user'
 
+vi.mock('./lib/supabase', () => ({ supabase: {} }))
 const montaListings = vi.hoisted(() => vi.fn())
 vi.mock('./components/ListingsList', () => ({
   default: () => {

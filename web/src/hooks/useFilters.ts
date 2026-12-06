@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { FILTROS_VACIOS, parseFiltros, serializarFiltros, type Filtros } from '../lib/filters'
+import { FILTROS_VACIOS, fusionarEnQuery, parseFiltros, type Filtros } from '../lib/filters'
 import type { Orden } from '../lib/listings'
 
 /**
@@ -16,7 +16,7 @@ export function useFilters() {
   }, [])
 
   const escribir = useCallback((filtros: Filtros, orden: Orden) => {
-    const qs = serializarFiltros(filtros, orden)
+    const qs = fusionarEnQuery(window.location.search, filtros, orden)
     const url = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
     window.history.replaceState(null, '', url)
     setEstado({ filtros, orden })

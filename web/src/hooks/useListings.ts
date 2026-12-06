@@ -22,29 +22,33 @@ const INICIAL: EstadoListado = {
 }
 
 /**
- * Carga paginada de anuncios. Al cambiar `orden` o `filtros` (por identidad: memoizarlos)
- * se reinicia desde la primera página y se descartan las respuestas pendientes.
+ * Carga paginada de anuncios. Al cambiar `orden`, `filtros` (por identidad: memoizarlos) o
+ * `usuario` se reinicia desde la primera página y se descartan las respuestas pendientes.
  */
 export function useListings({
   orden,
   filtros,
+  usuario = '',
   tamano = TAMANO_PAGINA,
 }: {
   orden: Orden
   filtros?: Filtros
+  usuario?: string
   tamano?: number
 }) {
   const [estado, setEstado] = useState<EstadoListado>(INICIAL)
-  const [ordenActual, setOrdenActual] = useState(orden)
-  const [filtrosActuales, setFiltrosActuales] = useState(filtros)
+  const [consultaActual, setConsultaActual] = useState({ orden, filtros, usuario })
   const pagina = useRef(0)
   // Identifica la petición vigente para descartar respuestas de órdenes anteriores.
   const peticion = useRef(0)
 
   // Al cambiar el orden se vacía el listado durante el render (sin efecto intermedio).
-  if (orden !== ordenActual || filtros !== filtrosActuales) {
-    setOrdenActual(orden)
-    setFiltrosActuales(filtros)
+  if (
+    orden !== consultaActual.orden ||
+    filtros !== consultaActual.filtros ||
+    usuario !== consultaActual.usuario
+  ) {
+    setConsultaActual({ orden, filtros, usuario })
     setEstado(INICIAL)
   }
 
@@ -53,7 +57,7 @@ export function useListings({
     async (n: number, reiniciar: boolean) => {
       const id = ++peticion.current
       try {
-        const nuevos = await fetchListings({ orden, filtros, pagina: n, tamano })
+        const nuevos = await fetchListings({ orden, filtros, usuario, pagina: n, tamano })
         if (id !== peticion.current) return
         pagina.current = n
         setEstado((e) => ({
@@ -69,7 +73,7 @@ export function useListings({
         setEstado((s) => ({ ...s, cargando: false, cargandoMas: false, error: mensaje }))
       }
     },
-    [orden, filtros, tamano],
+    [orden, filtros, usuario, tamano],
   )
 
   useEffect(() => {

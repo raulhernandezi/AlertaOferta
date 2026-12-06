@@ -1,6 +1,8 @@
 import { formatEuros, formatNumero, formatPorcentaje } from '../lib/format'
 import type { Listing } from '../types'
 import { badgesDe } from '../lib/badges'
+import FavoriteButton from './FavoriteButton'
+import FavoritedBy from './FavoritedBy'
 
 export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
   const precio = a.effective_price ?? a.price
@@ -18,6 +20,9 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
             Sin foto
           </div>
         )}
+        <div className="favorito-posicion">
+          <FavoriteButton source={a.source} sourceId={a.source_id} />
+        </div>
         {a.discount != null && a.discount > 0 && (
           <span className="tarjeta-descuento">{formatPorcentaje(a.discount)} bajo mercado</span>
         )}
@@ -52,6 +57,7 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
             .filter(Boolean)
             .join(' · ') || 'Sin datos de superficie'}
         </p>
+        <FavoritedBy source={a.source} sourceId={a.source_id} />
       </div>
     </li>
   )

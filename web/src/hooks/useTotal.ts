@@ -2,25 +2,37 @@ import { useEffect, useState } from 'react'
 import { countListings } from '../lib/listings'
 import type { Filtros } from '../lib/filters'
 
-/** Número total de resultados para los filtros; null mientras carga o si la consulta falla. */
-export function useTotal(filtros: Filtros): number | null {
-  const [resultado, setResultado] = useState<{ filtros: Filtros; total: number } | null>(null)
+export interface EstadoTotal {
+  /** Número de resultados; null mientras se calcula o si falló. */
+  total: number | null
+  /** La consulta de recuento falló para los filtros actuales. */
+  error: boolean
+}
+
+/** Número total de resultados para los filtros. */
+export function useTotal(filtros: Filtros, usuario = ''): EstadoTotal {
+  const [resultado, setResultado] = useState<{
+    filtros: Filtros
+    usuario: string
+    total: number | null
+  } | null>(null)
 
   useEffect(() => {
     let vigente = true
-    countListings(filtros).then(
+    countListings(filtros, usuario).then(
       (total) => {
-        if (vigente) setResultado({ filtros, total })
+        if (vigente) setResultado({ filtros, usuario, total })
       },
       () => {
-        if (vigente) setResultado(null)
+        if (vigente) setResultado({ filtros, usuario, total: null })
       },
     )
     // Una respuesta de filtros anteriores nunca se muestra para los actuales.
     return () => {
       vigente = false
     }
-  }, [filtros])
+  }, [filtros, usuario])
 
-  return resultado?.filtros === filtros ? resultado.total : null
+  const actual = resultado?.filtros === filtros && resultado.usuario === usuario ? resultado : null
+  return { total: actual?.total ?? null, error: actual != null && actual.total == null }
 }
