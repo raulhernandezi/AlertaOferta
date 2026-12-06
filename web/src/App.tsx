@@ -21,12 +21,15 @@ export default function App() {
   const [cambiando, setCambiando] = useState(false)
   // Al cambiar de nombre la app queda montada (oculta) para no perder lo cargado ni el scroll.
   const scrollGuardado = useRef<number | null>(null)
+  const botonCambiar = useRef<HTMLButtonElement>(null)
   const cambiar = () => {
     scrollGuardado.current = window.scrollY
     setCambiando(true)
   }
   useLayoutEffect(() => {
     if (!cambiando && scrollGuardado.current !== null) {
+      // Al cerrar el selector el foco vuelve al botón que lo abrió.
+      botonCambiar.current?.focus({ preventScroll: true })
       window.scrollTo(0, scrollGuardado.current)
       scrollGuardado.current = null
     }
@@ -53,8 +56,13 @@ export default function App() {
           <Marca />
           <div className="usuario">
             <span className="usuario-nombre">Hola, {name}</span>
-            <button type="button" className="boton boton-cabecera" onClick={cambiar}>
-              Cambiar nombre
+            <button
+              ref={botonCambiar}
+              type="button"
+              className="boton boton-cabecera"
+              onClick={cambiar}
+            >
+              Cambiar usuario
             </button>
           </div>
         </div>

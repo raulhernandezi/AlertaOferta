@@ -123,10 +123,13 @@ scraper (service key) ──▶ Supabase Postgres ◀── web/ (anon key) ─�
 
 - **Schema** (`supabase/schema.sql`, idempotent, applied by hand in the Supabase SQL Editor): `listings`
   (PK `source, source_id`; scraper state too: `status` ok|descartado, `reason`, `notified_at`,
-  `last_notified_price`), `favorites` and `comments` (FK to `listings`, `user_name` 1-50 chars).
+  `last_notified_price`), `favorites` and `comments` (FK to `listings`; `user_name` 1-50 chars and FK to
+  `usuarios.nombre`, `ON UPDATE CASCADE ON DELETE RESTRICT`, created `NOT VALID` so pre-existing rows don't block
+  the migration), `usuarios` (closed list of users, AO-30; new users are added by SQL only).
   RLS: `anon` reads only `listings` with `status = 'ok'`; may select/insert/delete (no update) `favorites` and
-  `comments` only for `ok` listings. `service_role` bypasses RLS. There is no login: `user_name` only identifies
-  (kept in `localStorage`), so anyone with the anon key can delete any comment (known, accepted limitation).
+  `comments` only for `ok` listings; may only select `usuarios`. `service_role` bypasses RLS. There is no login:
+  the user picked from `usuarios` (kept in `localStorage`) only identifies, so anyone with the anon key can
+  delete any comment (known, accepted limitation).
   A new persisted `Listing` field needs a column in `schema.sql` **and** in `listing_to_row` (PostgREST rejects
   unknown columns).
 - **Stack**: React 19 + TypeScript + Vite, `@supabase/supabase-js`, oxlint, Vitest + Testing Library (jsdom,
@@ -145,8 +148,9 @@ scraper (service key) ──▶ Supabase Postgres ◀── web/ (anon key) ─�
   "Volver al listado" = `cerrarDetalle` (history.back when we pushed the entry, else drops the param), so filters in
   the URL and the browser Back button keep working; `useListings` paginates (`TAMANO_PAGINA`); `FavoritesProvider` loads all
   favorites once with optimistic add/remove (mounted with `key={user}`); `CommentsProvider` loads comment counts
-  once, `CommentsThread` handles the per-listing thread; `UserProvider`/`useUser` hold the name (`NamePrompt`
-  gates the app until set). New filters: add to `Filtros`/`FILTROS_VACIOS`, parse/serialize, apply in
+  once, `CommentsThread` handles the per-listing thread; `UserProvider`/`useUser` load `usuarios` and hold the
+  name (`NamePrompt` is a radio list; the app is gated until a name present in `usuarios` is chosen, a stale
+  `localStorage` name is ignored). New filters: add to `Filtros`/`FILTROS_VACIOS`, parse/serialize, apply in
   `aplicarFiltros`.
 - **CI** (`.github/workflows/ci.yml`, push to master + PRs, no secrets): Python job (`uv sync --locked`, pytest,
   `ruff check`, `ruff format --check`) and web job (`npm ci`, lint, test, build). **Pages**

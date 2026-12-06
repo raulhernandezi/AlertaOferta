@@ -6,6 +6,8 @@ import { UserProvider } from './context/UserContext'
 import { CLAVE_USUARIO } from './lib/user'
 
 vi.mock('./lib/supabase', () => ({ supabase: {} }))
+const fetchUsuarios = vi.hoisted(() => vi.fn())
+vi.mock('./lib/usuarios', () => ({ fetchUsuarios }))
 const montaListings = vi.hoisted(() => vi.fn())
 vi.mock('./components/ListingsList', () => ({
   default: () => {
@@ -27,6 +29,8 @@ function montar() {
 beforeEach(() => {
   localStorage.clear()
   montaListings.mockClear()
+  fetchUsuarios.mockReset()
+  fetchUsuarios.mockResolvedValue(['Jose', 'Puga', 'Raúl H', 'Raúl J'])
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
 })
 afterEach(() => {
@@ -34,80 +38,114 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('identificación por nombre', () => {
-  it('sin nombre no se entra a la app', () => {
+describe('identificación por lista cerrada de usuarios', () => {
+  it('sin usuario no se entra a la app y se ofrecen los de la tabla', async () => {
     montar()
-    expect(screen.getByLabelText('Tu nombre')).toBeTruthy()
+    expect(await screen.findByRole('radio', { name: 'Jose' })).toBeTruthy()
+    expect(screen.getAllByRole('radio').map((r) => (r as HTMLInputElement).value)).toEqual([
+      'Jose',
+      'Puga',
+      'Raúl H',
+      'Raúl J',
+    ])
     expect(screen.queryByText('listado')).toBeNull()
     expect(montaListings).not.toHaveBeenCalled()
   })
 
-  it('Enter envía, normaliza el nombre y persiste al recargar', async () => {
+  it('no hay campo de texto libre y sin elegir no se entra', async () => {
+    const user = userEvent.setup()
+    montar()
+    await screen.findByRole('radio', { name: 'Jose' })
+    expect(screen.queryByRole('textbox')).toBeNull()
+    await user.click(screen.getByRole('button', { name: 'Entrar' }))
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Elige un usuario/)
+    expect(localStorage.getItem(CLAVE_USUARIO)).toBeNull()
+    expect(montaListings).not.toHaveBeenCalled()
+  })
+
+  it('elegir un usuario entra, persiste y sobrevive a recargar', async () => {
     const user = userEvent.setup()
     const { unmount } = montar()
-    await user.type(screen.getByLabelText('Tu nombre'), '  Raúl   H  {Enter}')
+    await user.click(await screen.findByRole('radio', { name: 'Raúl H' }))
+    await user.click(screen.getByRole('button', { name: 'Entrar' }))
     expect(screen.getByText('Hola, Raúl H')).toBeTruthy()
     expect(screen.getByText('listado')).toBeTruthy()
     expect(localStorage.getItem(CLAVE_USUARIO)).toBe('Raúl H')
 
     unmount()
     montar()
-    expect(screen.getByText('Hola, Raúl H')).toBeTruthy()
-    expect(screen.queryByLabelText('Tu nombre')).toBeNull()
+    expect(await screen.findByText('Hola, Raúl H')).toBeTruthy()
   })
 
-  it.each([
-    ['vacío', ''],
-    ['solo espacios', '    '],
-  ])('rechaza nombre %s', async (_, texto) => {
-    const user = userEvent.setup()
+  it('mientras carga la lista no se monta la app aunque haya usuario guardado', async () => {
+    localStorage.setItem(CLAVE_USUARIO, 'Jose')
+    let resolver: (v: string[]) => void = () => {}
+    fetchUsuarios.mockReturnValue(new Promise<string[]>((r) => (resolver = r)))
     montar()
-    if (texto) await user.type(screen.getByLabelText('Tu nombre'), texto)
-    await user.click(screen.getByRole('button', { name: 'Entrar' }))
-    expect((await screen.findByRole('alert')).textContent).toMatch(/Escribe tu nombre/)
-    expect(localStorage.getItem(CLAVE_USUARIO)).toBeNull()
+    expect(screen.getByText('Cargando usuarios…')).toBeTruthy()
+    expect(montaListings).not.toHaveBeenCalled()
+    resolver(['Jose'])
+    expect(await screen.findByText('Hola, Jose')).toBeTruthy()
+  })
+
+  it('un usuario guardado que ya no está en la tabla vuelve a pedirse', async () => {
+    localStorage.setItem(CLAVE_USUARIO, 'Ana')
+    montar()
+    expect(await screen.findByRole('radio', { name: 'Jose' })).toBeTruthy()
+    expect(screen.queryByText('Hola, Ana')).toBeNull()
     expect(montaListings).not.toHaveBeenCalled()
   })
 
-  it('rechaza más de 50 caracteres y acepta exactamente 50', async () => {
+  it('cambiar usuario precarga el actual, permite cancelar y guarda el nuevo', async () => {
+    localStorage.setItem(CLAVE_USUARIO, 'Puga')
     const user = userEvent.setup()
     montar()
-    const campo = screen.getByLabelText('Tu nombre')
-    await user.type(campo, 'a'.repeat(51))
-    await user.click(screen.getByRole('button', { name: 'Entrar' }))
-    expect((await screen.findByRole('alert')).textContent).toMatch(/50 caracteres/)
-    expect(localStorage.getItem(CLAVE_USUARIO)).toBeNull()
+    expect(await screen.findByText('Hola, Puga')).toBeTruthy()
 
-    await user.clear(campo)
-    await user.type(campo, 'a'.repeat(50))
-    await user.click(screen.getByRole('button', { name: 'Entrar' }))
-    expect(localStorage.getItem(CLAVE_USUARIO)).toBe('a'.repeat(50))
-  })
-
-  it('cambiar nombre precarga el actual, permite cancelar y guarda el nuevo', async () => {
-    localStorage.setItem(CLAVE_USUARIO, 'Ana')
-    const user = userEvent.setup()
-    montar()
-    expect(screen.getByText('Hola, Ana')).toBeTruthy()
-
-    await user.click(screen.getByRole('button', { name: 'Cambiar nombre' }))
-    const campo = screen.getByLabelText<HTMLInputElement>('Tu nombre')
-    expect(campo.value).toBe('Ana')
+    await user.click(screen.getByRole('button', { name: 'Cambiar usuario' }))
+    expect((screen.getByRole('radio', { name: 'Puga' }) as HTMLInputElement).checked).toBe(true)
 
     await user.click(screen.getByRole('button', { name: 'Cancelar' }))
-    expect(screen.getByText('Hola, Ana')).toBeTruthy()
+    expect(screen.getByText('Hola, Puga')).toBeTruthy()
 
-    await user.click(screen.getByRole('button', { name: 'Cambiar nombre' }))
-    await user.clear(screen.getByLabelText('Tu nombre'))
-    await user.type(screen.getByLabelText('Tu nombre'), 'Luis{Enter}')
-    expect(screen.getByText('Hola, Luis')).toBeTruthy()
-    expect(localStorage.getItem(CLAVE_USUARIO)).toBe('Luis')
+    await user.click(screen.getByRole('button', { name: 'Cambiar usuario' }))
+    await user.click(screen.getByRole('radio', { name: 'Raúl J' }))
+    await user.click(screen.getByRole('button', { name: 'Guardar' }))
+    expect(screen.getByText('Hola, Raúl J')).toBeTruthy()
+    expect(localStorage.getItem(CLAVE_USUARIO)).toBe('Raúl J')
   })
 
-  it('un nombre guardado inválido se ignora', () => {
-    localStorage.setItem(CLAVE_USUARIO, '   ')
+  it('el foco va al título al abrir el selector y vuelve al botón al cancelar o guardar', async () => {
+    localStorage.setItem(CLAVE_USUARIO, 'Puga')
+    const user = userEvent.setup()
     montar()
-    expect(screen.getByLabelText('Tu nombre')).toBeTruthy()
+    await screen.findByText('Hola, Puga')
+    const boton = screen.getByRole('button', { name: 'Cambiar usuario' })
+
+    await user.click(boton)
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Cambiar de usuario' }))
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }))
+    expect(document.activeElement).toBe(boton)
+
+    await user.click(boton)
+    await user.click(screen.getByRole('radio', { name: 'Jose' }))
+    await user.click(screen.getByRole('button', { name: 'Guardar' }))
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cambiar usuario' }))
+  })
+
+  it('en la pantalla inicial el foco va al título', async () => {
+    montar()
+    expect(await screen.findByRole('heading', { name: '¿Quién eres?' })).toBe(document.activeElement)
+  })
+
+  it('si falla la carga muestra el error y permite reintentar', async () => {
+    fetchUsuarios.mockRejectedValueOnce(new Error('sin conexión'))
+    const user = userEvent.setup()
+    montar()
+    expect((await screen.findByRole('alert')).textContent).toMatch(/sin conexión/)
+    expect(montaListings).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: 'Reintentar' }))
+    expect(await screen.findByRole('radio', { name: 'Jose' })).toBeTruthy()
   })
 
   it('funciona aunque localStorage no esté disponible', async () => {
@@ -119,7 +157,8 @@ describe('identificación por nombre', () => {
     })
     const user = userEvent.setup()
     montar()
-    await user.type(screen.getByLabelText('Tu nombre'), 'Eva{Enter}')
-    expect(screen.getByText('Hola, Eva')).toBeTruthy()
+    await user.click(await screen.findByRole('radio', { name: 'Jose' }))
+    await user.click(screen.getByRole('button', { name: 'Entrar' }))
+    expect(screen.getByText('Hola, Jose')).toBeTruthy()
   })
 })

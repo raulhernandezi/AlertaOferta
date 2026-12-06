@@ -184,10 +184,16 @@ Qué permite RLS a la clave anon (la que lleva el frontend):
 |---|---|---|---|---|
 | `listings` | solo filas con `status = 'ok'` | no | no | no |
 | `favorites`, `comments` | solo de anuncios `ok` | sí (sin login) | sí | no |
+| `usuarios` | todas las filas | no | no | no |
 
 Los anuncios descartados (con su motivo en `reason`) y el estado de avisos (`notified_at`,
 `last_notified_price`) viven en la misma tabla `listings`, pero solo los ve la service key. En la web no hay
-login: el nombre que se pide al entrar solo **identifica** (se guarda en el navegador), no autentica.
+login: al entrar se elige uno de los usuarios de la tabla `usuarios` (lista cerrada; se guarda en el
+navegador), y eso solo **identifica**, no autentica. `favorites.user_name` y `comments.user_name` son FK a
+`usuarios.nombre`, así que la base rechaza nombres fuera de la lista. Para dar de alta a alguien: en el SQL Editor,
+`insert into public.usuarios (nombre) values ('Nombre');`. Para renombrar: `update public.usuarios set nombre = 'Nuevo'
+where nombre = 'Antiguo';` (arrastra favoritos y comentarios). No se puede borrar un usuario con favoritos o
+comentarios.
 
 ### 2. Variables de entorno
 
@@ -281,7 +287,7 @@ uv run python scripts/build_web_data.py
 ### Limitaciones conocidas
 
 - **Sin login**: cualquiera que tenga la anon key (va en el JS público) puede leer, crear y borrar
-  favoritos y comentarios de cualquier nombre, incluido borrar comentarios ajenos. Decisión asumida: app
+  favoritos y comentarios de cualquier usuario de la lista, incluido borrar comentarios ajenos. Decisión asumida: app
   de uso privado. Lo que nunca expone es `listings` descartados ni escritura en `listings`.
 - Un solo `pisos run` a la vez (ver «Uso»).
 

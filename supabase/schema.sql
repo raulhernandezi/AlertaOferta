@@ -12,6 +12,9 @@
 --   * DECISION ASUMIDA: al no haber autenticacion, cualquiera que tenga la anon key (que es
 --     publica por diseno, va en el frontend) puede leer, crear y borrar favoritos y comentarios
 --     de cualquier user_name. Es aceptable para una app de uso personal/privado.
+--   * usuarios: lista cerrada de nombres (solo lectura para anon; las altas/bajas se hacen por SQL).
+--     favorites.user_name y comments.user_name son FK a usuarios.nombre: la web solo ofrece esos
+--     nombres, y la base rechaza cualquier otro en inserciones nuevas aunque se llame a la API a mano.
 
 -- ---------------------------------------------------------------------------
 -- Tablas
@@ -79,6 +82,15 @@ alter table public.listings
 -- NOTA: cada campo nuevo de `Listing` que deba persistirse exige una migracion (columna aqui y
 -- en listing_to_row); PostgREST rechaza columnas desconocidas.
 
+create table if not exists public.usuarios (
+    nombre      text        primary key check (length(btrim(nombre)) between 1 and 50),
+    created_at  timestamptz not null default now()
+);
+
+-- Usuarios iniciales (re-ejecutar no duplica ni pisa nada). Altas nuevas: insert por SQL.
+insert into public.usuarios (nombre) values ('Jose'), ('Puga'), ('Raúl H'), ('Raúl J')
+on conflict (nombre) do nothing;
+
 create table if not exists public.favorites (
     user_name   text        not null check (length(btrim(user_name)) between 1 and 50),
     source      text        not null,
@@ -99,6 +111,39 @@ create table if not exists public.comments (
     foreign key (source, source_id)
         references public.listings (source, source_id) on delete cascade
 );
+
+-- FK de favorites/comments a usuarios. Se crean NOT VALID: se aplican a las filas nuevas pero no
+-- revisan las existentes, asi la migracion no falla si hay user_name antiguos fuera de la lista.
+-- ON UPDATE CASCADE: renombrar un usuario arrastra sus favoritos y comentarios.
+-- ON DELETE RESTRICT: no se puede borrar un usuario que tenga favoritos o comentarios.
+--
+-- Revisar ANTES de aplicar (filas cuyo user_name no esta en la lista):
+--   select 'favorites' as tabla, user_name, count(*) from public.favorites
+--     where user_name not in (select nombre from public.usuarios) group by user_name
+--   union all
+--   select 'comments', user_name, count(*) from public.comments
+--     where user_name not in (select nombre from public.usuarios) group by user_name;
+-- Si salen filas: unificarlas con un UPDATE (p. ej. update public.comments set user_name = 'Raúl H'
+-- where user_name = 'raul h';) y despues validar la FK (opcional, recomendado):
+--   alter table public.favorites validate constraint favorites_user_name_fkey;
+--   alter table public.comments  validate constraint comments_user_name_fkey;
+-- Ojo con favorites: su PK incluye user_name; si dos variantes del mismo usuario marcaron el mismo
+-- anuncio, el UPDATE choca con la PK: borra la fila sobrante.
+do $$
+begin
+    if not exists (select 1 from pg_constraint where conname = 'favorites_user_name_fkey'
+                   and conrelid = 'public.favorites'::regclass) then
+        alter table public.favorites
+            add constraint favorites_user_name_fkey foreign key (user_name)
+            references public.usuarios (nombre) on update cascade on delete restrict not valid;
+    end if;
+    if not exists (select 1 from pg_constraint where conname = 'comments_user_name_fkey'
+                   and conrelid = 'public.comments'::regclass) then
+        alter table public.comments
+            add constraint comments_user_name_fkey foreign key (user_name)
+            references public.usuarios (nombre) on update cascade on delete restrict not valid;
+    end if;
+end $$;
 
 -- ---------------------------------------------------------------------------
 -- Indices
@@ -122,24 +167,30 @@ create index if not exists comments_listing_idx  on public.comments (source, sou
 -- Privilegios (minimos) y RLS
 -- ---------------------------------------------------------------------------
 
-revoke all on public.listings, public.favorites, public.comments from anon, authenticated;
+revoke all on public.listings, public.favorites, public.comments, public.usuarios from anon, authenticated;
 revoke all on sequence public.comments_id_seq from anon, authenticated;
 
 grant select                 on public.listings  to anon;
+grant select                 on public.usuarios  to anon;
 grant select, insert, delete on public.favorites to anon;
 grant select, insert, delete on public.comments  to anon;
 grant usage on sequence public.comments_id_seq to anon;
 
-grant all on public.listings, public.favorites, public.comments to service_role;
+grant all on public.listings, public.favorites, public.comments, public.usuarios to service_role;
 grant all on sequence public.comments_id_seq to service_role;
 
 alter table public.listings  enable row level security;
 alter table public.favorites enable row level security;
 alter table public.comments  enable row level security;
+alter table public.usuarios  enable row level security;
 
 drop policy if exists listings_anon_select on public.listings;
 create policy listings_anon_select on public.listings
     for select to anon using (status = 'ok');
+
+drop policy if exists usuarios_anon_select on public.usuarios;
+create policy usuarios_anon_select on public.usuarios
+    for select to anon using (true);
 
 drop policy if exists favorites_anon_select on public.favorites;
 create policy favorites_anon_select on public.favorites
@@ -161,4 +212,4 @@ drop policy if exists comments_anon_delete on public.comments;
 create policy comments_anon_delete on public.comments
     for delete to anon using (exists (select 1 from public.listings l where l.source = comments.source and l.source_id = comments.source_id and l.status = 'ok'));
 
--- service_role se salta RLS. Sin politicas de INSERT/UPDATE/DELETE para anon en listings, ni UPDATE en favorites/comments.
+-- service_role se salta RLS. Sin politicas de INSERT/UPDATE/DELETE para anon en listings y usuarios, ni UPDATE en favorites/comments.

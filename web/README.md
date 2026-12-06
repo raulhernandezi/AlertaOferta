@@ -37,10 +37,12 @@ viajan en la query string (`?anuncio=`, `?fav=`...), así que funcionan bajo el 
 
 ## Identificación
 
-Sin login: al entrar se pide un nombre (1 a 50 caracteres, como el CHECK de `user_name` en la base) que se guarda en
-`localStorage` (`pisos-baratos:user`). Se lee con el hook `useUser()` (`{ name, setName, clearName }`), disponible
-dentro de `<UserProvider>`. "Cambiar nombre" en la cabecera solo cambia la identidad local: lo guardado antes en la
-base (favoritos, comentarios) sigue asociado al nombre antiguo.
+Sin login: al entrar se elige uno de los usuarios de la tabla `usuarios` (lista cerrada cargada de Supabase, solo
+lectura para la clave anon; las altas se hacen por SQL) y se guarda en `localStorage` (`pisos-baratos:user`). Se lee
+con el hook `useUser()` (`{ name, usuarios, errorUsuarios, recargarUsuarios, setName, clearName }`), disponible dentro
+de `<UserProvider>`. Si el nombre guardado ya no está en la tabla, `name` es `null` y se vuelve a pedir; mientras la
+lista carga o falla no se monta la app. "Cambiar usuario" en la cabecera solo cambia la identidad local: lo guardado
+antes en la base (favoritos, comentarios) sigue asociado al usuario anterior.
 
 ## Diseño
 

@@ -31,7 +31,16 @@ const fila = (id: number, user: string, body: string): Comentario => ({
 
 function montar() {
   return render(
-    <UserContext value={{ name: 'Ana', setName: () => null, clearName: () => {} }}>
+    <UserContext
+      value={{
+        name: 'Ana',
+        usuarios: ['Ana'],
+        errorUsuarios: null,
+        recargarUsuarios: () => {},
+        setName: () => null,
+        clearName: () => {},
+      }}
+    >
       <CommentsProvider>
         <CommentCount source="boe" sourceId="1" />
         <CommentsThread source="boe" sourceId="1" />
