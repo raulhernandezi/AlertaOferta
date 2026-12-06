@@ -15,12 +15,18 @@ uv sync                                   # install (dev group includes pytest, 
 uv run pytest                             # all tests (offline, use saved HTML fixtures)
 uv run pytest tests/test_sources.py::test_boe_lotes   # single test
 uv run ruff check . && uv run ruff format .
-uv run pisos run --dry-run -v             # live scrape, prints accepted + rejection reasons, no DB/Telegram
+uv run pisos run --dry-run -v             # live scrape, prints accepted + rejection reasons, no Supabase writes/Telegram
 uv run pisos run -s boe                   # one source only (boe | pisoscom | solvia)
 uv run pisos test-notify                  # needs TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID in .env
 uv run pisos list --days 7 [--all]
 uv run python scripts/build_municipios.py # regenerates data/municipios.csv (INE padrón API)
 uv run python scripts/build_precios.py    # regenerates data/precios_mercado.csv (MIVAU €/m², quarterly)
+uv run python scripts/build_web_data.py   # regenerates web/src/data/municipios.json from data/municipios.csv
+
+# Frontend (web/, Node 22)
+cd web && npm ci                          # install
+npm run dev                               # http://localhost:5173 (needs web/.env, see Web frontend)
+npm run lint && npm test && npm run build # oxlint, vitest (offline), tsc -b + vite build (what CI runs)
 ```
 
 A live run is slow on first execution (polite 2–5 s delay per request per host; BOE needs 2 detail pages per
@@ -46,9 +52,11 @@ aborts other sources nor loses detected notices (pending state stays in memory);
 `stats.errores["supabase"]`, reported on Telegram and `pisos run` exits 1. Delivery is at-least-once: if the
 process dies between send and flush the notice can repeat. `--dry-run` only reads, never writes to Supabase (`--cache` is ignored there). Only one `pisos run` at a time: a local lock (`data/.run.lock`) prevents overlapping runs on the same
 machine; runs from different machines can overwrite each other's notice state.
-`SupabaseStorage` is the only persistence layer: SQLite (`Storage`), `pisos sync` and `pisos migrate-sqlite` were removed (AO-29).
-The scraper state lives in Supabase (`SUPABASE_URL` / `SUPABASE_SERVICE_KEY` in `.env`); `sync.py` only keeps `listing_to_row`, `SyncError` and the batch constants used by `SupabaseStorage`.
-The old SQLite DB was migrated once (AO-28) and is kept only as a local backup at `data/backup/pisos.db.pre-migracion` (git-ignored; don't delete it until the owner confirms everything works).
+`SupabaseStorage` is the only persistence layer;
+`sync.py` only keeps `listing_to_row`, `SyncError` and the batch constants it uses. State lives in Supabase
+(`SUPABASE_URL` / `SUPABASE_SERVICE_KEY` in `.env`). The old SQLite DB was migrated once and survives only as a
+local backup at `data/backup/pisos.db.pre-migracion` (ignored by VCS; don't delete it until the owner confirms).
+**The service key is for the scraper only: never put it in `web/`, in the Pages secrets, or in the repo.**
 
 - **`models.Listing`** is the single normalized type. Unknown fields stay `None`; `prefilter` ignores `None`
   so stubs with partial data (BOE search results have no price/municipio) still pass to `enrich`.
@@ -107,6 +115,42 @@ The old SQLite DB was migrated once (AO-28) and is kept only as a local backup a
   ≥ `aviso_bajada_precio` since the last alert. Rejected listings are stored too (status `descartado`) so
   their detail pages are not re-downloaded.
 
+## Web frontend (`web/`) and Supabase
+
+```
+scraper (service key) ──▶ Supabase Postgres ◀── web/ (anon key) ── static build on GitHub Pages
+```
+
+- **Schema** (`supabase/schema.sql`, idempotent, applied by hand in the Supabase SQL Editor): `listings`
+  (PK `source, source_id`; scraper state too: `status` ok|descartado, `reason`, `notified_at`,
+  `last_notified_price`), `favorites` and `comments` (FK to `listings`, `user_name` 1-50 chars).
+  RLS: `anon` reads only `listings` with `status = 'ok'`; may select/insert/delete (no update) `favorites` and
+  `comments` only for `ok` listings. `service_role` bypasses RLS. There is no login: `user_name` only identifies
+  (kept in `localStorage`), so anyone with the anon key can delete any comment (known, accepted limitation).
+  A new persisted `Listing` field needs a column in `schema.sql` **and** in `listing_to_row` (PostgREST rejects
+  unknown columns).
+- **Stack**: React 19 + TypeScript + Vite, `@supabase/supabase-js`, oxlint, Vitest + Testing Library (jsdom,
+  no network). No router. Env in `web/.env` (ignored by VCS; template `web/.env.example`): `VITE_SUPABASE_URL`,
+  `VITE_SUPABASE_ANON_KEY` (public by design), optional `VITE_BASE` (subpath, `/AlertaOferta/` on Pages).
+- **Layout** (`web/src/`): `lib/` pure logic + Supabase queries (`supabase.ts` client, `listings.ts`,
+  `filters.ts`, `favorites.ts`, `comments.ts`, `detalle.ts`, `user.ts`) with their `*.test.ts`; `hooks/`;
+  `context/`; `components/`; `data/municipios.json` (generated by `scripts/build_web_data.py`: `provincia` is the
+  2-digit INE code and `municipio` is `pretty_place(name)`, i.e. exactly what the scraper stores).
+- **State patterns**: filters + order live in the URL query string (`useFilters`, `lib/filters.ts`
+  `parseFiltros`/`serializarFiltros`, written with `history.replaceState`, re-read on `popstate`); the detail view
+  is driven by `?anuncio=<source>:<source_id>` (`useClaveDetalle` + `ListingDetailHost`, which shares the query
+  string without clobbering filters); `useListings` paginates (`TAMANO_PAGINA`); `FavoritesProvider` loads all
+  favorites once with optimistic add/remove (mounted with `key={user}`); `CommentsProvider` loads comment counts
+  once, `CommentsThread` handles the per-listing thread; `UserProvider`/`useUser` hold the name (`NamePrompt`
+  gates the app until set). New filters: add to `Filtros`/`FILTROS_VACIOS`, parse/serialize, apply in
+  `aplicarFiltros`.
+- **CI** (`.github/workflows/ci.yml`, push to master + PRs, no secrets): Python job (`uv sync --locked`, pytest,
+  `ruff check`, `ruff format --check`) and web job (`npm ci`, lint, test, build). **Pages**
+  (`pages.yml`, push to master touching `web/**` or manual): builds `web/` with `VITE_BASE=/AlertaOferta/` and
+  secrets `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (fails early if missing), then deploys to
+  <https://raulhernandezi.github.io/AlertaOferta/>. Keep real URLs/keys out of the repo; docs use placeholders.
+  `docs/spike-scraper-en-actions.md` is a research note on running the scraper itself in Actions (not implemented).
+
 ## Data files
 
 `data/municipios.csv` and `data/precios_mercado.csv` are generated and committed. `data/precios_manual.csv` is
@@ -117,4 +161,5 @@ verifies TLS — don't "fix" this by disabling verification.
 ## Constraints
 
 - Don't scrape Idealista or Fotocasa (anti-bot + ToS); Idealista only via its official API if added.
-- Tests must not hit the network.
+- Tests (Python and web) must not hit the network.
+- The Supabase service key never goes to the frontend, the Pages secrets or the repo; commit only placeholders.

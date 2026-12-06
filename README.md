@@ -2,9 +2,6 @@
 
 [![CI](https://github.com/raulhernandezi/AlertaOferta/actions/workflows/ci.yml/badge.svg)](https://github.com/raulhernandezi/AlertaOferta/actions/workflows/ci.yml)
 
-CI en GitHub Actions (`.github/workflows/ci.yml`): en cada push a `master` y en cada PR ejecuta
-pytest y ruff (Python) y lint, tests y build (`web/`), sin secretos ni red hacia los portales.
-
 Alertas por Telegram de pisos muy por debajo de su precio de mercado, para house flipping.
 Rastrea portales inmobiliarios y el Portal de Subastas del BOE en Madrid y sus provincias
 colindantes (Toledo, Guadalajara, Cuenca, Segovia, Ávila), en capitales de provincia y
@@ -54,10 +51,16 @@ Requiere [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-cp .env.example .env   # y rellenar (ver Telegram)
+cp .env.example .env   # y rellenar: Telegram (abajo) y Supabase (sección «Web»)
 uv run pisos test-notify
 uv run pisos run --dry-run -v   # prueba sin guardar ni enviar (nunca escribe en Supabase)
 ```
+
+El estado del scraper (anuncios vistos, descartados y avisos enviados) vive en **Supabase**, así que antes
+del primer `pisos run` (sin `--dry-run`) hay que crear el proyecto y cargar el esquema: ver
+[Web](#web-scraper--supabase--frontend). Orden recomendado para montarlo todo desde cero:
+1) `uv sync` y Telegram; 2) proyecto Supabase y `supabase/schema.sql`; 3) `.env` del scraper y primer
+`pisos run`; 4) `web/.env` y desarrollo local; 5) secrets y despliegue en Pages.
 
 ### Telegram
 
@@ -106,60 +109,138 @@ Opción B: Programador de tareas de Windows con la acción
 
 Solo rastrea mientras el PC está encendido.
 
-## Web / Supabase
+## Web: scraper + Supabase + frontend
 
-La web de anuncios usa [Supabase](https://supabase.com) (Postgres, **plan Free**) como base de datos:
-el scraper escribe con la service key y el frontend estático solo lee/escribe con la anon key.
-
-1. Alta del proyecto: en <https://supabase.com/dashboard> → *New project* (organización en plan
-   Free, nombre `pisos-baratos`, región de Europa). El identificador del proyecto (`<ref-del-proyecto>`) aparece en la URL del Dashboard
-   (el proyecto actual está en la región `eu-west-3`, París).
-2. Esquema: abre *SQL Editor*, pega el contenido de [`supabase/schema.sql`](supabase/schema.sql) y
-   ejecútalo. Es idempotente: se puede relanzar sin romper nada. Crea `listings`, `favorites` y
-   `comments`, sus índices y las políticas RLS.
-3. Claves: *Project Settings → API*. Ahí están la **Project URL**, la clave **anon / publishable** y la
-   clave **service_role**.
-
-Valores para el frontend (la anon key es pública por diseño; los permisos los limita RLS):
+### Arquitectura
 
 ```
-URL:  https://<ref-del-proyecto>.supabase.co
-anon: sb_publishable_<tu-clave>
+pisos run (scraper, Python)  ──service key──▶  Supabase (Postgres)  ◀──anon key──  web/ (React, estática)
+                                                                                    └─ GitHub Pages
 ```
 
-La **service_role key se salta RLS: va SOLO en el `.env` del scraper**, nunca en el frontend ni en git:
+- El **scraper** escribe en Supabase con la **service_role key** (se salta RLS). No hay paso de
+  sincronización aparte: `pisos run` guarda cada anuncio al procesarlo.
+- La **web** (`web/`, React + TypeScript + Vite) es estática, se sirve desde GitHub Pages y solo usa la
+  **anon / publishable key**, que es pública por diseño: lo que puede hacer lo limita RLS.
+- La **service key nunca va al frontend ni al repositorio** (ni en `web/.env`, ni en secrets de Pages).
+
+### 1. Crear el proyecto Supabase
+
+1. En <https://supabase.com/dashboard> → *New project* (plan Free, nombre `pisos-baratos`, región de Europa).
+   El identificador del proyecto (`<ref-del-proyecto>`) aparece en la URL del Dashboard.
+2. *SQL Editor* → pega el contenido de [`supabase/schema.sql`](supabase/schema.sql) y ejecútalo. Es
+   idempotente: se puede relanzar sin romper nada. Crea `listings`, `favorites` y `comments`, sus índices y
+   las políticas RLS.
+3. *Project Settings → API*: ahí están la **Project URL**, la clave **anon / publishable** y la clave
+   **service_role**.
+
+Qué permite RLS a la clave anon (la que lleva el frontend):
+
+| Tabla | Lectura | Alta | Borrado | Edición |
+|---|---|---|---|---|
+| `listings` | solo filas con `status = 'ok'` | no | no | no |
+| `favorites`, `comments` | solo de anuncios `ok` | sí (sin login) | sí | no |
+
+Los anuncios descartados (con su motivo en `reason`) y el estado de avisos (`notified_at`,
+`last_notified_price`) viven en la misma tabla `listings`, pero solo los ve la service key. En la web no hay
+login: el nombre que se pide al entrar solo **identifica** (se guarda en el navegador), no autentica.
+
+### 2. Variables de entorno
+
+**Scraper** (`.env` en la raíz, ignorado por git; plantilla en `.env.example`):
 
 ```
 SUPABASE_URL=https://<ref-del-proyecto>.supabase.co
-SUPABASE_SERVICE_KEY=<service_role key del Dashboard>
+SUPABASE_SERVICE_KEY=<clave service_role del Dashboard>
 ```
 
-`listings` guarda también el estado del scraper (anuncios descartados con su motivo en `reason`,
-`notified_at` y `last_notified_price` del último aviso). La política RLS deja a `anon` leer solo las
-filas con `status = 'ok'`: los descartados solo los ve la service key. Favoritos y comentarios
-solo se pueden ver, crear o borrar sobre anuncios `ok`.
+Sin ellas `pisos run` y `pisos list` terminan con error (para no ejecutar contra una base vacía y volver a
+avisar de todo). `--dry-run` nunca escribe en Supabase.
 
-**Cada campo nuevo de `Listing` que deba persistirse exige una migración** (columna en
-`supabase/schema.sql` + `listing_to_row`); PostgREST rechaza columnas desconocidas.
+**Frontend** (`web/.env`, ignorado por git; plantilla en `web/.env.example`):
 
-Permisos: `anon` solo lee `listings` (solo `status = 'ok'`); puede leer, crear y borrar `favorites` y `comments` (sin
-editar). Al no haber login, cualquiera con la anon key puede tocar favoritos y comentarios
-(decisión asumida: app privada).
+```
+VITE_SUPABASE_URL=https://<ref-del-proyecto>.supabase.co
+VITE_SUPABASE_ANON_KEY=<clave anon / publishable>
+# VITE_BASE=/AlertaOferta/   (solo al servir bajo un subpath; por defecto «/»)
+```
 
-### Despliegue de la web en GitHub Pages
+Si faltan las dos primeras, la app muestra un error claro al arrancar.
 
-El workflow `.github/workflows/pages.yml` publica `web/` en <https://raulhernandezi.github.io/AlertaOferta/>.
-Requiere los secrets `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` del repositorio (`gh secret set <nombre>`
-o *Settings → Secrets and variables → Actions*) y *Settings → Pages → Source: GitHub Actions*. Detalles en
-[`web/README.md`](web/README.md).
+### 3. Cargar datos
 
-### Copia de seguridad de la base SQLite antigua
+```bash
+uv run pisos run            # rastrea, guarda en Supabase y avisa por Telegram
+uv run pisos run -s boe     # solo una fuente
+```
 
-Hasta la migración a Supabase el estado vivía en `data/pisos.db` (SQLite). Los 1.888 anuncios (1.845
-descartados y 43 `ok`; 43 con aviso) ya se subieron a Supabase y el código SQLite se ha retirado
-(`pisos sync`, `pisos migrate-sqlite` y `Storage` ya no existen). La copia local antigua se conserva en
-`data/backup/pisos.db.pre-migracion` (ignorada por git) hasta confirmar que todo funciona; después
-puedes borrarla. **Ya no hay que crear ni mantener `data/pisos.db`**: el estado vive solo en Supabase.
+La primera pasada es lenta (ver «Uso»). Los anuncios `ok` aparecen en la web en cuanto se guardan. **Cada
+campo nuevo de `Listing` que deba persistirse exige una migración**: columna en `supabase/schema.sql` y en
+`listing_to_row` (PostgREST rechaza columnas desconocidas).
+
+### 4. Desarrollo local de la web
+
+Requiere Node 22.
+
+```bash
+cd web
+cp .env.example .env     # y rellenar con la URL y la anon key
+npm ci
+npm run dev              # http://localhost:5173
+```
+
+Tests, lint y build (lo mismo que ejecuta el CI):
+
+```bash
+cd web && npm run lint && npm test && npm run build   # tests sin red; build comprueba tipos y genera dist/
+```
+
+Más detalle (variables, identificación, estructura) en [`web/README.md`](web/README.md).
+
+### 5. Despliegue en GitHub Pages
+
+El workflow `.github/workflows/pages.yml` construye `web/` y lo publica en
+<https://raulhernandezi.github.io/AlertaOferta/> en cada push a `master` que toque `web/**`, y a mano desde
+*Actions → Run workflow*. Configuración, una sola vez:
+
+1. Secrets del repositorio (nunca en el código): `gh secret set VITE_SUPABASE_URL` y
+   `gh secret set VITE_SUPABASE_ANON_KEY` (te pedirá el valor), o *Settings → Secrets and variables →
+   Actions*. Solo la anon key: **jamás la service key**. Si falta alguno, el workflow falla al principio con
+   un mensaje claro.
+2. *Settings → Pages → Build and deployment → Source: GitHub Actions*.
+3. Lanza el workflow o haz push a `master`. Si rotas la clave, actualiza el secret y relánzalo.
+
+### CI
+
+`.github/workflows/ci.yml` se ejecuta en cada push a `master` y en cada PR, sin secretos ni red hacia los
+portales: job Python (`uv sync --locked`, `pytest`, `ruff check`, `ruff format --check`) y job web
+(`npm ci`, `lint`, `test`, `build`). Para reproducirlo en local:
+
+```bash
+uv sync && uv run pytest && uv run ruff check . && uv run ruff format --check .
+```
+
+### Datos de municipios para los desplegables
+
+`web/src/data/municipios.json` (provincias y municipios de los filtros) se genera desde
+`data/municipios.csv`. Regéneralo si cambian las provincias o el CSV:
+
+```bash
+uv run python scripts/build_web_data.py
+```
+
+### Limitaciones conocidas
+
+- **Sin login**: cualquiera que tenga la anon key (va en el JS público) puede leer, crear y borrar
+  favoritos y comentarios de cualquier nombre, incluido borrar comentarios ajenos. Decisión asumida: app
+  de uso privado. Lo que nunca expone es `listings` descartados ni escritura en `listings`.
+- Un solo `pisos run` a la vez (ver «Uso»).
+
+### Copia local de la base antigua
+
+El estado ya no se guarda en local: antes vivía en un SQLite que se migró una vez a Supabase. La copia
+antigua se conserva en `data/backup/pisos.db.pre-migracion` (ignorada por git) hasta confirmar que todo
+funciona; después puedes borrarla.
 
 ## Datos de referencia
 
