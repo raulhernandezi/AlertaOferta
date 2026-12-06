@@ -8,3 +8,6 @@ data/*.db
 data/backup/
 data/*.log
 data/.run.lock
+
+# Datos locales de Claude Code (Jira, etc.): no versionar
+.claude/local/
