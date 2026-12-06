@@ -64,12 +64,18 @@ uv run pisos run --dry-run -v   # prueba sin guardar ni enviar
 ## Uso
 
 ```bash
-uv run pisos run                 # pasada normal: guarda en data/pisos.db y avisa por Telegram
+uv run pisos run                 # pasada normal: guarda en Supabase y avisa por Telegram
 uv run pisos run -s boe          # solo una fuente (boe | pisoscom | solvia)
 uv run pisos run --dry-run -v    # muestra aceptados y motivos de descarte, sin guardar ni enviar
 uv run pisos run --dry-run --cache  # igual, pero guarda los descartes para que las siguientes pasadas sean rápidas
 uv run pisos list --days 7       # lo aceptado esta semana (--all incluye descartados)
 ```
+
+Hace falta `SUPABASE_URL` y `SUPABASE_SERVICE_KEY` en `.env` (ver más abajo): sin ellas `pisos run` y
+`pisos list` terminan con error, para no ejecutar contra una base vacía y volver a avisar de todo. Si Supabase
+falla durante la pasada, los avisos ya enviados se guardan igualmente en cuanto se puede, las demás fuentes
+siguen y el comando termina con código 1. Ejecuta **un solo `pisos run` a la vez** (en la misma máquina se
+bloquea con `data/.run.lock`; desde dos máquinas podrían duplicarse avisos).
 
 Se avisa una vez por anuncio, y otra vez si baja de precio ≥ 5 %. La primera ejecución es
 lenta (descarga muchas fichas con pausas de 2–5 s entre peticiones); las siguientes solo

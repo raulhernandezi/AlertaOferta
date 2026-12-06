@@ -24,17 +24,30 @@ uv run python scripts/build_precios.py    # regenerates data/precios_mercado.csv
 ```
 
 A live run is slow on first execution (polite 2–5 s delay per request per host; BOE needs 2 detail pages per
-auction). Later runs skip anything already in `data/pisos.db`.
+auction). Later runs skip anything already stored in Supabase. `pisos run` and `pisos list` need `SUPABASE_URL` /
+`SUPABASE_SERVICE_KEY` in `.env` (without them: error + exit 1; never run against an empty DB, it would re-notify
+everything).
 
 ## Architecture
 
 Flow of one `pisos run` (`runner.py`):
 
 ```
-Source.fetch() → stubs ─→ Pipeline.prefilter() ─→ already in SQLite with same price? → touch & skip
+Source.fetch() → stubs ─→ Pipeline.prefilter() ─→ already in Supabase with same price? → touch & skip
                                                 └→ Source.enrich() → full Listing(s) → Pipeline.evaluate()
-                                                   → Storage.record() → Storage.should_notify() → Telegram
+                                                   → SupabaseStorage.record() → should_notify() → Telegram → mark_notified() + flush
 ```
+
+`SupabaseStorage` loads all known state in memory at start and uploads writes in batches (`flush()`/`commit()`).
+Runner persistence rules (`runner._flush`): right after each successful Telegram send the notice state is
+flushed (one request per notice, single attempt) so a later failure can't cause a duplicate; each source flushes
+at its end and the run flushes once more at the end, with retries (`FLUSH_RETRY_DELAYS`). A Supabase failure never
+aborts other sources nor loses detected notices (pending state stays in memory); it is recorded in
+`stats.errores["supabase"]`, reported on Telegram and `pisos run` exits 1. Delivery is at-least-once: if the
+process dies between send and flush the notice can repeat. `--dry-run` only reads (with `--cache` it also writes
+the discards). Only one `pisos run` at a time: a local lock (`data/.run.lock`) prevents overlapping runs on the same
+machine; runs from different machines can overwrite each other's notice state.
+The SQLite `Storage` and `pisos sync` still exist until AO-29 but `run`/`list` no longer use them.
 
 - **`models.Listing`** is the single normalized type. Unknown fields stay `None`; `prefilter` ignores `None`
   so stubs with partial data (BOE search results have no price/municipio) still pass to `enrich`.
@@ -89,14 +102,14 @@ Source.fetch() → stubs ─→ Pipeline.prefilter() ─→ already in SQLite wi
   `#banco` for `SERVICER_SOURCES`, `#remate`, `#estrella`, `#bajada`, `Listing.tags` from the source,
   `#<source>`); price, m²/€/m², vs-market and rooms (`#3hab`) each on their own line;
   location is `📍 #municipio_con_guiones_bajos`.
-- **Notification policy** (`Storage.should_notify`): once per listing, again only if price dropped by
+- **Notification policy** (`SupabaseStorage.should_notify`): once per listing, again only if price dropped by
   ≥ `aviso_bajada_precio` since the last alert. Rejected listings are stored too (status `descartado`) so
   their detail pages are not re-downloaded.
 
 ## Data files
 
 `data/municipios.csv` and `data/precios_mercado.csv` are generated and committed. `data/precios_manual.csv` is
-hand-edited by the owner (comment lines start with `#`). `data/pisos.db` and logs are git-ignored.
+hand-edited by the owner (comment lines start with `#`). `data/pisos.db` (legacy) and logs are git-ignored.
 The INE site omits the FNMT intermediate certificate; `build_municipios.py` fetches it from FNMT and still
 verifies TLS — don't "fix" this by disabling verification.
 

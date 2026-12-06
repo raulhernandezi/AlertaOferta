@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import threading
+import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -17,8 +18,35 @@ from .models import Listing
 from .notify.format import format_errors, format_listing
 from .sources import REGISTRY, SourceContext
 from .storage import Storage
+from .supabase_storage import SupabaseStorage
 
 log = logging.getLogger(__name__)
+
+# Reintentos de la subida a Supabase (esperas en segundos entre intentos).
+FLUSH_RETRY_DELAYS: tuple[float, ...] = (2.0, 5.0)
+STORAGE_ERROR = "supabase"
+
+
+def _flush(storage, label: str, stats: RunStats | None = None, retry: bool = True) -> bool:
+    """Sube lo pendiente con reintentos. Si no lo consigue, lo pendiente se conserva en
+    memoria (se reintenta en el siguiente flush), se anota el error y se devuelve False."""
+    delays = FLUSH_RETRY_DELAYS if retry else ()
+    for attempt in range(len(delays) + 1):
+        try:
+            storage.commit()
+            return True
+        except Exception as exc:
+            log.warning(
+                "No se pudo guardar en Supabase (%s, intento %d): %s", label, attempt + 1, exc
+            )
+            if attempt < len(delays):
+                time.sleep(delays[attempt])
+            elif stats is not None:
+                stats.errores[STORAGE_ERROR] = (
+                    f"no se pudo guardar el estado ({label}): {exc}. "
+                    "Los anuncios avisados y no guardados podrían avisarse de nuevo."
+                )
+    return False
 
 
 @dataclass
@@ -46,7 +74,7 @@ def build_pipeline(cfg: Config) -> Pipeline:
 
 def run(
     cfg: Config,
-    storage: Storage,
+    storage: Storage | SupabaseStorage,
     send: Callable[[str, str | None], None] | None,
     only: list[str] | None = None,
     dry_run: bool = False,
@@ -81,7 +109,7 @@ def run(
             log.exception("Fuente %s falló", name)
             local.errores[name] = f"{type(exc).__name__}: {exc}"
         if not dry_run or cache:
-            storage.commit()
+            _flush(storage, name, local)  # un fallo de red no aborta las demás fuentes
         return local
 
     try:
@@ -96,6 +124,8 @@ def run(
                     stats.merge(local)
     finally:
         http.close()
+    if not dry_run or cache:
+        _flush(storage, "final", stats)  # último intento con lo que quedara pendiente
     if stats.errores and safe_send and not dry_run:
         safe_send(format_errors(stats.errores), None)
     return stats
@@ -148,4 +178,6 @@ def _run_source(
                 send(format_listing(listing, cfg, drop_from), listing.photo_url)
                 storage.mark_notified(listing)
                 stats.notificados += 1
-            storage.commit()
+                # Tras avisar, se persiste ya (una petición por aviso, que son pocos): es lo que
+                # evita re-avisar. Un solo intento: si falla, queda en memoria y se reintenta (con esperas) al acabar la fuente.
+                _flush(storage, listing.key[1], retry=False)

@@ -1,0 +1,221 @@
+"""El runner y la CLI contra SupabaseStorage (FakeSupabase sobre httpx.MockTransport)."""
+
+import fcntl
+
+import httpx
+import pytest
+from typer.testing import CliRunner
+
+from pisos_baratos import cli, runner
+from pisos_baratos.config import Config
+from pisos_baratos.models import Listing
+from tests.test_supabase_storage import KEY, URL, FakeSupabase, row, storage
+
+cli_runner = CliRunner()
+
+
+def _lst(i: str, price=60000) -> Listing:
+    return Listing(
+        source="fake",
+        source_id=i,
+        url="https://x/" + i,
+        title="Piso",
+        price=price,
+        municipio="Toledo",
+        m2=90,
+    )
+
+
+def make_source(listings, name="fake"):
+    class FakeSource:
+        def fetch(self, ctx):
+            yield from listings
+
+        def enrich(self, ctx, stub):
+            return [stub]
+
+    FakeSource.name = name
+    return FakeSource
+
+
+@pytest.fixture(autouse=True)
+def _sin_esperas(monkeypatch):
+    monkeypatch.setattr(runner, "FLUSH_RETRY_DELAYS", (0.0, 0.0))
+
+
+@pytest.fixture
+def fuentes(monkeypatch):
+    def _set(*classes):
+        monkeypatch.setattr(runner, "REGISTRY", {c.name: c for c in classes})
+        cfg = Config()
+        for name in ("boe", "pisoscom", "solvia"):
+            getattr(cfg.fuentes, name).activa = False
+        return cfg
+
+    return _set
+
+
+class Flaky(FakeSupabase):
+    """FakeSupabase que responde 503 a las escrituras mientras `down` sea True."""
+
+    down = False
+
+    def __call__(self, req):
+        if self.down and req.method != "GET":
+            return httpx.Response(503, text="caído")
+        return super().__call__(req)
+
+
+def test_run_guarda_y_avisa_una_vez(fuentes):
+    cfg = fuentes(make_source([_lst("A1"), _lst("A2")]))
+    fake = FakeSupabase()
+    sent = []
+    stats = runner.run(cfg, storage(fake), lambda h, p: sent.append(h), only=["fake"])
+    assert stats.notificados == 2 and len(sent) == 2 and not stats.errores
+    assert fake.stored("fake", "A1")["notified_at"]
+    # segunda pasada con el estado ya en Supabase: nada nuevo
+    sent.clear()
+    runner.run(cfg, storage(fake), lambda h, p: sent.append(h), only=["fake"])
+    assert sent == []
+
+
+def test_dry_run_no_escribe(fuentes):
+    cfg = fuentes(make_source([_lst("A1")]))
+    fake = FakeSupabase()
+    st = storage(fake)
+    stats = runner.run(cfg, st, None, only=["fake"], dry_run=True)
+    st.close()
+    assert len(stats.aceptados) == 1
+    assert {r.method for r in fake.requests} == {"GET"}
+    assert fake.rows == {}
+
+
+def test_aviso_se_persiste_aunque_supabase_caiga_despues(fuentes):
+    cfg = fuentes(make_source([_lst("A1"), _lst("A2")]))
+    fake = Flaky()
+    st = storage(fake)
+    sent = []
+
+    def send(html, photo):
+        sent.append(html)
+        fake.down = len(sent) >= 2  # cae justo al enviar el segundo aviso
+
+    stats = runner.run(cfg, st, send, only=["fake"])
+    assert stats.notificados == 2
+    assert fake.stored("fake", "A1")["notified_at"]  # subido justo tras avisar
+    assert "supabase" in stats.errores  # se informa del fallo (la CLI sale con 1)
+    assert "avisarse de nuevo" in stats.errores["supabase"]
+    # lo pendiente se conserva en memoria y se sube al recuperarse
+    fake.down = False
+    st.commit()
+    assert fake.stored("fake", "A2")["notified_at"]
+
+
+def test_fallo_de_supabase_no_aborta_otras_fuentes(fuentes):
+    cfg = fuentes(make_source([_lst("A1")], "fake"), make_source([_lst("B1")], "otra"))
+    fake = Flaky()
+    fake.down = True
+    sent = []
+    stats = runner.run(cfg, storage(fake), lambda h, p: sent.append(h), only=["fake", "otra"])
+    assert stats.notificados == 2 and len(sent) == 3  # 2 avisos + resumen de errores
+    assert "supabase" in stats.errores
+
+
+def test_reintento_recupera(fuentes):
+    cfg = fuentes(make_source([_lst("A1")]))
+    fake = Flaky()
+    st = storage(fake)
+    intentos = {"n": 0}
+    orig = st.commit
+
+    def commit():
+        intentos["n"] += 1
+        if intentos["n"] < 3:
+            raise RuntimeError("red")
+        orig()
+
+    st.commit = commit
+    stats = runner.run(cfg, st, lambda h, p: None, only=["fake"])
+    assert not stats.errores
+    assert fake.stored("fake", "A1")["notified_at"]
+
+
+# --- CLI ---------------------------------------------------------------------------------
+
+
+def _cfg(tmp_path, creds=True) -> Config:
+    cfg = Config()
+    cfg.data_dir = tmp_path
+    if creds:
+        cfg.supabase_url, cfg.supabase_service_key = URL, KEY
+    return cfg
+
+
+def test_cli_sin_credenciales(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "load_config", lambda: _cfg(tmp_path, creds=False))
+    for args in (["run", "--dry-run"], ["run"], ["list"]):
+        r = cli_runner.invoke(cli.app, args)
+        assert r.exit_code == 1
+        assert "SUPABASE_URL" in r.output
+
+
+def test_cli_list_con_dicts(tmp_path, monkeypatch):
+    fut = "2099-01-01T00:00:00+00:00"
+    fake = FakeSupabase(
+        [
+            row(
+                "pisoscom",
+                "A1",
+                60000.0,
+                notified_at="2026-12-01T10:00:00+00:00",
+                url="https://x/1",
+                municipio="Toledo",
+                first_seen=fut,
+            ),
+            row(
+                "pisoscom",
+                "A2",
+                70000.0,
+                status="descartado",
+                reason="caro",
+                url="https://x/2",
+                municipio=None,
+                first_seen=fut,
+            ),
+        ]
+    )
+    monkeypatch.setattr(cli, "load_config", lambda: _cfg(tmp_path))
+    monkeypatch.setattr(cli, "_http_client", httpx.Client(transport=httpx.MockTransport(fake)))
+    r = cli_runner.invoke(cli.app, ["list", "--days", "7"])
+    assert r.exit_code == 0, r.output
+    assert "Toledo" in r.output and "1 registros" in r.output and "caro" not in r.output
+    r = cli_runner.invoke(cli.app, ["list", "--all"])
+    assert "2 registros" in r.output and "caro" in r.output
+
+
+def test_cli_run_sale_con_1_si_falla_supabase(tmp_path, monkeypatch, fuentes):
+    cfg = _cfg(tmp_path)
+    fuentes(make_source([_lst("A1")]))
+    cfg.fuentes.pisoscom.activa = False
+    fake = Flaky()
+    fake.down = True
+    monkeypatch.setattr(cli, "load_config", lambda: cfg)
+    monkeypatch.setattr(cli, "_http_client", httpx.Client(transport=httpx.MockTransport(fake)))
+
+    def fake_run(cfg, st, **kw):
+        st.record(_lst("Z"), "ok")  # pendiente que no se podrá subir al cerrar
+        return runner.RunStats()
+
+    monkeypatch.setattr(cli, "run_once", fake_run)
+    r = cli_runner.invoke(cli.app, ["run"])
+    assert r.exit_code == 1
+    assert "Supabase" in r.output
+
+
+def test_cli_run_bloqueo_concurrente(tmp_path, monkeypatch):
+    cfg = _cfg(tmp_path)
+    monkeypatch.setattr(cli, "load_config", lambda: cfg)
+    with open(tmp_path / ".run.lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        r = cli_runner.invoke(cli.app, ["run"])
+    assert r.exit_code == 1 and "otro `pisos run`" in r.output
