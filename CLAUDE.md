@@ -46,7 +46,9 @@ aborts other sources nor loses detected notices (pending state stays in memory);
 `stats.errores["supabase"]`, reported on Telegram and `pisos run` exits 1. Delivery is at-least-once: if the
 process dies between send and flush the notice can repeat. `--dry-run` only reads, never writes to Supabase (`--cache` is ignored there). Only one `pisos run` at a time: a local lock (`data/.run.lock`) prevents overlapping runs on the same
 machine; runs from different machines can overwrite each other's notice state.
-The SQLite `Storage` and `pisos sync` still exist until AO-29 but `run`/`list` no longer use them.
+`SupabaseStorage` is the only persistence layer: SQLite (`Storage`), `pisos sync` and `pisos migrate-sqlite` were removed (AO-29).
+The scraper state lives in Supabase (`SUPABASE_URL` / `SUPABASE_SERVICE_KEY` in `.env`); `sync.py` only keeps `listing_to_row`, `SyncError` and the batch constants used by `SupabaseStorage`.
+The old SQLite DB was migrated once (AO-28) and is kept only as a local backup at `data/backup/pisos.db.pre-migracion` (git-ignored; don't delete it until the owner confirms everything works).
 
 - **`models.Listing`** is the single normalized type. Unknown fields stay `None`; `prefilter` ignores `None`
   so stubs with partial data (BOE search results have no price/municipio) still pass to `enrich`.
@@ -57,7 +59,7 @@ The SQLite `Storage` and `pisos sync` still exist until AO-29 but `run`/`list` n
   tested against real HTML saved in `tests/fixtures/<source>/` — when a site changes, re-download a page there.
 - **BOE** (`sources/boe.py`): POST search per province × state (PU, EJ), then `detalleSubasta.php?ver=1`
   (valor, tasación) and `ver=3` (bien: localidad, CP, situación posesoria, cargas). Multi-lot auctions
-  expand to one Listing per lot with id `SUB-XXX#<n>`; `Storage.has_prefix` handles that. m² is
+  expand to one Listing per lot with id `SUB-XXX#<n>`; `SupabaseStorage.has_prefix` handles that. m² is
   extracted from registry text, including Spanish number words (`sources/numbers.py`).
 - **pisos.com** (`sources/pisoscom.py`): `/venta/pisos-<prov>/hasta-<max>/fecharecientedesde-desc/<page>/`.
   The INE municipality code comes from each card's `data-ga-ecom` (`P45/M45165/...`; leading zeros are
@@ -108,7 +110,7 @@ The SQLite `Storage` and `pisos sync` still exist until AO-29 but `run`/`list` n
 ## Data files
 
 `data/municipios.csv` and `data/precios_mercado.csv` are generated and committed. `data/precios_manual.csv` is
-hand-edited by the owner (comment lines start with `#`). `data/pisos.db` (legacy) and logs are git-ignored.
+hand-edited by the owner (comment lines start with `#`). Logs and `data/backup/` are git-ignored.
 The INE site omits the FNMT intermediate certificate; `build_municipios.py` fetches it from FNMT and still
 verifies TLS — don't "fix" this by disabling verification.
 

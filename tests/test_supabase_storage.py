@@ -5,7 +5,6 @@ import pytest
 
 from pisos_baratos.config import Config
 from pisos_baratos.models import Listing
-from pisos_baratos.storage import Storage
 from pisos_baratos.supabase_storage import SupabaseStorage
 from pisos_baratos.sync import SyncError, listing_to_row
 
@@ -103,18 +102,6 @@ def test_notify_once_then_only_on_price_drop():
     assert not SupabaseStorage.should_notify(prev, make(58000), 0.05)  # -3,3 %
     assert SupabaseStorage.should_notify(prev, make(55000), 0.05)  # -8,3 %
     assert fake.stored("pisoscom", "A1")["last_notified_price"] == 60000
-
-
-def test_politica_identica_a_storage():
-    sqlite = Storage(":memory:")
-    sb = storage(FakeSupabase())
-    for st in (sqlite, sb):
-        st.record(make(), "ok")
-        st.mark_notified(make())
-    for price in (60000, 58000, 55000, None):
-        a = Storage.should_notify(sqlite.get("pisoscom", "A1"), make(price), 0.05)
-        b = SupabaseStorage.should_notify(sb.get("pisoscom", "A1"), make(price), 0.05)
-        assert a == b
 
 
 def test_carga_inicial_paginada_sin_peticion_por_anuncio():

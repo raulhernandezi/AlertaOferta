@@ -2,24 +2,19 @@
 
 from __future__ import annotations
 
-import csv
-import json
 import logging
 from typing import Annotated
 
 import httpx
 import typer
 
-from . import migrate
 from .config import load_config
-from .filters.geo import Geo
 from .models import Listing
 from .notify.format import format_listing
 from .notify.telegram import Telegram
 from .runner import run as run_once
-from .storage import Storage
 from .supabase_storage import SupabaseStorage
-from .sync import SupabaseSync, SyncError, listing_to_row
+from .sync import SyncError
 from .text import fmt_eur
 
 app = typer.Typer(add_completion=False, help="Alertas de pisos baratos (portales y subastas).")
@@ -193,138 +188,6 @@ def list_cmd(
             f"{(r['municipio'] or '?')[:25]:<25} {r['url']}{extra}"
         )
     typer.echo(f"{len(rows)} registros")
-
-
-@app.command("sync")
-def sync_cmd(
-    dry_run: Annotated[
-        bool, typer.Option("--dry-run", help="Solo cuenta los anuncios, sin enviar nada")
-    ] = False,
-) -> None:
-    """Sube a Supabase todos los anuncios 'ok' de la base de datos local (carga inicial)."""
-    cfg = load_config()
-    sync = None
-    if not dry_run:
-        sync = SupabaseSync.from_config(cfg, client=_http_client)
-        if sync is None:
-            typer.secho(
-                "Faltan SUPABASE_URL / SUPABASE_SERVICE_KEY en .env: no se puede sincronizar.",
-                fg="red",
-                err=True,
-            )
-            raise typer.Exit(1)
-    storage = Storage(cfg.db_path)
-    # Las filas guardadas antes de normalizar `provincia` se corrigen aquí al subirlas.
-    # Si falta o está corrupto `data/municipios.csv` se avisa y se sigue sin normalizar (no se
-    # bloquea la carga; las filas con `provincia` antigua no saldrán al filtrar por provincia).
-    municipios_csv = cfg.data_dir / "municipios.csv"
-    geo = None
-    try:
-        geo = Geo.load(municipios_csv)
-    except FileNotFoundError:
-        typer.secho(
-            f"Aviso: no existe {municipios_csv}; se sube sin normalizar provincia/municipio.",
-            fg="yellow",
-            err=True,
-        )
-    except (KeyError, ValueError, UnicodeDecodeError, csv.Error):
-        typer.secho(
-            f"Aviso: {municipios_csv} está corrupto; se sube sin normalizar provincia/municipio.",
-            fg="yellow",
-            err=True,
-        )
-    try:
-        rows = []
-        for r in storage.all_ok():
-            if not r["data"]:
-                continue
-            listing = Storage.listing_from_row(r)
-            if geo is not None:
-                geo.normalize(listing)
-            rows.append(
-                listing_to_row(
-                    listing,
-                    "ok",
-                    r["first_seen"],
-                    r["last_seen"],
-                    sumar_cargas=cfg.subastas.sumar_cargas,
-                )
-            )
-    except (json.JSONDecodeError, TypeError) as e:
-        typer.secho(f"Datos locales corruptos: {type(e).__name__}", fg="red", err=True)
-        raise typer.Exit(1) from None
-    finally:
-        storage.close()
-    if sync is None:
-        typer.echo(f"[dry-run] {len(rows)} anuncios se sincronizarían")
-        return
-    try:
-        n = sync.upsert(rows)
-    except SyncError as e:
-        typer.secho(f"Error al sincronizar: {e}", fg="red", err=True)
-        raise typer.Exit(1) from None
-    typer.echo(f"{n} anuncios sincronizados con Supabase")
-
-
-@app.command("migrate-sqlite")
-def migrate_sqlite_cmd(
-    dry_run: Annotated[
-        bool, typer.Option("--dry-run", help="Solo cuenta los anuncios por estado, sin enviar nada")
-    ] = False,
-) -> None:
-    """Migración única: sube TODO data/pisos.db (ok, descartados y avisos) a Supabase."""
-    cfg = load_config()
-    url, key = cfg.supabase_url, cfg.supabase_service_key
-    if not dry_run and not (url and key):
-        typer.secho(
-            "Faltan SUPABASE_URL / SUPABASE_SERVICE_KEY en .env: no se puede migrar.",
-            fg="red",
-            err=True,
-        )
-        raise typer.Exit(1)
-    if not cfg.db_path.exists():
-        typer.secho(f"No existe {cfg.db_path}: no hay nada que migrar.", fg="red", err=True)
-        raise typer.Exit(1)
-    geo = None
-    municipios_csv = cfg.data_dir / "municipios.csv"
-    try:
-        geo = Geo.load(municipios_csv)
-    except FileNotFoundError:
-        typer.secho(
-            f"Aviso: no existe {municipios_csv}; se migra sin normalizar provincia/municipio.",
-            fg="yellow",
-            err=True,
-        )
-    except (KeyError, ValueError, UnicodeDecodeError, csv.Error):
-        typer.secho(
-            f"Aviso: {municipios_csv} está corrupto; se migra sin normalizar provincia/municipio.",
-            fg="yellow",
-            err=True,
-        )
-    storage = Storage(cfg.db_path)
-    try:
-        sqlite_rows = migrate.read_sqlite(storage.db)
-        existing = {}
-        if not dry_run:
-            existing = migrate.fetch_existing(url, key, _http_client)  # type: ignore[arg-type]
-        plan = migrate.build_plan(sqlite_rows, existing, geo, cfg.subastas.sumar_cargas)
-        if plan.sin_datos:
-            typer.secho(
-                f"Aviso: {plan.sin_datos} filas sin datos completos; se migran solo con "
-                "sus columnas básicas.",
-                fg="yellow",
-                err=True,
-            )
-        if dry_run:
-            typer.echo(f"[dry-run] Se migrarían {plan.resumen()}")
-            return
-        migrate.upload(plan, url, key, _http_client)  # type: ignore[arg-type]
-    except SyncError as e:
-        typer.secho(f"Error al migrar: {e}", fg="red", err=True)
-        raise typer.Exit(1) from None
-    finally:
-        storage.close()
-    typer.echo(f"Migrados {plan.resumen()}")
 
 
 if __name__ == "__main__":

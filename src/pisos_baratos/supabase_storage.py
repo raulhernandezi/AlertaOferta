@@ -1,6 +1,6 @@
 """Persistencia en Supabase: qué se ha visto, qué se ha notificado y a qué precio.
 
-Misma interfaz pública que `storage.Storage` (SQLite). Al crearlo carga en memoria, con consultas
+Única persistencia del scraper. Al crearlo carga en memoria, con consultas
 paginadas, el estado de todo lo ya conocido; las escrituras se acumulan y se suben por lotes en
 `flush()` (que `commit()` y `close()` también llaman).
 """
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import logging
 import threading
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -16,7 +17,6 @@ import httpx
 
 from .config import Config
 from .models import Listing
-from .storage import Stored
 from .sync import BATCH_SIZE, TIMEOUT, SyncError, listing_to_row
 
 log = logging.getLogger(__name__)
@@ -37,6 +37,17 @@ def _quote(value: str) -> str:
 
 def _num(value: Any) -> float | None:
     return None if value is None else float(value)
+
+
+@dataclass
+class Stored:
+    source: str
+    source_id: str
+    price: float | None
+    status: str
+    reason: str | None
+    notified_at: str | None
+    last_notified_price: float | None
 
 
 class SupabaseStorage:
@@ -130,7 +141,7 @@ class SupabaseStorage:
     def _index(self, source: str, source_id: str) -> None:
         self._by_base.setdefault((source, source_id.split("#", 1)[0]), set()).add(source_id)
 
-    # --- Interfaz de Storage --------------------------------------------------------------
+    # --- Interfaz pública --------------------------------------------------------------
 
     def get(self, source: str, source_id: str) -> Stored | None:
         with self._lock:
@@ -204,7 +215,7 @@ class SupabaseStorage:
 
     @staticmethod
     def should_notify(previous: Stored | None, listing: Listing, drop_threshold: float) -> bool:
-        """Misma política que `Storage.should_notify`."""
+        """Una vez por anuncio; de nuevo solo si el precio baja al menos `drop_threshold`."""
         if previous is None or previous.notified_at is None:
             return True
         if previous.last_notified_price and listing.price:
