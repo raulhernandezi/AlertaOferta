@@ -17,15 +17,26 @@ from dataclasses import dataclass
 from ..models import Listing
 from ..text import norm
 
-# Frases negadas que se eliminan antes de buscar (solo palabras seguidas, sin puntuación).
+_ART = r"(?:(?:la|las|una|un|el|otra|ninguna|ningun|esta|de)\s+)*"
+_OBJ = r"(?:subast\w*|cesion de remate)"
+# Negaciones pegadas a la frase de subasta, sin saltar palabras arbitrarias: "sin subasta",
+# "no es (una) subasta", "fuera de subasta", "evita la subasta", "olvidate de subastas"...
+# ("No se puede visitar en subasta" o "no ocupada en subasta judicial" NO son negaciones.)
 _NEGATIONS = re.compile(
-    r"\b(?:sin|ni|no|nunca|evit\w+|fuera de|libre de|libres de|exento de|nada de)\s+"
-    r"(?:\w+\s+){0,4}?(?:subast\w*|cesion de remate)"
+    rf"\b(?:sin|ni|nunca|libre de|libres de|fuera de|exento de|nada de|olvidate de|olvida)"
+    rf"\s+(?:pasar por\s+)?{_ART}{_OBJ}"
+    rf"|\bevit\w+\s+{_ART}{_OBJ}"
+    rf"|\bno\s+(?:es|son|esta|estan|sera|se trata de|se vende|se encuentra|procede de|viene de"
+    rf"|hay|existe|existen|requiere|necesita|precisa)\s+(?:(?:en|por|via|mediante)\s+)?{_ART}{_OBJ}"
+)
+# Compra ya hecha ("adquirido en subasta", "adjudicado por subasta"): venta directa, no subasta.
+_YA_ADQUIRIDO = re.compile(
+    rf"\b(?:adquirid|adjudicad|comprad|rematad|obtenid)[oa]s?\s+(?:\w+\s+){{0,2}}?"
+    rf"(?:en|por|mediante|via)\s+{_ART}{_OBJ}"
 )
 
 _SUBASTA = re.compile(r"\bsubast(?:a|as|ada|ado|ar)\b|\ben subasta\b")
 _CESION_REMATE = re.compile(r"\bcesion (?:de|del) remate\b")
-_EJECUCION = re.compile(r"\bprocedimiento de ejecucion\b|\bproceso de adjudicacion\b")
 
 _ORIGEN: list[tuple[str, re.Pattern[str]]] = [
     ("notarial", re.compile(r"\bnotarial|\bnotari[oa]\b")),
@@ -38,7 +49,7 @@ _ORIGEN: list[tuple[str, re.Pattern[str]]] = [
     ),
     (
         "judicial",
-        re.compile(r"\bjudicial|\bjuzgado|\btribunal|\bcesion (?:de|del) remate\b|\bejecucion\b"),
+        re.compile(r"\bjudicial|\bjuzgado|\btribunal|\bcesion (?:de|del) remate\b"),
     ),
 ]
 
@@ -56,8 +67,8 @@ class AuctionSignal:
 
 
 def detect(text: str | None) -> AuctionSignal:
-    t = _NEGATIONS.sub(" ", norm(text))
-    m = _SUBASTA.search(t) or _CESION_REMATE.search(t) or _EJECUCION.search(t)
+    t = _YA_ADQUIRIDO.sub(" ", _NEGATIONS.sub(" ", norm(text)))
+    m = _SUBASTA.search(t) or _CESION_REMATE.search(t)
     if not m:
         return AuctionSignal()
     origen = next((name for name, rx in _ORIGEN if rx.search(t)), None)

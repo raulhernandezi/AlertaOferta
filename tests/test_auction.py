@@ -37,6 +37,44 @@ def test_frases_negadas_o_sin_relacion_no_marcan(texto):
     assert not detect(texto).is_auction
 
 
+@pytest.mark.parametrize(
+    "texto",
+    [
+        "No se puede visitar en subasta",
+        "Vivienda no ocupada en subasta judicial",
+        "No se puede visitar ni financiar la subasta",
+        "No se puede visitar ni financiar, subasta judicial",
+        "Inmueble en proceso de subasta",
+        "Cesión de remate sin posesión",
+        "Fase de solicitud de subasta",
+        "Precio valorado a efectos de subasta",
+        "Se vende en subasta judicial",
+    ],
+)
+def test_negaciones_lejanas_no_anulan_la_subasta(texto):
+    assert detect(texto).is_auction
+
+
+@pytest.mark.parametrize(
+    "texto",
+    [
+        "Piso adquirido en subasta, vendo directamente",
+        "Vivienda adjudicada en subasta hace años, venta directa",
+        "Olvídate de subastas y compra con escritura inmediata",
+        "No está en subasta",
+        "No es subasta",
+        "Procedimiento de ejecución hipotecaria finalizado",
+        "Proceso de adjudicación completado, vivienda del banco",
+    ],
+)
+def test_falsos_positivos_conocidos(texto):
+    assert not detect(texto).is_auction
+
+
+def test_ejecucion_no_implica_origen_judicial():
+    assert detect("Subasta por ejecución").origen is None
+
+
 def test_negacion_no_se_extiende_por_la_puntuacion():
     assert detect("No se puede visitar. Inmueble en subasta.").is_auction
 

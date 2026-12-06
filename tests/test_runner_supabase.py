@@ -303,13 +303,15 @@ def test_reevaluar_reclasifica_sin_reenviar_avisos_ya_enviados():
             _fila("OK_SIN_AVISO", "ok", SUBASTA),
             _fila("DESCARTADO", "descartado", SUBASTA, price=100000.0, reason="precio"),
             _fila("NORMAL", "ok", "Piso normal reformado"),
+            _fila("DESC_OCUP", "descartado", SUBASTA, price=100000.0, reason="ocupado («…»)"),
+            _fila("DESC_RECORTE", "descartado", SUBASTA + "...", price=100000.0, reason="precio"),
             _fila("OCUPADO", "ok", SUBASTA + " Está okupado.", notified_at=avisado),
         ]
     )
     cfg = Config()
     sent = []
     stats = runner.reevaluar(cfg, storage(fake), lambda h, p: sent.append(h))
-    assert stats.vistos == 4  # el NORMAL no se toca
+    assert stats.vistos == 6  # el NORMAL no se toca
     assert stats.notificados == 1 and len(sent) == 1
     assert sent[0].startswith("#subasta #judicial") and "100.000 €" in sent[0]
     s = fake.stored
@@ -322,12 +324,25 @@ def test_reevaluar_reclasifica_sin_reenviar_avisos_ya_enviados():
     assert s("pisoscom", "OCUPADO")["status"] == "descartado"
     assert s("pisoscom", "OCUPADO")["notified_at"] == avisado
     assert s("pisoscom", "NORMAL")["is_auction"] is False
-    assert len(stats.reclasificados) == 4
+    # descartados por ocupación o con solo el recorte del listado: ok, pero sin avisar y marcados
+    for sid in ("DESC_OCUP", "DESC_RECORTE"):
+        assert s("pisoscom", sid)["status"] == "ok" and s("pisoscom", sid)["notified_at"] is None
+    marcadas = [x for x in stats.reclasificados if "SIN AVISAR" in x]
+    assert len(marcadas) == 2 and len(stats.reclasificados) == 6
 
     # segunda pasada: ya son subasta, no hay nada que re-evaluar ni avisar
     sent.clear()
     stats = runner.reevaluar(cfg, storage(fake), lambda h, p: sent.append(h))
     assert stats.vistos == 0 and sent == []
+
+
+def test_reevaluar_quita_el_warning_antiguo_de_intermediario():
+    fila = _fila("I", "ok", SUBASTA)
+    fila["warnings"] = ["anuncio de subasta vía intermediario: el precio es orientativo"]
+    fake = FakeSupabase([fila])
+    runner.reevaluar(Config(), storage(fake), None)
+    w = fake.stored("pisoscom", "I")["warnings"]
+    assert not any("intermediario" in x for x in w) and any("subasta detectada" in x for x in w)
 
 
 def test_reevaluar_conserva_warnings_previos():

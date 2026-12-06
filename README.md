@@ -81,7 +81,7 @@ uv run pisos run -s boe          # solo una fuente (boe | pisoscom | solvia)
 uv run pisos run --dry-run -v    # muestra aceptados y motivos de descarte, sin guardar ni enviar (nunca escribe en Supabase)
 uv run pisos run --dry-run --cache  # (--cache se ignora: un dry-run no escribe nunca)
 uv run pisos run --reevaluar --dry-run  # sin rastrear: qué cambiaría al re-evaluar lo guardado cuyo texto indica subasta
-uv run pisos run --reevaluar     # lo aplica; solo avisa de lo que pasa de descartado a aceptado
+uv run pisos run --reevaluar     # lo aplica; solo avisa de lo descartado antes por precio con texto completo (el resto queda en ok marcado «SIN AVISAR»)
 uv run pisos list --days 7       # lo aceptado esta semana (--all incluye descartados)
 ```
 

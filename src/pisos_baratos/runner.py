@@ -201,10 +201,12 @@ def reevaluar(
     que aún no están marcados como subasta pero cuyo texto sí lo indica, se pasan por el
     pipeline y se guardan con el nuevo estado.
 
-    Avisos: solo se envía el de un anuncio que antes estaba descartado y ahora se acepta (y no
-    había sido avisado). Un anuncio ya `ok` o ya avisado se actualiza en silencio, aunque
-    cambie de etiqueta; si pasa a descartado se guarda como descartado. Los warnings previos se
-    conservan (los de la ficha original no se pueden regenerar) y se añaden los nuevos.
+    Avisos (conservador): solo se avisa de un anuncio descartado ANTES por precio, nunca avisado,
+    cuyo texto guardado es completo y que ahora se acepta. Un descartado por ocupación o por
+    cualquier otro motivo, o cuyo texto es solo el recorte del listado ("..."), se deja en `ok`
+    sin avisar y se marca en el resumen. Un anuncio ya `ok` o ya avisado se actualiza en silencio;
+    si pasa a descartado se guarda así. Los warnings previos se conservan (los de la ficha
+    original no se pueden regenerar), salvo el antiguo de "subasta vía intermediario".
     """
     pipeline = build_pipeline(cfg)
     stats = RunStats()
@@ -220,6 +222,7 @@ def reevaluar(
         prev_ok = prev is not None and prev.status == "ok"
         # Restablece lo que calculan los filtros (se recalcula; los warnings se conservan).
         listing.is_cesion_remate = False
+        listing.warnings = [w for w in listing.warnings if "vía intermediario" not in w]
         listing.discount = listing.ref_eur_m2 = listing.ref_source = None
         d = pipeline.evaluate(listing)
         if d.ok:
@@ -229,15 +232,26 @@ def reevaluar(
         else:
             status, reason = "descartado", d.reason
             stats.descartados[d.kind] = stats.descartados.get(d.kind, 0) + 1
-        cambio = (
-            f"{listing.source}:{listing.source_id} {'ok' if prev_ok else 'descartado'} → {status}"
+        # Un descartado se avisa solo si lo rechazó el precio y el texto guardado es el completo:
+        # si fue por ocupación o solo se vio el recorte del listado, la ocupación no está verificada.
+        seguro = (
+            prev is not None
+            and (prev.reason or "").startswith("precio")
+            and not listing.description.rstrip().endswith("...")
         )
-        stats.reclasificados.append(cambio + (f" ({reason})" if reason else ""))
         notify = (
             d.ok
             and not prev_ok
+            and seguro
             and SupabaseStorage.should_notify(prev, listing, cfg.criterios.aviso_bajada_precio)
         )
+        cambio = (
+            f"{listing.source}:{listing.source_id} {'ok' if prev_ok else 'descartado'} → {status}"
+        )
+        cambio += f" ({reason})" if reason else ""
+        if d.ok and not prev_ok and not notify:
+            cambio += f" [SIN AVISAR: antes descartado por «{(prev.reason or '?')[:60]}», a revisar a mano]"
+        stats.reclasificados.append(cambio)
         if notify:
             stats.aceptados.append(listing)  # los que se avisarían (o se avisan)
         if dry_run:

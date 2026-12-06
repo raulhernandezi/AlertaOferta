@@ -96,7 +96,7 @@ def run(
         typer.Option(
             "--reevaluar",
             help="No rastrea: re-evalúa lo guardado cuyo texto indica subasta. "
-            "Solo avisa de lo que pasa de descartado a aceptado",
+            "Solo avisa de lo descartado antes por precio con texto completo",
         ),
     ] = False,
 ) -> None:
