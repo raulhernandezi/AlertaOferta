@@ -54,7 +54,7 @@ export default function App() {
           <div className="usuario">
             <span className="usuario-nombre">Hola, {name}</span>
             <button type="button" className="boton boton-cabecera" onClick={cambiar}>
-              Cambiar nombre
+              Cambiar usuario
             </button>
           </div>
         </div>

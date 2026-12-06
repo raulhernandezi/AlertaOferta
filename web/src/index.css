@@ -234,22 +234,44 @@ h3 {
 .nombre-form h2 {
   font-size: 1.5rem;
 }
-.nombre-form label {
-  font-weight: 600;
+.usuarios-lista {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
-.nombre-form input {
-  font: inherit;
+.usuarios-lista legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+.usuario-opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--borde-control);
   border-radius: var(--radio-chico);
-  background: #fff;
+  background: var(--superficie);
+  cursor: pointer;
 }
-.nombre-form input[aria-invalid='true'] {
-  border-color: var(--rojo);
+.usuario-opcion:has(input:checked) {
+  border-color: var(--cobalto);
+  outline: 2px solid var(--cobalto);
+  outline-offset: -2px;
+  font-weight: 600;
 }
-.contador {
-  text-align: right;
+.usuario-opcion:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px var(--senal);
+}
+.usuario-opcion input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--cobalto);
 }
 .error-campo {
   margin: 0;

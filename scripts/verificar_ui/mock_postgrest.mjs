@@ -45,7 +45,7 @@ http
     if (req.method === 'OPTIONS') return res.writeHead(204, cors).end()
     if (u.pathname.startsWith('/rest/v1/')) {
       const t = u.pathname.split('/').pop()
-      let data = t === 'listings' ? items : []
+      let data = t === 'listings' ? items : t === 'usuarios' ? ['Jose', 'Puga', 'Raúl H', 'Raúl J'].map((nombre) => ({ nombre })) : []
       if (t === 'listings' && u.searchParams.get('source')) {
         const s = u.searchParams.get('source').replace('eq.', '')
         const id = u.searchParams.get('source_id')?.replace('eq.', '')
