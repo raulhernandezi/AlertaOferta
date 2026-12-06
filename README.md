@@ -112,8 +112,8 @@ La web de anuncios usa [Supabase](https://supabase.com) (Postgres, **plan Free**
 el scraper escribe con la service key y el frontend estático solo lee/escribe con la anon key.
 
 1. Alta del proyecto: en <https://supabase.com/dashboard> → *New project* (organización en plan
-   Free, nombre `pisos-baratos`, región de Europa). El proyecto actual es `egimuxzpwvtkpfghyfsy`
-   (región `eu-west-3`, París).
+   Free, nombre `pisos-baratos`, región de Europa). El identificador del proyecto (`<ref-del-proyecto>`) aparece en la URL del Dashboard
+   (el proyecto actual está en la región `eu-west-3`, París).
 2. Esquema: abre *SQL Editor*, pega el contenido de [`supabase/schema.sql`](supabase/schema.sql) y
    ejecútalo. Es idempotente: se puede relanzar sin romper nada. Crea `listings`, `favorites` y
    `comments`, sus índices y las políticas RLS.
@@ -123,14 +123,14 @@ el scraper escribe con la service key y el frontend estático solo lee/escribe c
 Valores para el frontend (la anon key es pública por diseño; los permisos los limita RLS):
 
 ```
-URL:  https://egimuxzpwvtkpfghyfsy.supabase.co
-anon: sb_publishable_NSS0UKzPFet1xCeySSFFSA_WQK0VOAv
+URL:  https://<ref-del-proyecto>.supabase.co
+anon: sb_publishable_<tu-clave>
 ```
 
 La **service_role key se salta RLS: va SOLO en el `.env` del scraper**, nunca en el frontend ni en git:
 
 ```
-SUPABASE_URL=https://egimuxzpwvtkpfghyfsy.supabase.co
+SUPABASE_URL=https://<ref-del-proyecto>.supabase.co
 SUPABASE_SERVICE_KEY=<service_role key del Dashboard>
 ```
 
