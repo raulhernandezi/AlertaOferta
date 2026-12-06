@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Portal de Subastas Electr&#xF3;nicas</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="Keywords" content="Subastas">
+    <meta name="Description" content="Portal de Subastas de la Agencia Estatal Bolet&#xED;n Oficial del Estado">
+    <!--[if lt IE 10]>
+    <link rel="stylesheet" type="text/css" href="/estilos/subastas_ie9.css" />
+    <![endif]-->
+    <!--[if lt IE 9]>
+    <link rel="stylesheet" type="text/css" href="/estilos/subastas_ie8.css" />
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="/estilos/portalSubastas.css" title="comun" type="text/css"/>
+    <link rel="stylesheet" href="/estilos/buscar.css" title="comun" type="text/css"/>
+  </head>
+  <body>
+    <!-- Cabecera -->
+    <div id="cabecera">
+      <!-- Accesibilidad -->
+      <ul class="fuera">
+        <li><a accesskey="c" href="#contenido">Ir a contenido</a></li>
+      </ul>
+      <!-- Comienza la franja blanca con logos y enlaces a la derecha -->
+      <div id="logoInicio">
+        <span class="pc tablet" id="logoPresidenciaMovil">
+          <a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia">
+            <img src="/imagenes/logoMPRmovil.png" alt="Ministerio de la Presidencia">
+          </a>
+        </span>
+        <span id="logoPresidencia">
+          <a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia">
+            <img src="/imagenes/logoMPR.png" srcset="/imagenes/logoMPR.svg" alt="Ministerio de la Presidencia">
+          </a>
+        </span>
+        <span class="movil">
+          <a href="/" title="Ir a la p&#xE1;gina de inicio">
+            <img alt="Portal de Subastas" src="/imagenes/portal_subastas_270.png" srcset="/imagenes/portal_subastas_270.svg" />
+          </a>
+        </span>
+      </div><!-- Fin de logoInicio -->
+      <h1>
+        <a href="/" title="Ir a la p&#xE1;gina de inicio">
+          Portal de Subastas
+        </a>
+      </h1>
+      <p class="fuera">Portal de Subastas de la Agencia Estatal Bolet&#xED;n Oficial del Estado</p>
+      <span id="logoBOE">
+        <a href="https://www.boe.es" title="Ir a la p&#xE1;gina de la Agencia Estatal Bolet&#xED;n Oficial del Estado">
+          <img src="/imagenes/logo_boe.png"  alt="Agencia Estatal Bolet&#xED;n Oficial del Estado">
+        </a>
+      </span>
+    </div> <!-- #cabecera -->
+    <!-- Cuerpo -->
+    <div id="cuerpo">
+      <div id="top" class="banda-menu">
+        <div id="menu_principal" class="menu-wrapper">
+          <ul>
+            <li class="inicio pc tablet">
+              <a href="https://subastas.boe.es/index.php"><span>Inicio</span></a>
+            </li>
+            <li class="buscar">
+              <a href="https://subastas.boe.es/subastas_ava.php">
+                <span class="pc tablet">Buscar</span>
+                <span class="movil"><img alt="Buscar" src="/imagenes/logoBuscar_blanco.png" srcset="/imagenes/logoBuscar_blanco.svg"></span>
+              </a>
+            </li>
+            <li class="ayuda">
+              <a href="https://subastas.boe.es/ayuda.php">
+                <span class="pc tablet">Ayuda</span>
+                <span class="movil"><img alt="Ayuda" src="/imagenes/ayuda.png" srcset="/imagenes/ayuda.svg"></span>
+              </a>
+            </li>
+            <li  class="botonAcceso ico_acceso">
+              <a href="https://subastas.boe.es/acceso.php">
+                <span class="tablet pc">
+                  Iniciar sesi&#xF3;n<span class="luz">Pulse para acceder o registrarse como usuario en el Portal de Subastas</span>
+                </span>
+                <span class="movil"><img alt="Iniciar sesi&#xF3;n" src="/imagenes/logoAcceso.png" srcset="/imagenes/logoAcceso.svg"></span>
+              </a>
+            </li> 
+          </ul>
+        </div><!-- #menu_principal -->
+      </div><!-- .banda-menu -->
+      <p class="disclaimer">
+        <span id="fechaOficial">%45696000, %5 56 %del mediod&#xED;a 56 %2026</span>
+        <span id="horaOficial">%12:%12:%0</span>
+        <span id="usoHorario" title="Hora Central Europea / Central European Time">CET</span>
+      </p>
+      <script>
+         var hoy = new Date(2026,12-1,5,12,41,36); 
+         function reloj(){
+            var hora = hoy.getHours(); 
+            var minutos = hoy.getMinutes(); 
+            var segundos = hoy.getSeconds(); 
+            if (hora<=9) hora = "0" + hora; 
+            if (minutos<=9) minutos = "0" + minutos; 
+            if (segundos<=9) segundos = "0" + segundos; 
+            var horaFinal = hora + ":" + minutos + ":" + segundos; 
+            var dia = new Array('Domingo','Lunes','Martes','Mi&#xe9;rcoles','Jueves','Viernes','S&#xe1;bado'); 
+            var mes = new Array('Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'); 
+            var anio = hoy.getFullYear(); 
+            var fecha = dia[hoy.getDay()] + ', ' + hoy.getDate() + ' de '  + mes[hoy.getMonth()] + ' de ' + anio ; 
+
+            document.getElementById('fechaOficial').innerHTML = fecha;
+            document.getElementById('horaOficial').innerHTML = horaFinal;
+
+            hoy.setSeconds(hoy.getSeconds() +1);
+            setTimeout('reloj()',1000);
+         } 
+         reloj();
+      </script>
+      <div id="contenedor">
+        <div id="contenido">
+          <h2>Subastas. Búsqueda avanzada</h2>
+          <div>
+            <ul class="navlist">
+              <li class="label"><a href="./subastas_ava.php?accion=&amp;id_busqueda=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY" >B&#xFA;squeda</a></li>
+              <li class="label"><a href="./subastas_ava.php?accion=Mas&amp;id_busqueda=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY" class="current">Resultados</a></li>
+              <li class="label"><a href="./subastas_ava.php?accion=Fav&amp;id_busqueda=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY" class="guardar">Guardar<span class="pc tablet"> b&#xFA;squeda</span><img src="/imagenes/logoMiBOE_azul.png" srcset="/imagenes/logoMiBOE_azul.svg" alt="Sesi&#xF3;n activa"/></a></li>
+            </ul>
+          </div>
+          <div class="paginar">
+            <p>Resultados 1 a 50 de 54</p>
+          </div>
+          <div class="paginar2">
+            <ul>
+              <li>
+                <span class="fuera">Está usted en la página de resultados número </span>
+                <span class="current">1</span>
+              </li>
+              <li>
+                <a href="subastas_ava.php?accion=Mas&amp;id_busqueda=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY-50-50">2</a>
+              </li>
+              <li>
+                <a href="subastas_ava.php?accion=Mas&amp;id_busqueda=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY-50-50"><abbr title="Página">Pág.</abbr> siguiente</a>
+              </li>
+            </ul>
+          </div>
+          <div class="listadoResult">
+            <ul>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2026-26R2886001633</h3>
+                <h4>U.R. SUBASTAS MADRID - MADRID (AEAT)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>100% PLENO DOMINIO VIVIENDA CL ABOGADOS LABORALISTAS 5,1,MEJORADA DEL CAMPO (MADRID) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2026-26R2886001633&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2026-26R2886001633"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2026-26R2886001633&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2026-26R2886001633">Más... (Referencia SUB-AT-2026-26R2886001633)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2024-240517</h3>
+                <h4>JUZGADO 1 INST E INSTRUCC. 3 - NAVALCARNERO </h4>
+                <p>Expediente: 0421/10</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>FINCA NUMERO 15. VIVIENDA SEÑALADA CON EL NUMERO 15, DEL
+          CONJUNTO URBANISTICO DENOMINADO “RESIDENCIAL GARAYOA”
+          CONSTRUIDO SOBRE LA MANZANA J EN EL SECTOR DE LA CARCABA. TIENE SU ACCESO PRINCIPAL POR LA CALLE SIERRA DE ARACENA, NUMERO 29, ARROYOMOLINOS.
+          FINCA REGISTRAL Nº 2755 DEL REGISTRO DE LA PROPIEDAD Nº 1 DE NAVALCARNERO inscrita al folio 104, tomo 1258, libro 59. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2024-240517&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2024-240517"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2024-240517&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2024-240517">Más... (Referencia SUB-JA-2024-240517)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-264096</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 31 - MADRID </h4>
+                <p>Expediente: 0118/21</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>FINCA REGISTRAL 2784. REGISTRO DE LA PROPIEDAD Nº 42 DE MADRID  </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-264096&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-264096"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-264096&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-264096">Más... (Referencia SUB-JA-2026-264096)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-264455</h3>
+                <h4>Sección Civil TI Badalona. Plz. n 6 - BADALONA </h4>
+                <p>Expediente: 1323/20</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>URBANA.- Número trescientos -1930- Piso primero puerta primera, vivienda de la escalera o portal número diez, que forma parte del bloque denominado A-5, con frente a la calle Marte números veinticuatro, veintidós, veinte,
+          dieciocho, dieciseis, catorce, doce, diez, ocho, seis, cuatro y dos, sito en el término municipal de Sant Adrià de Besòs, paraje "La Mina", que se compone de vestíbulo, comedor con terraza, tres dormitorios, baño y cocina; tiene una superficie de SESENTA Y UN METROS. OCHENTA Y UN DECIMETROS CUADRADOS, y LINDA: Por su frente, Sur, tomando como tal el del total edificio, con caja y rellano de la escalera por donde tiene su puerta de entrada y patio interior de luces; por el Este, con vivienda puerta segunda de su misma planta yescalera; por el Norte, en proyección vertical y mediando en parte terraza, con finca deprocedencia; y por el Oeste, en parte mediando terraza, con vivienda puerta primera de su misma planta perteneciente a la escalera o portal número doce. Finca nº. 10.062 de Sant Adrià de Besòs inscrita al Tomo 2107, Libro 684, del Registro de la Propiedad nº. 2 de Santa Coloma de Gramenet.  </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-264455&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-264455"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-264455&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-264455">Más... (Referencia SUB-JA-2026-264455)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268014</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 18 - MADRID </h4>
+                <p>Expediente: 0137/16</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>FINCA REGISTRAL 85015 REG. PROP. 21 MADRID, CALLE ANTONIO SALCES 3 BAJO IZQUIERDA MADRID, CONSTA COMEDOR, TRES DORMITORIOS, COCINA, CUARTO DE BAÑO, VESTÍBULO Y PASILLO. 62 METROS CUADRADOS APROX. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268014&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268014"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268014&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268014">Más... (Referencia SUB-JA-2026-268014)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268270</h3>
+                <h4>Sección Civil TI Móstoles. Plz.n 6 - MOSTOLES </h4>
+                <p>Expediente: 0370/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Finca registral nº 27069. Inmueble sito en C/ Malvarrosa, 15 - 4º A. 28931 Móstoles (Madrid). Inscrita en el Registro de la Propiedad de Móstoles nº 2, al Tomo 1534, Libro 373, Folio 43. Inscripción 2ª </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268270&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268270"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268270&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268270">Más... (Referencia SUB-JA-2026-268270)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268385</h3>
+                <h4>Sección Civil TI Fuenlabrada. Plz. n 3 - FUENLABRADA </h4>
+                <p>Expediente: 0852/14</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p> FINCA   REGISTRAL-   DESCRIPCIÓN:   URBANA   Nº   36901,   INSCRITA   EN   EL REGISTRO  DE  LA  PROPIEDAD  Nº  2  DE  FUENLABRADA  AL  TOMO  1563,  LIBRO 467,  FOLIO  139,  ALTA  4ª  SITA  EN  LA  AVENIDA  DE  LA  UNIVERSIDAD  Nº  17  – PORTAL 6- 2º A DE FUENLABRADA. ESTA  FINCA  TIENE  VINCULADOS  EL  CUARTO  TRASTERO  Y  LA  PLAZA  DE APARCAMIENTO QUE SE DESCRIBEN:CUARTO  TRASTERO  Nº  81,  TAMBIÉN  DENOMINADO  3-A  EN  LA  CÉDULA  DE CALIFICACIÓN  DEFINITIVA,  SITUADO  EN  LA  PLANTA  DE  ÁTICO  DE  DICHO EDIFICIO  Y  PLAZA  DE  APARCAMIENTO  Nº  10,  PARA  VEHÍCULO  AUTOMÓVIL EN PLANTA SÓTANO </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268385&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268385"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268385&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268385">Más... (Referencia SUB-JA-2026-268385)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268726</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 100 - MADRID </h4>
+                <p>Expediente: 0253/21</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Finca Registral 601. Inscrita en el Registro de la Propiedad 36 de Madrid, al tomo 1174, libro 11, folio 9, inscripción 4ª.  </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268726&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268726"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268726&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268726">Más... (Referencia SUB-JA-2026-268726)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268756</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 60 - MADRID </h4>
+                <p>Expediente: 0199/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>VIVIENDA UNIFAMILIAR EN CUANTO A 1/3 PARTE INDIVISA URBANIZACIÓN MONTECLARO AVD MONTECLARO 9FINCA 12992 DEL REGISTRO DE LA PROPIEDAD 1 DE POZUELO DE ALARCON </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268756&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268756"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268756&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268756">Más... (Referencia SUB-JA-2026-268756)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268770</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 31 - MADRID </h4>
+                <p>Expediente: 0117/25</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>FR 34691 RP Nº 17 DE MADRID-VIVIENDA SITA EN LA CALLE GRANADINA NUNERO 4, PLANTA TERCERA PUERTA IZDA DE MADRID </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268770&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268770"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268770&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268770">Más... (Referencia SUB-JA-2026-268770)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268789</h3>
+                <h4>Sección Civil TI Móstoles. Plz.n 4 - MOSTOLES </h4>
+                <p>Expediente: 0127/25</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Parcela de 424´88 metros cuadrados con vivienda unifamiliar pareada de 106´60 metros cuadrados, situada en la C/ Albinoni, nº 7, de Villanueva de la Cañada. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268789&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268789"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268789&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268789">Más... (Referencia SUB-JA-2026-268789)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268827</h3>
+                <h4>Sección Civil TI Arganda del Rey. Plz.n 1 - ARGANDA DEL REY </h4>
+                <p>Expediente: 0040/18</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 07/12/2026 a las 18:00:00]</p>
+                <p>Finca Registral nº 13.849 sita en Villarejo de Salvanés e inscrita en el Registro
+          de la Propiedad nº 1 de Arganda del Rey, en Folio 90, Libro 149 y Tomo 202.
+          URBANA. SOLAR sito en la calle AUTONOMIA, señalado con el número
+          VEINTIOCHO, en caso urbano de Villarejo de Salvanés. Ocupa una superficie de ciento
+          treinta metros cuadrados, aproximadamente. Linda: derecha entrando, de Juan Domingo
+          Rubio; izquierda, de Agapito y Carmen Díaz Galisteo; fondo, de Hilario Mora Sanz; y
+          frente, calle de su situación. Sobre dicho solar existe construido lo siguiente: EDIFICIO DE
+          DOS PLANTAS. La planta baja destinada a garaje y la planta primera a vivienda. La
+          superficie construida total es de ciento treinta y tres metros once decímetros cuadrados. La
+          superficie construida en planta baja es de 72,66 metros cuadrados, que coinciden con la
+          superficie de parcela ocupada por la edificación. La superficie construida en planta primera
+          es de 60,45 metros cuadrados.
+          Referencia catastral:6669829VK7466N0001LH. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268827&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268827"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268827&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268827">Más... (Referencia SUB-JA-2026-268827)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268003</h3>
+                <h4>Sec. Civil e Inst. TI Navalcarnero. Plz.n 4 - NAVALCARNERO </h4>
+                <p>Expediente: 0156/20</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 09/12/2026 a las 18:00:00]</p>
+                <p>Finca Registral nº 4.286
+          DESCRIPCIÓN: Finca urbana. Vivienda aislada, situada en el
+          término municipal de Aldea del Fresno, Madrid, señalada con el
+          número 91-C. Le corresponde el número 7 de la calle Mirador,
+          si bien, catastralmente, es el número 3 de dicha calle. Sobre
+          la misma ha sido construida la siguiente: VIVIENDA UNIFAMILIAR
+          de una sola planta compuesta de tres dormitorios, salón
+          comedor, cocina, baño, hall y porche, con una superficie
+          construida de sesenta y siete metros, cincuenta y ocho
+          decímetros cuadrados.
+          Inscrita en el Registro de la Propiedad número 1 de
+          Navalcarnero, al tomo 1049, libro 52, folio 13, inscripciones
+          2ª y 3ª.
+           </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268003&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268003"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268003&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268003">Más... (Referencia SUB-JA-2026-268003)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268372</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 31 - MADRID </h4>
+                <p>Expediente: 0143/18</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 09/12/2026 a las 18:00:00]</p>
+                <p>FINCA 23.392 DEL REGISTRO PROPIEDAD 15 DE MADRID-C/ OLIVA DE PLASENCIA Nº. 9 - 2º C de MADRID  </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268372&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268372"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268372&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268372">Más... (Referencia SUB-JA-2026-268372)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268626</h3>
+                <h4>Sección Civil TI Fuenlabrada. Plz. n 2 - FUENLABRADA </h4>
+                <p>Expediente: 0376/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 09/12/2026 a las 18:00:00]</p>
+                <p>Finca  de  Fuenlabrada  Sección  2  nª  30.578,  inscrita  en  el  Registro  de  la  Propiedad  nº  2  de Fuenlabrada, al Tomo 1338, libro 275, folio 19.  </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268626&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268626"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268626&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268626">Más... (Referencia SUB-JA-2026-268626)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268780 (2 lotes)</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 31 - MADRID </h4>
+                <p>Expediente: 0002/25</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 09/12/2026 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1: FR nº 5.356 inscrita en RP 34 de MADRID-Vivienda en C/ San Leopoldo 59 (1º B) de Madrid Lote 2: FR nº 5.353 inscrita en RP 34 de MADRID-Plaza de aparcamiento 4, planta baja, en C/ San Leopoldo 59 de Madrid </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268780&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268780"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268780&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268780">Más... (Referencia SUB-JA-2026-268780)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268606</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 31 - MADRID </h4>
+                <p>Expediente: 0098/21</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 10/12/2026 a las 18:00:00]</p>
+                <p>FINCA REGISTRAL 14891. REGISTRO DE LA PROPIEDAD Nº 4 DE MADRID. C/ BAILEN Nº 12. 2º IZDA 28013 MADRID. LE CORRESPONDE TRASTERO Nº 4 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268606&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268606"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268606&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268606">Más... (Referencia SUB-JA-2026-268606)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268971</h3>
+                <h4>Sección Civil TI Alcobendas. Plz. n 5 - ALCOBENDAS </h4>
+                <p>Expediente: 0199/21</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 10/12/2026 a las 18:00:00]</p>
+                <p>UNO.- VIVIENDA ESTUDIO BAJO IZQUIERDA, situada en la planta baja del edificio. Consta de salón-cocina-comedor-baño. Tiene una superficie útil aproximada de treinta metros cincuenta y ocho decímetros cuadrados, y construida de cuarenta y un metros cuarenta y cuatro decímetros cuadrados. Linda: frente, tomando como frente su puerta de entrada, con zona común, portal de acceso al edificio y patio del edificio; derecha entrando, con inmueble de la calle de la Amargura, número 2; izquierda, con calle Remolino; y fondo, con inmueble de la calle Remolino, número 21. Anejo  inseparable  le  corresponde  el  CUARTO TRASTERO SEÑALADO CON EL NÚMERO DOS, situado en la planta sótano del edificio, de una superficie útil de diecisiete metros cuarenta y seis decímetros cuadrados. Linda: frente, tomando como frente su puerta de acceso, con zona común; derecha entrando, con inmueble de la calle de la Amargura, número 2; izquierda, con cuarto trastero señalado con el número tres; y fondo, con inmueble de la calle Remolino, número 21. CUOTA.- Le corresponde una cuota de participación de 16,46 por ciento </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268971&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268971"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268971&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268971">Más... (Referencia SUB-JA-2026-268971)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-NN-2026-1656076</h3>
+                <h4>Notaría de Francisco Javier Monedero San Martín - Madrid </h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 10/12/2026 a las 18:00:00]</p>
+                <p>Ver detalle en contenido subasta </p>
+                <a href="./detalleSubasta.php?idSub=SUB-NN-2026-1656076&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-NN-2026-1656076"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-NN-2026-1656076&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-NN-2026-1656076">Más... (Referencia SUB-NN-2026-1656076)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-266525 (2 lotes)</h3>
+                <h4>Sección Civil TI Fuenlabrada. Plz. n 6 - FUENLABRADA </h4>
+                <p>Expediente: 0365/24</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1: 1-.  Urbana.  Vivienda  segundo  letra  B,  del  Portal  número  ciento  tres  en  el  Conjunto Residencial Naranjo, en la Carretera de Móstoles a Fuenlabrada, hoy Paseo de Riazor número nueve de Fuenlabrada.Inscrita  en  el  Registro  de  la  Propiedad  Nº2  de  Fuenlabrada,  al  Tomo  1465, Libro  384,  Folio  52.  FINCA:  35295.  C.R.U.:  28082000445292.  Referencia  Catastral: 1116303VK3611N0010QJ Lote 2: 2-. Urbana. Trece. Piso tercero número tres en planta trece alta del portal cuatro del Bloque B de la Urbanización Fuenlabrada II, al sitio Cerro de los Cantos en Fuenlabrada en Calle Islas Británicas número diez.Inscrita  en  el  Registro  de  la  Propiedad  Nº3  de  Fuenlabrada,  al  Tomo  1623, Libro  463,  Folio  27,  FINCA:  25647,  causando  la  Inscripción  1ª,  con  fecha  de  31  de octubre de 2006. C.R.U.: 2808300006069 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-266525&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-266525"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-266525&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-266525">Más... (Referencia SUB-JA-2026-266525)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268431</h3>
+                <h4>Sección Civil TI Alcalá de Henares. Plz.n 2 - ALCALA DE HENARES </h4>
+                <p>Expediente: 0155/23</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>URBANA:    TRES.    VIVIENDA    TRES    en    planta    baja  —segunda    en    orden    de construcción—,  en  término  municipal  de  Meco.  Tiene  su  acceso  directo  y privativo  desde  la  calle  Corraliza.  Superficie:  construida  de  cincuenta  y  un metros    con    nueve    decímetros    cuadrados.    Distribuida    en    diversas dependencias  y  servicios.  Linderos:  frente,    con    calle    Corraliza;    derecha  entrando,  con  rampa  de  accesos  al  garaje;  izquierda, con fachada del edificio que da al Parque; y fondo, con vivienda dos .A    esta    finca    se    le    asigna    como    anejo    dependienta    e    inseparable    el    pleno dominio de la PLAZA DE GARAJE TRES y el CUARTO TRASTERO TRES, situados en  la  planta  sótano  del  edificio,  con  una  superficie  aproximada  de  diez  con cero treinta y cinco metros y de once con diecinueve metros cuadrados útiles respectivamente;  forman  un  todo  que  linda:  frente  con  carril  de  accesos, derecha entrando con garaje y trastero cinco e  izquierda  y  fondo  con  muro  de  cerramiento    de    edificio.    </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268431&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268431"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268431&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268431">Más... (Referencia SUB-JA-2026-268431)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268660 (2 lotes)</h3>
+                <h4>Sección Civil TI Fuenlabrada. Plz. n 3 - FUENLABRADA </h4>
+                <p>Expediente: 0152/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1:  1.-  FINCA  URBANA:  Treinta  y  dos.  Vivienda  séptimo  letra  D,  en  planta séptima  del  portal  número  noventa  y  siete  en  el  Conjunto  Residencial  Naranjo,  hoy calle  Galicia  número  35,  en  Fuenlabrada  inscrita  en  el  Registro  de  la  Propiedad  de Fuenlabrada número 2. Finca Registral nº 9606 Lote 2: .2.-URBANA:  Cuatro.  Piso  Primero  letra  B,  en  planta  primera,  de  la  casa número  siete  del  Conjunto  conocido  con  el  nombre  de  Parque  Tingo  María,  en Móstoles,  en  la  Calle  del  Generalísimo,  número  37  al  41,  hoy  sito  en  la  Plaza  Tingo María,     número     7.     Mide     68,58     metros     cuadrados.     Referencia     catastral: 6743402VK2664S0081GL.  Inscrita  en  el  Registro  de  la  Propiedad  nº  1  de  Móstoles, Finca Registral nº 4981 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268660&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268660"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268660&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268660">Más... (Referencia SUB-JA-2026-268660)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268716</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 32 - MADRID </h4>
+                <p>Expediente: 0038/19</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>FR 5217 RP 53 DE MADRID, CALLE ALISEDA Nº 31, BAJO DERECHA, C.P. 28025 (MADRID) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268716&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268716"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268716&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268716">Más... (Referencia SUB-JA-2026-268716)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268767</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 31 - MADRID </h4>
+                <p>Expediente: 0134/25</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>FR  64.315 DEL RP 19 DE MADRID-VIVIENDA SITA EN LA CALLE ALBALATE DEL ARZOBISPO Nº 13 3º IZQUIERDA DE MADRID. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268767&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268767"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268767&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268767">Más... (Referencia SUB-JA-2026-268767)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268781</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 100 - MADRID </h4>
+                <p>Expediente: 0748/14</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>FINCA REGISTRAL Nº 55.535. Inscrita en el Registro de la Propiedad número cuarenta y seis (antes cuatro) de Madrid, al tomo 2518, folio 29 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268781&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268781"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268781&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268781">Más... (Referencia SUB-JA-2026-268781)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268859</h3>
+                <h4>Sección Civil TI Móstoles. Plz.n 3 - MOSTOLES </h4>
+                <p>Expediente: 0211/21</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>REMISION A EDICTO </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268859&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268859"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268859&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268859">Más... (Referencia SUB-JA-2026-268859)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269022</h3>
+                <h4>Sección Civil e Instruc TI Getafe. Plz.n 6 - GETAFE </h4>
+                <p>Expediente: 0181/21</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>Registro de la Propiedad número 2 de Getafe, al tomo
+          1230; Libro 393; Sección 2ª, Folio: 85, Nº FINCA 30.772. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269022&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269022"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269022&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269022">Más... (Referencia SUB-JA-2026-269022)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269218</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 10 - MADRID </h4>
+                <p>Expediente: 0229/19</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 14/12/2026 a las 18:00:00]</p>
+                <p>Vivienda sita en Paseo de la Ermita del Santo nº 7, 3º A, 28011 Madrid.  </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269218&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269218"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269218&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269218">Más... (Referencia SUB-JA-2026-269218)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268897</h3>
+                <h4>Sección Civil TI Fuenlabrada. Plz. n 3 - FUENLABRADA </h4>
+                <p>Expediente: 0162/23</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 16/12/2026 a las 18:00:00]</p>
+                <p>FINCA  URBANA:  CIENTO  SESENTA  Y  TRES.  VIVIENDA  EN  PLANTA BAJA   LETRA   A,   PERTENECIENTE   AL   PORTAL   10   DEL   EDIFICIO   E3, INTEGRANTE DEL CONJUNTO URBANISTICO 1.1.1, 1.1.2 Y 1.1.3 SITUADA EN EL PPTI-4,  HOY  AVENIDA  DEL  HOSPITAL  3B  2,  EN  FUENLABRADA.  ANEJO      A   ESTA            VIVIENDA            LE            CORRESPONDE            COMO            ANEJOS INSEPARABLES:PLAZA    DE    GARAJE    NÚMERO    CUATROCIENTOS    OCHENTA  Y    TRES,  SITUADA  EN  LA  PLANTA  SEGUNDA  DE  SÓTANO  EL  EDIFICIO  E3. CUARTO  TRASTERO  NÚMERO  CIENTO  CINCUENTA,  SITUADO  EN  LA  PLANTA PRIMERA DE SÓTANO DEL EDIFICIO E3.INSCRITA EN EL REGISTRO DE LA PROPIEDAD DE FUENLABRADA Nº2, Finca  37325  (proviene  de  la  finca  matriz  nº  37.162),  Folio  69,  Tomo  1696,  Libro  576 (CRU  28082000643605) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268897&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268897"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268897&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268897">Más... (Referencia SUB-JA-2026-268897)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269185</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 31 - MADRID </h4>
+                <p>Expediente: 0078/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 16/12/2026 a las 18:00:00]</p>
+                <p>FR 856 inscrita en RP 48 de MADRID-VIVIENDA SITA EN C/ COLONIA OCCIDENTE Nº 5-3º D de MADRID </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269185&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269185"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269185&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269185">Más... (Referencia SUB-JA-2026-269185)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JV-2026-268676</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 88 - MADRID </h4>
+                <p>Expediente: 0204/23</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 16/12/2026 a las 18:00:00]</p>
+                <p>finca registral nº 82.890, (antes 41362/BIS), vivienda sita en el
+          paseo de la Virgen del Puerto, 63, bloque 1, piso 4º letra C de Madrid, inscrita al
+          tomo 3.113, folio 174 del Registro de la Propiedad número 25 de Madrid Referencia
+          catastral: 8931214VKK3783B0018AU </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JV-2026-268676&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JV-2026-268676"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JV-2026-268676&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JV-2026-268676">Más... (Referencia SUB-JV-2026-268676)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-NH-2026-1666078</h3>
+                <h4>Notaría de Luis Francisco Aparicio Marbán - Alcalá de Henares </h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 16/12/2026 a las 18:00:00]</p>
+                <p>Ver detalle en contenido subasta </p>
+                <a href="./detalleSubasta.php?idSub=SUB-NH-2026-1666078&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-NH-2026-1666078"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-NH-2026-1666078&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-NH-2026-1666078">Más... (Referencia SUB-NH-2026-1666078)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268728</h3>
+                <h4>Sec. Civil e Inst. TI Colmenar Viejo. Plz.n 3 - COLMENAR VIEJO </h4>
+                <p>Expediente: 0790/13</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 17/12/2026 a las 18:00:00]</p>
+                <p>URBANA, PARCELA NÚMERO DOS, QUE PROVIENE DE LA AGRUPACION DE LAS PARCELAS 12 A Y 12 B RESULTANTE DE LA COMPENSACION DEL POLIGONO 27 DE LAS NCSP EN LOS CHAPARRILLOS </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268728&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268728"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268728&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268728">Más... (Referencia SUB-JA-2026-268728)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268921</h3>
+                <h4>Sec. Civil e Inst. TI Collado Villalba. Plz.n 7 - COLLADO VILLALBA </h4>
+                <p>Expediente: 0133/18</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 17/12/2026 a las 18:00:00]</p>
+                <p>PARCELA CON VIVIENDA UNIFAMILIAR PAREADA </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268921&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268921"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268921&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268921">Más... (Referencia SUB-JA-2026-268921)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269103</h3>
+                <h4>Sección Civil TI Fuenlabrada. Plz. n 4 - FUENLABRADA </h4>
+                <p>Expediente: 0393/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 17/12/2026 a las 18:00:00]</p>
+                <p>URBANA.  Cuatro.-  Vivienda  identificada  con  la  letra  D  del  portal  número cincuenta y tres, de la Urbanización de Plaven, al sitio conocido por la Serna y Camino de     Alcorcón,     hoy     calle     Fromista     número     cuatro.     Referencia     Catastral: 1811607VK3611S0004AX.FINCA 2199, inscrita en el Registro de la Propiedad nº 2 de Fuenlabrada </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269103&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269103"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269103&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269103">Más... (Referencia SUB-JA-2026-269103)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2026-26R2886001570</h3>
+                <h4>U.R. SUBASTAS MADRID - MADRID (AEAT)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>100% USUFRUCTO. VIVIENDA. Finca 99926. CL LA CENICIENTA 2 Portal:14 Pl:3 Pt:DR 28018 MADRID  MADRID </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2026-26R2886001570&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2026-26R2886001570"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2026-26R2886001570&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2026-26R2886001570">Más... (Referencia SUB-AT-2026-26R2886001570)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-AT-2026-26R2886001604</h3>
+                <h4>U.R. SUBASTAS MADRID - MADRID (AEAT)</h4>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>5% PLENO DOMINIO.  VIVIENDA  CALLE  CARRETAS  NÚMERO  16 28500 ARGANDA DEL REY (MADRID) </p>
+                <a href="./detalleSubasta.php?idSub=SUB-AT-2026-26R2886001604&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-AT-2026-26R2886001604"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-AT-2026-26R2886001604&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-AT-2026-26R2886001604">Más... (Referencia SUB-AT-2026-26R2886001604)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-267103</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 32 - MADRID </h4>
+                <p>Expediente: 0259/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>FR 5.837 RP DE MADRID Nº 53, C/ BELZUNEGUI,  Nº 52. PORTAL 1. 3º-C. CP. 28025 MADRID </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267103&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-267103"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267103&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-267103">Más... (Referencia SUB-JA-2026-267103)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-267735</h3>
+                <h4>Sección Civil TI Móstoles. Plz.n 5 - MOSTOLES </h4>
+                <p>Expediente: 0347/20</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>URBANA sita en Calle Francisco Sauquillo, nº4, 6ºC de Móstoles, Urbanización la Princesa. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267735&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-267735"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267735&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-267735">Más... (Referencia SUB-JA-2026-267735)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-267936</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 100 - MADRID </h4>
+                <p>Expediente: 0117/24</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>FINCA REGISTRAL Nº 20531, Inscrita en el Registro de la Propiedad nº 17 de Madrid, tomo 2.538, libro 1552,
+          folio 31. La hipoteca causó la inscripción 5ª, modificada por la 6ª, la 8ª y la 10ª.
+           </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267936&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-267936"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-267936&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-267936">Más... (Referencia SUB-JA-2026-267936)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-268930</h3>
+                <h4>Sección Civil TI Fuenlabrada. Plz. n 3 - FUENLABRADA </h4>
+                <p>Expediente: 0261/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>URBANA.  Catorce.  Piso  cuarto  Puerta  uno  en  planta  cuarta  alta  del  bloque número cuatro de la urbanización al sito denominado Vereda de la Raya y Barranco de los   Pobres,   en   Fuenlabrada,   hoy   Calle   de   Portugal   8.   Referencia   Catastral: 1492004VK3519S0013UZ.Finca nº 24.313 inscrita en el Registro de la Propiedad nº 3 de Fuenlabrada, al tomo 1539, al libro 405, folio 137 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268930&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-268930"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-268930&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-268930">Más... (Referencia SUB-JA-2026-268930)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269200</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 31 - MADRID </h4>
+                <p>Expediente: 0221/25</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>FR 35.638 inscrita en RP 16 de MADRID- VIVIENDA SITA EN CALLE ALEGRIA DE LA HUERTA Nº 14 ESC. 2 PORTAL 2 7º B DE MADRID </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269200&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269200"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269200&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269200">Más... (Referencia SUB-JA-2026-269200)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269414</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 100 - MADRID </h4>
+                <p>Expediente: 0027/24</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>Finca Registral número 15.813, Inscrita en el Registro de la Propiedad de Madrid número 27, en el tomo 290, folio 196, finca número 15.813, siendo la hipoteca que se ejecuta la constituida por la inscripción 2ª. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269414&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269414"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269414&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269414">Más... (Referencia SUB-JA-2026-269414)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269420 (12 lotes)</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 100 - MADRID </h4>
+                <p>Expediente: 0267/17</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>Subasta con varios lotes. Lote 1: URBANA.- DIECISIETE. LOCAL COMERCIAL NÚMERO SEIS, en planta primera, con frente a la calle del Caballero de Gracia, de la casa en Madrid, Gran Vía número quince. Ocupa una superficie aproximada de 129,81 metros cuadrados. Linda: Frene, calle Caballero de Gracia; Derecha, mirando desde dicha calle, local comercial número siete, Izquierda, local comercial número cinco, y fondo, con el mismo local número cinco, el patio central derecho posterior de la finca y vestíbulo de la escalera por donde tiene su acceso. CUOTA.- Tiene una cuota de participación en los gastos y elementos comunes de 1,54 por ciento. 
+          INSCRIPCIÓN.- Tomo 2497, libro 95, folio 77, finca número 4538 del Registro de la Propiedad de Madrid número veintiocho.
+           Lote 2: URBANA PISO O VIVIENDA BAJO LETRA A DEL BLOQUE NÚMERO 30 DE LA URBANIZACIÓN DE LA CERCA EN COLLADO VILLALBA (MADRID) se encuentra situado en planta baja del edificio en que radica y ocupa una superficie construida, aproximada de 100,31 metros cuadrados, incluidos los servicios comunes y el cuarto trastero que le es inherente, situado en la planta de cubierta del edificio. Consta de vestíbulo, comedor-estar, tres dormitorios, cuarto de baño, cocina y dos terrazas, una de ellas tendedero. Linda: al frente, con portal de la casa y la vivienda Letra D, de esta planta y casa; a la derecha, entrando con vivienda letra B, de esta planta y casa; a la izquierda con zona sin edificar, y al fondo con zona sin edificar. Cuota: Representa una cuota en la casa de 6,112 por ciento; y en la Supracomunidad de 0,160 por ciento. 
+          INSCRÍPCÍÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, al tomo 2790, libro 673, folio 164, finca 11.244.  Lote 3: URBANA.- PISO O VIVIENDA BAJO LETRA B DEL BLOQUE
+          NÚMERO 30 DE LA URBANIZACIÓN LA CERCA EN COLLADO VILLALBA (MADRID). Se encuentra situado en la planta baja del edificio en que radica y ocupa una superficie construida, aproximada, de 100,82 metros cuadrados, incluidos los servicios comunes y el cuarto trastero que le es inherente, situado en la plata cubierta del edificio.
+          Consta de vestíbulo, comedor-estar, tres dormitorios, cuarto de baño, cocina y dos terrazas, una de ellas tendedero.
+          Linda: al frente, con portal y escalera de la casa y la vivienda letra C, de esta misma planta y casa; a la derecha, entrando, con zona sin edificar; a la izquierda, con la vivienda Letra A de esta misma planta y casa; y al fondo, con zona sin edificar. CUOTA: Representa una cuota en la casa de 6,143 por ciento; y en la Supracomunidad de 0,161 por ciento.
+          INSCRIPCIÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, al tomo 2.700, libro 583, folio 10, finca número 11.245.
+           Lote 4: URBANA.- LOCAL COMERCIAL LETRA C DEL BLOQUE NÚMERO 30 DE LA URBANIZACIÓN LA CERCA EN COLLADO VILLALBA (MADRID). Se encuentra situado en la planta baja del edificio en que radica y ocupa una superficie construida, aproximada, de 202,4 metros cuadrados, incluidos los servicios comunes y los dos cuartos trasteros. Consta del local comercial propiamente dicho y de un cuarto de aseo. A este local le es inherente los dos cuartos trasteros e inseparables que se encuentran situados en la planta de cubierta del edificio. 
+          Linda: al frente, por donde tiene su entrada, con el portal de la casa, con el cuarto de contadores, con las viviendas letras A y B de esta misma planta y casa y con zona sin edificar; por la derecha entrando, con zona sin edificar; por la izquierda, con la medianería del Bloque 31; y por el fondo con zona sin edificar.  CUOTA: Representa una cuota en la casa de 12,335 por ciento; y en la Supracomunidad de 0,324 por ciento.
+          INSCRIPCIÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, al tomo 2.700, libro 583, folio 13, finca 11.246.
+           Lote 5: URBANA.- PISO O VIVIENDA PRIMERO LETRA A DEL BLOQUE NÚMERO 30 DE LA URBANIZACIÓN LA CERCA EN COLLADO VILLALBA (MADRID). Se encuentra situado en la planta primera del edificio en que radica y ocupa una superficie construida, aproximada, de 104,74 metros cuadrados, incluidos los servicios comunes y el cuarto trastero que le es inherente, situado en la plata de cubierta del edificio. Consta de vestíbulo, comedor-estar, tres dormitorios, cuarto de baño, cocina y dos terrazas, una de ellas tendedero.
+          Linda: al frente, rellano de la escalera y la vivienda letra D, de esta planta y casa; a la derecha entrando, con la vivienda letra B, de esta planta y casa; a la izquierda, con zona no edificada; y al fondo, con una zona no edificada.
+          CUOTA: Representa una cuota en la casa de 6,382 por ciento; y en la Supracomunidad de 0,168 por ciento.
+          INSCRIPCIÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, al tomo 2.700, libro 583, folio 16, finca número 11.247.  Lote 6: URBANA.- PISO O VIVIENDA PRIMERO LETRA B DEL BLOQUE NÚMERO 30 DE LA URBANIZACIÓN LA CERCA EN COLLADO VILLALBA (MADRID). Se encuentra situado en la planta primera del edificio en que radica y ocupa una superficie construida, aproximada, de 100,82 metros cuadrados, incluidos los servicios comunes y el cuarto trastero que le es inherente, situado en la plata cubierta del edificio. Consta de vestíbulo, comedor-estar, tres dormitorios, cuarto de baño, cocina y dos terrazas, una de ellas tendedero.
+          Linda: al frente, con rellano de escalera de la casa y vivienda letra C, de esta misma planta y casa; a la derecha, entrando, con zona no edificada; a la izquierda, con la vivienda letra A de esta misma planta y casa; y al fondo, con zona no edificada.
+          CUOTA: Representa una cuota en la casa de 6,143 por ciento; y en la Supracomunidad de 0,161 por ciento.
+          INSCRIPCIÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, al tomo 2.700, libro 583, folio 19, finca número 11.248.
+           Lote 7: URBANA.- PISO O VIVIENDA PRIMERO LETRA C DEL BLOQUE NÚMERO 30 DE LA URBANIZACIÓN LA CERCA EN COLLADO VILLALBA (MADRID). Se encuentra situado en la planta primera del edificio en que radica y ocupa una superficie
+          construida, aproximada, de 100,90 metros cuadrados, incluidos los servicios comunes y el cuarto trastero que le es inherente, situado en la plata de cubierta del edificio. Consta de vestíbulo, comedor-estar, tres dormitorios, cuarto de baño, cocina y dos terrazas, una de ellas tendedero. Linda: al frente, con rellano de escalera y la vivienda letra B de esta planta y casa; a la derecha entrando, con la vivienda letra D, de esta planta y casa, a la izquierda, con medianería del Bloque número 31; al fondo con zona sin edificar.
+          CUOTA: Representa una cuota en la casa de 6,148 por ciento; y en la Supracomunidad de 0,162 por ciento.
+          INSCRIPCIÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, al tomo 2.700, libro 583, folio 22, finca número 11.249.
+           Lote 8: URBANA.- PISO O VIVIENDA SEGUNDO LETRA A DEL BLOQUE NÚMERO 30 DE LA URBANIZACIÓN LA CERCA EN COLLADO VILLALBA MADRID.
+          Se encuentra situado en la planta segunda del edificio en que radica y ocupa una superficie construida aproximada de 104,73 metros cuadrados, incluidos los servicios comunes y el cuarto trastero que es inherente e inseparable y se encuentra situado en la planta de cubierta del edificio. Consta de vestíbulo, comedor-estar, tres dormitorios, cuarto de baño, cocina y dos terrazas, una de ellas tendedero. Linda: al frente con rellano de escalera y la vivienda letra D, de esta misma planta y casa; a la derecha, entrando, con la vivienda letra B de esta planta y casa; a la izquierda con zona no edificada; y al fondo con zona no edificada.
+          INSCRÍPCÍÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, al tomo 2851, libro 734, folio 177, finca número 11.251. Lote 9: URBANA.- PISO O IVIENDA SEGUNDO LETRA B DEL BLOQUE NÚMERO 30 DE LA URBANIZACIÓN LA CERCA EN COLLADO VILLALBA (MADRID).
+          Se encuentra situado en la planta segunda del edificio en que radica y ocupa una superficie
+          construida, aproximada de 100,89 metros cuadrados, incluidos los servicios comunes y el cuarto trastero que le es inherente, situado en la planta de cubierta del edificio. Consta de vestíbulo, comedor-estar, tres dormitorios, cuarto de baño, cocina y dos terrazas, una de ellas tendedero.
+          Linda: al frente, con rellano de escalera y la vivienda letra C de esta planta y casa; y al fondo, con zona sin edificar.
+          CUOTA: Representa una cuota en la casa de 6,147 por ciento; y en la Supracomunidad de 0,162 por ciento.
+          INSCRIPCIÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, tomo 2.700, libro 583, folio 31, finca número 11.252.
+           Lote 10: URBANA.- PISO O VIVIENDA SEGUNDO LETRA C DEL BLOQUE NÚMERO 30 DE LA URBANIZACIÓN LA CERCA EN COLLADO VILLALBA MADRID. Se encuentra situado en la planta segunda del edificio en que radica y ocupa una superficie construida, aproximada, de 100,82 metros cuadrados, incluidos los servicios comunes y el cuarto trastero que le es inherente, situado en la planta de cubierta del edificio. Consta de vestíbulo, comedor-estar, tres dormitorios, cuarto de baño, cocina y dos terrazas, una de ellas tendedero.
+          Linda: al frente, con rellano de escalera y la vivienda letra B, de esta misma planta y casa; a la derecha, entrando, con la vivienda letra D de esta planta y casa; a la izquierda con medianería del Bloque número 31; al fondo con zona sin edificar. CUOTA: Representa una cuota en la casa de 6,143 por ciento; y en la Supracomunidad de 0,161 por ciento.
+          INSCRIPCIÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, al tomo 2851, libro 734, folio 183, finca número 11.253.
+           Lote 11: URBANA: PISO O VIVIENDA SEGUNDO LETRA DE DEL BLOQUE NÚMERO 30 DE LA URBANIZACIÓN LA CERCA EN COLLADO VILLALBA (MADRID). Se encuentra situado en la planta segunda del edificio en que radica y ocupa una superficie construida, aproximada, de 104,66 metros cuadrados, incluidos los servicios comunes y el cuarto trastero que le es inherente, situado en la plata de cubierta del edificio. Consta de vestíbulo, comedor-estar, tres dormitorios, cuarto de baño, cocina y dos terrazas, una de ellas tendedero. Linda: al frente, con rellano de la escalera y la vivienda letra A, de esta misma planta y casa; a la derecha, entrando, con zona sin edificar; a la izquierda, con la vivienda Letra C de esta misma planta y casa; y al fondo, con zona sin edificar. CUOTA: Representa una cuota en la casa de 6,377 por ciento; y en la Supracomunidad de 0,168 por ciento.
+          INSCRIPCIÓN: Inscrita en el Registro de la Propiedad de Collado Villalba número 1, al tomo 2.700, libro 583, folio 37, finca número 11.254.
+           Lote 12: PARCELA DE TERRENO, DESTINADA A ZONA COMERCIAL, situada en la calle Geranio nº 1 de la Urbanización de Villamolinos, en término municipal de ARROYOMOLINOS, Madrid, con una superficie de 2.131 metros y 43 decímetros cuadrados, aproxim, que actualmente linda: al frente, c/ Geranio y zona de protección de ¿Iberduero, S.A.¿, derecha entrando, parcela ciento veintinueve; izquierda, confluencia de la finca ¿Valdefuentes, S.A.¿ y zona de protección de ¿Iberduero, S.A.¿; y fondo ¿Valdefuentes, S.A.¿. Sobre la parcela descrita existe construido el siguiente edificio de 3 PLANTAS: SEMISÓTANO, P BAJA Y P ALTA. La p. semisótano se destina a todos los servicios de cocina, aseos, para empleados, comedor de empleados, almacenes, tanatorio capilla y garaje. La planta semisótano habitable es de ciento dieciséis metros, quince decímetros cuadrados, la del garaje de doscientos cincuenta y un metros, cuatro decímetros cuadrados, y la del porche, también en esta planta, de cuarenta y ocho metros, dieciséis decímetros cuadrados. La planta baja se destina a administración, despacho de dirección, asistencia médica, sala de TV, comedor, dieciocho habitaciones y nueve baños. La superficie construida en esta planta es de seiscientos noventa metros, cuarenta y cinco decímetros cuadrados. Y la planta alta, se destina a TV, comedor, asistencia médica, doce habitaciones y seis baños. La superficie construida en esta planta es de 436 metros y 30 d decímetros cuadrados. El resto, zona ajardinada. </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269420&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269420"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269420&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269420">Más... (Referencia SUB-JA-2026-269420)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269432</h3>
+                <h4>Sección Civil TI Torrejón de Ardoz. Plz. n 1 - TORREJON DE ARDOZ </h4>
+                <p>Expediente: 0132/23</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>Vivienda urbana en Algete, piso en Calle Palomares nº 15 - escalera 1 - bajo F </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269432&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269432"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269432&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269432">Más... (Referencia SUB-JA-2026-269432)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269454</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 100 - MADRID </h4>
+                <p>Expediente: 0357/16</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>Urbana número treinta y cuatro, inscrita en el Registro de la Propiedad de Madrid nº 42 tomo 2726, libro 64, folio 73, finca 4477 de la Sección 5ª de Vicálvaro, inscripción primera, continuadora del historial de la finca 39.832 de la Sección 1ª de Vicálvaro de ese Registro de la Propiedad </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269454&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269454"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269454&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269454">Más... (Referencia SUB-JA-2026-269454)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-269458</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 31 - MADRID </h4>
+                <p>Expediente: 0359/21</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>FR 50151 inscrita en REGISTRO DE LA PROPIEDAD NUMERO 13 DE MADRID-VIVIENDA sita en CALLE FRIGILIANA 2-A, PORTAL A, 5º A DE MADRID </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269458&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-269458"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-269458&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-269458">Más... (Referencia SUB-JA-2026-269458)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JV-2026-269091</h3>
+                <h4>Sección Civil TI Madrid. Plz.n 83 - MADRID </h4>
+                <p>Expediente: 0260/20</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 21/12/2026 a las 18:00:00]</p>
+                <p>FINCA 81634, Inscrita en el registro de la Propiedad, nº 9 de Madrid, al Tomo 1039, folios 161 y 162, Tomo 1931, folios 115, 116 y 117 y Tomo 2710., folio 55.
+          Vivienda en C/ Ocaña, nº 92, 1º A Madrid </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JV-2026-269091&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JV-2026-269091"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JV-2026-269091&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JV-2026-269091">Más... (Referencia SUB-JV-2026-269091)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2022-205138</h3>
+                <h4>JUZGADO 1ª INSTANCIA 100 - MADRID </h4>
+                <p>Expediente: 0080/19</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 23/12/2026 a las 18:00:00]</p>
+                <p>FINCA REGISTRAL Nº 132.691 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2022-205138&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2022-205138"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2022-205138&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2022-205138">Más... (Referencia SUB-JA-2022-205138)</a>
+                  </li>
+                </ul>
+              </li>
+              <li class="resultado-busqueda">
+                <h3>SUBASTA SUB-JA-2026-266519</h3>
+                <h4>Sección Instrucción TI de Arganda del Rey . Plz.n 2 - ARGANDA DEL REY </h4>
+                <p>Expediente: 0008/22</p>
+                <p>Estado: Celebrándose - [Conclusión prevista: 23/12/2026 a las 18:00:00]</p>
+                <p>FINCA 15.343 - BIS - FINCA  SITA  EN  CARRETERA  DE  LOECHES  Nº  49,  2º  C  DE  ARGANDA  DEL  REY, INSCRITA  EN  EL  REGISTRO  DE  LA  PROPIEDAD  DE  ARGANDA  Nº  2,  AL  TOMO 2.104, LIBRO 442, FOLIO 170, FINCA REGISTRAL 15.343-BIS, INSCRIPCION 7 </p>
+                <a href="./detalleSubasta.php?idSub=SUB-JA-2026-266519&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-defecto" title="Subasta SUB-JA-2026-266519"> </a>
+                <ul>
+                  <li class="puntoHTML">
+                    <a href="./detalleSubasta.php?idSub=SUB-JA-2026-266519&amp;idBus=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY--50" class="resultado-busqueda-link-otro" title="Subasta SUB-JA-2026-266519">Más... (Referencia SUB-JA-2026-266519)</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="paginar">
+            <p class="linkSubir">
+              <a href="#top">subir</a>
+            </p>
+          </div>
+          <div class="paginar2">
+            <ul>
+              <li>
+                <span class="fuera">Está usted en la página de resultados número </span>
+                <span class="current">1</span>
+              </li>
+              <li>
+                <a href="subastas_ava.php?accion=Mas&amp;id_busqueda=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY-50-50">2</a>
+              </li>
+              <li>
+                <a href="subastas_ava.php?accion=Mas&amp;id_busqueda=WCtSYlQya21zUWpWNXY0R2Fsc0RvTTI4TmI4ZTB2b3o3RnRDaE01NGIweUduSVFrV1Q3VXFOcWdhbTFqWDlEbHlSMko3Y3VOMWRhL21xM28yYTR6bksyT3RIWkFEd3hyeEczQnVxMXBTcnFFQlRUazhBangzZmVjdStSTm44OU1xdkxPZ0FIWldKZ05pdUtSSmYxaGhkS3B0d3huWHFzM0lDeWs1bGloVFRLUGkxcjdWaTk4RS82V3NhaWJpZWlCbDdoVit5KzRPL0lIRUdlMFcxRHB3L0piamRaZ3Jld09CVFlpOXlQTktOcmUwL24xUW04M2grWWRlOFlVVTFZN2RzSDZBblplbzFiUDFzVFRVTzE4SG10WXZFK0RJQWpGT3BSUU1acUhNdGovdTJMcE0yRC9BV3o0eWFUdnJDSnVWaGZkSEVyN0UvVStMcUdtTVBoNHlRYmJlSm1HVnBwZGtmeUZONkNDZGtsMkExeWlsUXJqcHRaNmUvTTh5OFJY-50-50"><abbr title="Página">Pág.</abbr> siguiente</a>
+              </li>
+            </ul>
+          </div>
+        </div> <!-- /contenido -->
+      </div> <!-- /contenedor -->
+    </div> <!-- #cuerpo -->
+    <div id="pie">
+      <div id="menuPie">
+        <div class="franjaMenu">
+          <ul>
+            <li><a href="https://subastas.boe.es/textoPolitica.php" target="_blank" title="Abre nueva ventana">Acerca del Portal</a></li>
+          </ul>
+        </div> <!-- .franjaMenu -->
+      </div> <!-- #menuPie -->
+      <div class="franja-pie">
+        <p>Agencia Estatal Bolet&#xED;n Oficial del Estado</p>
+        <p><abbr title="Avenida">Avda.</abbr> de Manoteras, 54 - 28050 Madrid</p>
+      </div>
+    </div> <!-- #pie -->
+    <script src="/lib/js/desplegable.js"></script>
+  </body>
+</html>

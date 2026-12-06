@@ -1,0 +1,1367 @@
+ine_code,nombre,provincia,poblacion,es_capital
+05001,Adanero,05,188,0
+05002,"Adrada, La",05,2847,0
+05005,Albornos,05,173,0
+05007,Aldeanueva de Santa Cruz,05,91,0
+05008,Aldeaseca,05,214,0
+05010,"Aldehuela, La",05,136,0
+05012,Amavida,05,126,0
+05013,"Arenal, El",05,935,0
+05014,Arenas de San Pedro,05,6474,0
+05015,Arevalillo,05,58,0
+05016,Arévalo,05,7942,0
+05017,Aveinte,05,63,0
+05018,Avellaneda,05,22,0
+05019,Ávila,05,60233,1
+05021,"Barco de Ávila, El",05,2272,0
+05022,"Barraco, El",05,2170,0
+05023,Barromán,05,170,0
+05024,Becedas,05,143,0
+05025,Becedillas,05,65,0
+05026,Bercial de Zapardiel,05,151,0
+05027,"Berlanas, Las",05,315,0
+05029,Bernuy-Zapardiel,05,79,0
+05030,Berrocalejo de Aragona,05,55,0
+05033,Blascomillán,05,164,0
+05034,Blasconuño de Matacabras,05,13,0
+05035,Blascosancho,05,89,0
+05036,"Bohodón, El",05,102,0
+05037,Bohoyo,05,200,0
+05038,Bonilla de la Sierra,05,130,0
+05039,Brabos,05,35,0
+05040,Bularros,05,56,0
+05041,Burgohondo,05,1257,0
+05042,Cabezas de Alambre,05,148,0
+05043,Cabezas del Pozo,05,82,0
+05044,Cabezas del Villar,05,225,0
+05045,Cabizuela,05,77,0
+05046,Canales,05,42,0
+05047,Candeleda,05,5033,0
+05048,Cantiveros,05,96,0
+05049,Cardeñosa,05,437,0
+05051,"Carrera, La",05,160,0
+05052,Casas del Puerto,05,81,0
+05053,Casasola,05,65,0
+05054,Casavieja,05,1332,0
+05055,Casillas,05,690,0
+05056,Castellanos de Zapardiel,05,97,0
+05057,Cebreros,05,3410,0
+05058,Cepeda la Mora,05,60,0
+05059,Cillán,05,86,0
+05060,Cisla,05,109,0
+05061,"Colilla, La",05,376,0
+05062,Collado de Contreras,05,144,0
+05063,Collado del Mirón,05,21,0
+05064,Constanzana,05,106,0
+05065,Crespos,05,465,0
+05066,Cuevas del Valle,05,469,0
+05067,Chamartín,05,62,0
+05069,Donjimeno,05,65,0
+05070,Donvidas,05,34,0
+05072,Espinosa de los Caballeros,05,96,0
+05073,Flores de Ávila,05,273,0
+05074,Fontiveros,05,722,0
+05075,Fresnedilla,05,92,0
+05076,"Fresno, El",05,583,0
+05077,Fuente el Saúz,05,145,0
+05078,Fuentes de Año,05,90,0
+05079,Gallegos de Altamiros,05,64,0
+05080,Gallegos de Sobrinos,05,43,0
+05081,Garganta del Villar,05,39,0
+05082,Gavilanes,05,534,0
+05083,Gemuño,05,149,0
+05084,Gilbuena,05,43,0
+05085,Gil García,05,44,0
+05086,Gimialcón,05,72,0
+05087,Gotarrendura,05,177,0
+05088,Grandes y San Martín,05,33,0
+05089,Guisando,05,445,0
+05090,Gutierre-Muñoz,05,70,0
+05092,Hernansancho,05,144,0
+05093,Herradón de Pinares,05,549,0
+05094,Herreros de Suso,05,135,0
+05095,Higuera de las Dueñas,05,241,0
+05096,"Hija de Dios, La",05,75,0
+05097,"Horcajada, La",05,417,0
+05099,Horcajo de las Torres,05,413,0
+05100,"Hornillo, El",05,253,0
+05101,Hoyocasero,05,281,0
+05102,"Hoyo de Pinares, El",05,2220,0
+05103,Hoyorredondo,05,58,0
+05104,Hoyos del Collado,05,27,0
+05105,Hoyos del Espino,05,342,0
+05106,Hoyos de Miguel Muñoz,05,25,0
+05107,Hurtumpascual,05,39,0
+05108,Junciana,05,40,0
+05109,Langa,05,442,0
+05110,Lanzahíta,05,775,0
+05112,"Losar del Barco, El",05,107,0
+05113,"Llanos de Tormes, Los",05,53,0
+05114,Madrigal de las Altas Torres,05,1303,0
+05115,Maello,05,753,0
+05116,Malpartida de Corneja,05,104,0
+05117,Mamblas,05,187,0
+05118,Mancera de Arriba,05,69,0
+05119,Manjabálago y Ortigosa de Rioalmar,05,21,0
+05120,Marlín,05,30,0
+05121,Martiherrero,05,361,0
+05122,Martínez,05,111,0
+05123,Mediana de Voltoya,05,112,0
+05124,Medinilla,05,71,0
+05125,Mengamuñoz,05,54,0
+05126,Mesegar de Corneja,05,59,0
+05127,Mijares,05,691,0
+05128,Mingorría,05,406,0
+05129,"Mirón, El",05,86,0
+05130,Mironcillo,05,109,0
+05131,Mirueña de los Infanzones,05,90,0
+05132,Mombeltrán,05,917,0
+05133,Monsalupe,05,67,0
+05134,Moraleja de Matacabras,05,53,0
+05135,Muñana,05,493,0
+05136,Muñico,05,70,0
+05138,Muñogalindo,05,292,0
+05139,Muñogrande,05,71,0
+05140,Muñomer del Peco,05,107,0
+05141,Muñopepe,05,97,0
+05142,Muñosancho,05,83,0
+05143,Muñotello,05,58,0
+05144,Narrillos del Álamo,05,51,0
+05145,Narrillos del Rebollar,05,33,0
+05147,Narros del Castillo,05,151,0
+05148,Narros del Puerto,05,27,0
+05149,Narros de Saldueña,05,100,0
+05151,Navacepedilla de Corneja,05,93,0
+05152,Nava de Arévalo,05,651,0
+05153,Nava del Barco,05,75,0
+05154,Navadijos,05,28,0
+05155,Navaescurial,05,59,0
+05156,Navahondilla,05,359,0
+05157,Navalacruz,05,180,0
+05158,Navalmoral,05,542,0
+05159,Navalonguilla,05,170,0
+05160,Navalosa,05,312,0
+05161,Navalperal de Pinares,05,814,0
+05162,Navalperal de Tormes,05,69,0
+05163,Navaluenga,05,2129,0
+05164,Navaquesera,05,38,0
+05165,Navarredonda de Gredos,05,465,0
+05166,Navarredondilla,05,189,0
+05167,Navarrevisca,05,269,0
+05168,"Navas del Marqués, Las",05,5761,0
+05169,Navatalgordo,05,224,0
+05170,Navatejares,05,41,0
+05171,Neila de San Miguel,05,62,0
+05172,Niharra,05,181,0
+05173,Ojos-Albos,05,82,0
+05174,Orbita,05,71,0
+05175,"Oso, El",05,122,0
+05176,Padiernos,05,276,0
+05177,Pajares de Adaja,05,120,0
+05178,Palacios de Goda,05,380,0
+05179,Papatrigo,05,212,0
+05180,"Parral, El",05,65,0
+05181,Pascualcobo,05,37,0
+05182,Pedro Bernardo,05,784,0
+05183,Pedro-Rodríguez,05,133,0
+05184,Peguerinos,05,293,0
+05185,Peñalba de Ávila,05,105,0
+05186,Piedrahíta,05,1719,0
+05187,Piedralaves,05,2240,0
+05188,Poveda,05,29,0
+05189,Poyales del Hoyo,05,481,0
+05190,Pozanco,05,61,0
+05191,Pradosegar,05,106,0
+05192,Puerto Castilla,05,102,0
+05193,Rasueros,05,145,0
+05194,Riocabado,05,126,0
+05195,Riofrío,05,177,0
+05196,Rivilla de Barajas,05,55,0
+05197,Salobral,05,107,0
+05198,Salvadiós,05,62,0
+05199,San Bartolomé de Béjar,05,46,0
+05200,San Bartolomé de Corneja,05,32,0
+05201,San Bartolomé de Pinares,05,486,0
+05204,Sanchidrián,05,735,0
+05205,Sanchorreja,05,87,0
+05206,San Esteban de los Patos,05,29,0
+05207,San Esteban del Valle,05,719,0
+05208,San Esteban de Zapardiel,05,40,0
+05209,San García de Ingelmos,05,62,0
+05210,San Juan de la Encinilla,05,66,0
+05211,San Juan de la Nava,05,422,0
+05212,San Juan del Molinillo,05,239,0
+05213,San Juan del Olmo,05,70,0
+05214,San Lorenzo de Tormes,05,37,0
+05215,San Martín de la Vega del Alberche,05,158,0
+05216,San Martín del Pimpollar,05,215,0
+05217,San Miguel de Corneja,05,60,0
+05218,San Miguel de Serrezuela,05,100,0
+05219,San Pascual,05,48,0
+05220,San Pedro del Arroyo,05,539,0
+05221,Santa Cruz del Valle,05,302,0
+05222,Santa Cruz de Pinares,05,165,0
+05224,Santa María del Arroyo,05,103,0
+05225,Santa María del Berrocal,05,349,0
+05226,Santa María de los Caballeros,05,50,0
+05227,Santa María del Tiétar,05,617,0
+05228,Santiago del Collado,05,159,0
+05229,Santo Domingo de las Posadas,05,67,0
+05230,Santo Tomé de Zabarcos,05,69,0
+05231,San Vicente de Arévalo,05,168,0
+05232,"Serrada, La",05,149,0
+05233,Serranillos,05,238,0
+05234,Sigeres,05,42,0
+05235,Sinlabajos,05,126,0
+05236,Solana de Ávila,05,90,0
+05237,Solana de Rioalmar,05,133,0
+05238,Solosancho,05,729,0
+05239,Sotalbo,05,235,0
+05240,Sotillo de la Adrada,05,5201,0
+05241,"Tiemblo, El",05,4717,0
+05242,Tiñosillos,05,711,0
+05243,Tolbaños,05,83,0
+05244,Tormellas,05,33,0
+05245,Tornadizos de Ávila,05,475,0
+05246,Tórtoles,05,39,0
+05247,"Torre, La",05,203,0
+05249,Umbrías,05,91,0
+05251,Vadillo de la Sierra,05,47,0
+05252,Valdecasa,05,53,0
+05253,Vega de Santa María,05,85,0
+05254,Velayos,05,193,0
+05256,Villaflor,05,89,0
+05257,Villafranca de la Sierra,05,122,0
+05258,Villanueva de Gómez,05,120,0
+05259,Villanueva del Aceral,05,84,0
+05260,Villanueva del Campillo,05,107,0
+05261,Villar de Corneja,05,30,0
+05262,Villarejo del Valle,05,304,0
+05263,Villatoro,05,137,0
+05264,Viñegra de Moraña,05,44,0
+05265,Vita,05,77,0
+05266,Zapardiel de la Cañada,05,80,0
+05267,Zapardiel de la Ribera,05,80,0
+05901,San Juan de Gredos,05,223,0
+05902,Santa María del Cubillo,05,303,0
+05903,Diego del Carpio,05,109,0
+05904,Santiago del Tormes,05,105,0
+05905,Villanueva de Ávila,05,185,0
+16001,Abia de la Obispalía,16,68,0
+16002,"Acebrón, El",16,235,0
+16003,Alarcón,16,176,0
+16004,Albaladejo del Cuende,16,182,0
+16005,Albalate de las Nogueras,16,259,0
+16006,Albendea,16,131,0
+16007,"Alberca de Záncara, La",16,1481,0
+16008,Alcalá de la Vega,16,78,0
+16009,Alcantud,16,51,0
+16010,Alcázar del Rey,16,179,0
+16011,Alcohujate,16,36,0
+16012,Alconchel de la Estrella,16,73,0
+16013,Algarra,16,25,0
+16014,Aliaguilla,16,593,0
+16015,"Almarcha, La",16,477,0
+16016,Almendros,16,229,0
+16017,Almodóvar del Pinar,16,395,0
+16018,Almonacid del Marquesado,16,407,0
+16019,Altarejos,16,198,0
+16020,Arandilla del Arroyo,16,13,0
+16022,Arcos de la Sierra,16,76,0
+16023,Chillarón de Cuenca,16,968,0
+16024,Arguisuelas,16,129,0
+16025,Arrancacepas,16,15,0
+16026,Atalaya del Cañavate,16,90,0
+16027,Barajas de Melo,16,1093,0
+16029,Barchín del Hoyo,16,98,0
+16030,Bascuñana de San Pedro,16,21,0
+16031,Beamud,16,44,0
+16032,Belinchón,16,477,0
+16033,Belmonte,16,1763,0
+16034,Belmontejo,16,122,0
+16035,Beteta,16,253,0
+16036,Boniches,16,126,0
+16038,Buciegas,16,36,0
+16039,Buenache de Alarcón,16,439,0
+16040,Buenache de la Sierra,16,110,0
+16041,Buendía,16,402,0
+16042,Campillo de Altobuey,16,1356,0
+16043,Campillos-Paravientos,16,109,0
+16044,Campillos-Sierra,16,30,0
+16045,Canalejas del Arroyo,16,151,0
+16046,Cañada del Hoyo,16,224,0
+16047,Cañada Juncosa,16,213,0
+16048,Cañamares,16,472,0
+16049,"Cañavate, El",16,131,0
+16050,Cañaveras,16,241,0
+16051,Cañaveruelas,16,105,0
+16052,Cañete,16,900,0
+16053,Cañizares,16,451,0
+16055,Carboneras de Guadazaón,16,779,0
+16056,Cardenete,16,493,0
+16057,Carrascosa,16,66,0
+16058,Carrascosa de Haro,16,87,0
+16060,Casas de Benítez,16,920,0
+16061,Casas de Fernando Alonso,16,1034,0
+16062,Casas de Garcimolina,16,29,0
+16063,Casas de Guijarro,16,99,0
+16064,Casas de Haro,16,805,0
+16065,Casas de los Pinos,16,361,0
+16066,Casasimarro,16,3127,0
+16067,Castejón,16,110,0
+16068,Castillejo de Iniesta,16,92,0
+16070,Castillejo-Sierra,16,36,0
+16071,Castillo-Albaráñez,16,16,0
+16072,Castillo de Garcimuñoz,16,132,0
+16073,Cervera del Llano,16,225,0
+16074,"Cierva, La",16,39,0
+16078,Cuenca,16,53781,1
+16079,Cueva del Hierro,16,27,0
+16081,Chumillas,16,47,0
+16082,Enguídanos,16,258,0
+16083,Fresneda de Altarejos,16,37,0
+16084,Fresneda de la Sierra,16,40,0
+16085,"Frontera, La",16,145,0
+16086,Fuente de Pedro Naharro,16,1314,0
+16087,Fuentelespino de Haro,16,227,0
+16088,Fuentelespino de Moya,16,94,0
+16089,Fuentes,16,476,0
+16091,Fuertescusa,16,71,0
+16092,Gabaldón,16,147,0
+16093,Garaballa,16,68,0
+16094,Gascueña,16,145,0
+16095,Graja de Campalbo,16,83,0
+16096,Graja de Iniesta,16,359,0
+16097,Henarejos,16,130,0
+16098,"Herrumblar, El",16,825,0
+16099,"Hinojosa, La",16,188,0
+16100,"Hinojosos, Los",16,694,0
+16101,"Hito, El",16,124,0
+16102,Honrubia,16,1480,0
+16103,Hontanaya,16,256,0
+16104,Hontecillas,16,52,0
+16106,Horcajo de Santiago,16,4057,0
+16107,Huélamo,16,68,0
+16108,Huelves,16,112,0
+16109,Huérguina,16,38,0
+16110,Huerta de la Obispalía,16,137,0
+16111,Huerta del Marquesado,16,159,0
+16112,Huete,16,1833,0
+16113,Iniesta,16,4597,0
+16115,Laguna del Marquesado,16,55,0
+16116,Lagunaseca,16,47,0
+16117,Landete,16,1176,0
+16118,Ledaña,16,1588,0
+16119,Leganiel,16,214,0
+16121,"Majadas, Las",16,214,0
+16122,Mariana,16,349,0
+16123,Masegosa,16,68,0
+16124,"Mesas, Las",16,2241,0
+16125,Minglanilla,16,2440,0
+16126,Mira,16,927,0
+16128,Monreal del Llano,16,43,0
+16129,Montalbanejo,16,80,0
+16130,Montalbo,16,722,0
+16131,Monteagudo de las Salinas,16,113,0
+16132,Mota de Altarejos,16,23,0
+16133,Mota del Cuervo,16,6148,0
+16134,Motilla del Palancar,16,6456,0
+16135,Moya,16,138,0
+16137,Narboneta,16,37,0
+16139,Olivares de Júcar,16,295,0
+16140,Olmeda de la Cuesta,16,15,0
+16141,Olmeda del Rey,16,128,0
+16142,Olmedilla de Alarcón,16,124,0
+16143,Olmedilla de Eliz,16,18,0
+16145,Osa de la Vega,16,455,0
+16146,Pajarón,16,70,0
+16147,Pajaroncillo,16,66,0
+16148,Palomares del Campo,16,546,0
+16149,Palomera,16,196,0
+16150,Paracuellos,16,103,0
+16151,Paredes,16,63,0
+16152,"Parra de las Vegas, La",16,35,0
+16153,"Pedernoso, El",16,1108,0
+16154,"Pedroñeras, Las",16,6404,0
+16155,"Peral, El",16,619,0
+16156,"Peraleja, La",16,74,0
+16157,"Pesquera, La",16,224,0
+16158,"Picazo, El",16,715,0
+16159,Pinarejo,16,172,0
+16160,Pineda de Gigüela,16,61,0
+16161,Piqueras del Castillo,16,38,0
+16162,Portalrubio de Guadamejud,16,36,0
+16163,Portilla,16,62,0
+16165,Poyatos,16,76,0
+16166,Pozoamargo,16,252,0
+16167,Pozorrubio de Santiago,16,303,0
+16169,"Pozuelo, El",16,42,0
+16170,Priego,16,924,0
+16171,"Provencio, El",16,2376,0
+16172,Puebla de Almenara,16,293,0
+16173,"Valle de Altomira, El",16,198,0
+16174,Puebla del Salvador,16,191,0
+16175,Quintanar del Rey,16,7366,0
+16176,Rada de Haro,16,54,0
+16177,Reíllo,16,105,0
+16181,Rozalén del Monte,16,52,0
+16185,Saceda-Trasierra,16,32,0
+16186,Saelices,16,461,0
+16187,Salinas del Manzano,16,75,0
+16188,Salmeroncillos,16,111,0
+16189,Salvacañete,16,277,0
+16190,San Clemente,16,6682,0
+16191,San Lorenzo de la Parrilla,16,1140,0
+16192,San Martín de Boniches,16,40,0
+16193,San Pedro Palmiches,16,49,0
+16194,Santa Cruz de Moya,16,240,0
+16195,Santa María del Campo Rus,16,537,0
+16196,Santa María de los Llanos,16,659,0
+16197,Santa María del Val,16,52,0
+16198,Sisante,16,1645,0
+16199,Solera de Gabaldón,16,32,0
+16202,Talayuelas,16,921,0
+16203,Tarancón,16,16894,0
+16204,Tébar,16,298,0
+16205,Tejadillos,16,105,0
+16206,Tinajas,16,182,0
+16209,Torralba,16,107,0
+16211,Torrejoncillo del Rey,16,334,0
+16212,Torrubia del Campo,16,307,0
+16213,Torrubia del Castillo,16,44,0
+16215,Tragacete,16,251,0
+16216,Tresjuncos,16,253,0
+16217,Tribaldos,16,111,0
+16218,Uclés,16,225,0
+16219,Uña,16,90,0
+16224,Valdemeca,16,83,0
+16225,Valdemorillo de la Sierra,16,47,0
+16227,Valdemoro-Sierra,16,94,0
+16228,Valdeolivas,16,214,0
+16231,Valhermoso de la Fuente,16,58,0
+16234,Valsalobre,16,15,0
+16236,Valverde de Júcar,16,1116,0
+16237,Valverdejo,16,84,0
+16238,Vara de Rey,16,456,0
+16239,Vega del Codorno,16,146,0
+16240,Vellisca,16,121,0
+16242,Villaconejos de Trabaque,16,334,0
+16243,Villaescusa de Haro,16,452,0
+16244,Villagarcía del Llano,16,742,0
+16245,Villalba de la Sierra,16,568,0
+16246,Villalba del Rey,16,460,0
+16247,Villalgordo del Marquesado,16,67,0
+16248,Villalpardo,16,982,0
+16249,Villamayor de Santiago,16,2355,0
+16250,Villanueva de Guadamejud,16,56,0
+16251,Villanueva de la Jara,16,2411,0
+16253,Villar de Cañas,16,440,0
+16254,Villar de Domingo García,16,219,0
+16255,Villar de la Encina,16,147,0
+16258,Villar del Humo,16,172,0
+16259,Villar del Infantado,16,31,0
+16263,Villar de Olalla,16,1650,0
+16264,Villarejo de Fuentes,16,386,0
+16265,Villarejo de la Peñuela,16,16,0
+16266,Villarejo-Periesteban,16,361,0
+16269,Villares del Saz,16,524,0
+16270,Villarrubio,16,223,0
+16271,Villarta,16,860,0
+16272,Villas de la Ventosa,16,213,0
+16273,Villaverde y Pasaconsol,16,297,0
+16274,Víllora,16,109,0
+16275,Vindel,16,12,0
+16276,Yémeda,16,21,0
+16277,Zafra de Záncara,16,92,0
+16278,Zafrilla,16,54,0
+16279,Zarza de Tajo,16,359,0
+16280,Zarzuela,16,159,0
+16901,Campos del Paraíso,16,636,0
+16902,Valdetórtola,16,119,0
+16903,"Valeras, Las",16,1541,0
+16904,Fuentenava de Jábaga,16,686,0
+16905,Arcas,16,2400,0
+16906,"Valdecolmenas, Los",16,65,0
+16908,Pozorrubielos de la Mancha,16,168,0
+16909,Sotorribas,16,731,0
+16910,Villar y Velasco,16,93,0
+19001,Abánades,19,61,0
+19002,Ablanque,19,65,0
+19003,Adobes,19,27,0
+19004,Alaminos,19,51,0
+19005,Alarilla,19,165,0
+19006,Albalate de Zorita,19,1154,0
+19007,Albares,19,640,0
+19008,Albendiego,19,48,0
+19009,Alcocer,19,328,0
+19010,Alcolea de las Peñas,19,7,0
+19011,Alcolea del Pinar,19,354,0
+19013,Alcoroches,19,108,0
+19015,Aldeanueva de Guadalajara,19,110,0
+19016,Algar de Mesa,19,40,0
+19017,Algora,19,90,0
+19018,Alhóndiga,19,182,0
+19019,Alique,19,15,0
+19020,Almadrones,19,81,0
+19021,Almoguera,19,1456,0
+19022,Almonacid de Zorita,19,667,0
+19023,Alocén,19,146,0
+19024,Alovera,19,15538,0
+19027,Alustante,19,145,0
+19031,Angón,19,10,0
+19032,Anguita,19,160,0
+19033,Anquela del Ducado,19,47,0
+19034,Anquela del Pedregal,19,26,0
+19036,Aranzueque,19,429,0
+19037,Arbancón,19,169,0
+19038,Arbeteta,19,17,0
+19039,Argecilla,19,73,0
+19040,Armallones,19,49,0
+19041,Armuña de Tajuña,19,315,0
+19042,Arroyo de las Fraguas,19,30,0
+19043,Atanzón,19,88,0
+19044,Atienza,19,398,0
+19045,Auñón,19,159,0
+19046,Azuqueca de Henares,19,36449,0
+19047,Baides,19,46,0
+19048,Baños de Tajo,19,11,0
+19049,Bañuelos,19,13,0
+19050,Barriopedro,19,19,0
+19051,Berninches,19,54,0
+19052,"Bodera, La",19,17,0
+19053,Brihuega,19,2870,0
+19054,Budia,19,233,0
+19055,Bujalaro,19,59,0
+19057,Bustares,19,54,0
+19058,Cabanillas del Campo,19,11954,0
+19059,Campillo de Dueñas,19,69,0
+19060,Campillo de Ranas,19,153,0
+19061,Campisábalos,19,87,0
+19064,Canredondo,19,66,0
+19065,Cantalojas,19,118,0
+19066,Cañizar,19,83,0
+19067,"Cardoso de la Sierra, El",19,48,0
+19070,Casa de Uceda,19,138,0
+19071,"Casar, El",19,14256,0
+19073,Casas de San Galindo,19,23,0
+19074,Caspueñas,19,127,0
+19075,Castejón de Henares,19,63,0
+19076,Castellar de la Muela,19,16,0
+19078,Castilforte,19,56,0
+19079,Castilnuevo,19,9,0
+19080,Cendejas de Enmedio,19,75,0
+19081,Cendejas de la Torre,19,23,0
+19082,Centenera,19,152,0
+19086,Cifuentes,19,1733,0
+19087,Cincovillas,19,19,0
+19088,Ciruelas,19,139,0
+19089,Ciruelos del Pinar,19,26,0
+19090,Cobeta,19,101,0
+19091,Cogollor,19,24,0
+19092,Cogolludo,19,585,0
+19095,Condemios de Abajo,19,12,0
+19096,Condemios de Arriba,19,104,0
+19097,Congostrina,19,17,0
+19098,Copernal,19,40,0
+19099,Corduente,19,317,0
+19102,"Cubillo de Uceda, El",19,119,0
+19103,Checa,19,260,0
+19104,Chequilla,19,12,0
+19105,Chiloeches,19,4201,0
+19106,Chillarón del Rey,19,71,0
+19107,Driebes,19,307,0
+19108,Durón,19,111,0
+19109,Embid,19,36,0
+19110,Escamilla,19,65,0
+19111,Escariche,19,193,0
+19112,Escopete,19,76,0
+19113,Espinosa de Henares,19,774,0
+19114,Esplegares,19,36,0
+19115,Establés,19,30,0
+19116,Estriégana,19,20,0
+19117,Fontanar,19,2661,0
+19118,Fuembellida,19,13,0
+19119,Fuencemillán,19,92,0
+19120,Fuentelahiguera de Albatages,19,125,0
+19121,Fuentelencina,19,316,0
+19122,Fuentelsaz,19,82,0
+19123,Fuentelviejo,19,55,0
+19124,Fuentenovilla,19,704,0
+19125,Gajanejos,19,53,0
+19126,Galápagos,19,2862,0
+19127,Galve de Sorbe,19,116,0
+19129,Gascueña de Bornova,19,19,0
+19130,Guadalajara,19,93723,1
+19132,Henche,19,72,0
+19133,Heras de Ayuso,19,253,0
+19134,Herrería,19,13,0
+19135,Hiendelaencina,19,108,0
+19136,Hijes,19,23,0
+19138,Hita,19,389,0
+19139,Hombrados,19,47,0
+19142,Hontoba,19,514,0
+19143,Horche,19,3260,0
+19145,Hortezuela de Océn,19,31,0
+19146,"Huerce, La",19,51,0
+19147,Huérmeces del Cerro,19,45,0
+19148,Huertahernando,19,52,0
+19150,Hueva,19,107,0
+19151,Humanes,19,1895,0
+19152,Illana,19,1011,0
+19153,Iniéstola,19,20,0
+19154,"Inviernas, Las",19,57,0
+19155,Irueste,19,89,0
+19156,Jadraque,19,1545,0
+19157,Jirueque,19,44,0
+19159,Ledanca,19,96,0
+19160,Loranca de Tajuña,19,1713,0
+19161,Lupiana,19,346,0
+19162,Luzaga,19,67,0
+19163,Luzón,19,46,0
+19165,Majaelrayo,19,59,0
+19166,Málaga del Fresno,19,187,0
+19167,Malaguilla,19,231,0
+19168,Mandayona,19,275,0
+19169,Mantiel,19,26,0
+19170,Maranchón,19,221,0
+19171,Marchamalo,19,8868,0
+19172,Masegoso de Tajuña,19,76,0
+19173,Matarrubia,19,110,0
+19174,Matillas,19,124,0
+19175,Mazarete,19,26,0
+19176,Mazuecos,19,291,0
+19177,Medranda,19,74,0
+19178,Megina,19,23,0
+19179,Membrillera,19,87,0
+19181,Miedes de Atienza,19,60,0
+19182,"Mierla, La",19,40,0
+19183,Milmarcos,19,62,0
+19184,Millana,19,136,0
+19185,"Miñosa, La",19,31,0
+19186,Mirabueno,19,85,0
+19187,Miralrío,19,57,0
+19188,Mochales,19,33,0
+19189,Mohernando,19,199,0
+19190,Molina de Aragón,19,3311,0
+19191,Monasterio,19,14,0
+19192,Mondéjar,19,2895,0
+19193,Montarrón,19,31,0
+19194,Moratilla de los Meleros,19,108,0
+19195,Morenilla,19,52,0
+19196,Muduex,19,98,0
+19197,"Navas de Jadraque, Las",19,34,0
+19198,Negredo,19,13,0
+19199,Ocentejo,19,19,0
+19200,"Olivar, El",19,57,0
+19201,Olmeda de Cobeta,19,52,0
+19202,"Olmeda de Jadraque, La",19,17,0
+19203,"Ordial, El",19,39,0
+19204,Orea,19,188,0
+19208,Pálmaces de Jadraque,19,48,0
+19209,Pardos,19,33,0
+19210,Paredes de Sigüenza,19,18,0
+19211,Pareja,19,531,0
+19212,Pastrana,19,985,0
+19213,"Pedregal, El",19,59,0
+19214,Peñalén,19,70,0
+19215,Peñalver,19,171,0
+19216,Peralejos de las Truchas,19,144,0
+19217,Peralveche,19,55,0
+19218,Pinilla de Jadraque,19,46,0
+19219,Pinilla de Molina,19,14,0
+19220,Pioz,19,5159,0
+19221,Piqueras,19,33,0
+19222,"Pobo de Dueñas, El",19,104,0
+19223,Poveda de la Sierra,19,102,0
+19224,Pozo de Almoguera,19,113,0
+19225,Pozo de Guadalajara,19,1736,0
+19226,Prádena de Atienza,19,48,0
+19227,Prados Redondos,19,49,0
+19228,Puebla de Beleña,19,69,0
+19229,Puebla de Valles,19,63,0
+19230,Quer,19,1110,0
+19231,Rebollosa de Jadraque,19,12,0
+19232,"Recuenco, El",19,75,0
+19233,Renera,19,102,0
+19234,Retiendas,19,50,0
+19235,Riba de Saelices,19,111,0
+19237,Rillo de Gallo,19,41,0
+19238,Riofrío del Llano,19,49,0
+19239,Robledillo de Mohernando,19,226,0
+19240,Robledo de Corpes,19,42,0
+19241,Romanillos de Atienza,19,32,0
+19242,Romanones,19,122,0
+19243,Rueda de la Sierra,19,39,0
+19244,Sacecorbo,19,90,0
+19245,Sacedón,19,1683,0
+19246,Saelices de la Sal,19,39,0
+19247,Salmerón,19,160,0
+19248,San Andrés del Congosto,19,61,0
+19249,San Andrés del Rey,19,35,0
+19250,Santiuste,19,16,0
+19251,Saúca,19,50,0
+19252,Sayatón,19,60,0
+19254,Selas,19,29,0
+19255,Setiles,19,76,0
+19256,Sienes,19,37,0
+19257,Sigüenza,19,5072,0
+19258,Solanillos del Extremo,19,72,0
+19259,Somolinos,19,24,0
+19260,"Sotillo, El",19,26,0
+19261,Sotodosos,19,27,0
+19262,Tamajón,19,158,0
+19263,Taragudo,19,50,0
+19264,Taravilla,19,35,0
+19265,Tartanedo,19,135,0
+19266,Tendilla,19,408,0
+19267,Terzaga,19,25,0
+19268,Tierzo,19,33,0
+19269,"Toba, La",19,75,0
+19270,Tordelrábano,19,7,0
+19271,Tordellego,19,31,0
+19272,Tordesilos,19,69,0
+19274,Torija,19,1925,0
+19277,Torrecuadrada de Molina,19,19,0
+19278,Torrecuadradilla,19,25,0
+19279,Torre del Burgo,19,404,0
+19280,Torrejón del Rey,19,6738,0
+19281,Torremocha de Jadraque,19,20,0
+19282,Torremocha del Campo,19,192,0
+19283,Torremocha del Pinar,19,32,0
+19284,Torremochuela,19,6,0
+19285,Torrubia,19,29,0
+19286,Tórtola de Henares,19,1477,0
+19287,Tortuera,19,164,0
+19288,Tortuero,19,19,0
+19289,Traíd,19,14,0
+19290,Trijueque,19,1927,0
+19291,Trillo,19,1391,0
+19293,Uceda,19,3490,0
+19294,Ujados,19,23,0
+19296,Utande,19,40,0
+19297,Valdarachas,19,66,0
+19298,Valdearenas,19,99,0
+19299,Valdeavellano,19,100,0
+19300,Valdeaveruelo,19,1349,0
+19301,Valdeconcha,19,46,0
+19302,Valdegrudas,19,53,0
+19303,Valdelcubo,19,39,0
+19304,Valdenuño Fernández,19,376,0
+19305,Valdepeñas de la Sierra,19,153,0
+19306,Valderrebollo,19,28,0
+19307,Valdesotos,19,34,0
+19308,Valfermoso de Tajuña,19,75,0
+19309,Valhermoso,19,16,0
+19310,Valtablado del Río,19,7,0
+19311,Valverde de los Arroyos,19,83,0
+19314,Viana de Jadraque,19,41,0
+19317,Villanueva de Alcorón,19,132,0
+19318,Villanueva de Argecilla,19,34,0
+19319,Villanueva de la Torre,19,6781,0
+19321,Villares de Jadraque,19,43,0
+19322,Villaseca de Henares,19,26,0
+19323,Villaseca de Uceda,19,56,0
+19324,Villel de Mesa,19,151,0
+19325,Viñuelas,19,181,0
+19326,Yebes,19,5759,0
+19327,Yebra,19,494,0
+19329,Yélamos de Abajo,19,48,0
+19330,Yélamos de Arriba,19,105,0
+19331,Yunquera de Henares,19,4870,0
+19332,"Yunta, La",19,83,0
+19333,Zaorejas,19,110,0
+19334,Zarzuela de Jadraque,19,50,0
+19335,Zorita de los Canes,19,81,0
+19901,Semillas,19,21,0
+28001,"Acebeda, La",28,69,0
+28002,Ajalvir,28,5076,0
+28003,Alameda del Valle,28,273,0
+28004,"Álamo, El",28,10698,0
+28005,Alcalá de Henares,28,206605,0
+28006,Alcobendas,28,124618,0
+28007,Alcorcón,28,177957,0
+28008,Aldea del Fresno,28,3571,0
+28009,Algete,28,21238,0
+28010,Alpedrete,28,15955,0
+28011,Ambite,28,782,0
+28012,Anchuelo,28,1447,0
+28013,Aranjuez,28,63522,0
+28014,Arganda del Rey,28,61221,0
+28015,Arroyomolinos,28,38665,0
+28016,"Atazar, El",28,108,0
+28017,Batres,28,2021,0
+28018,Becerril de la Sierra,28,6999,0
+28019,Belmonte de Tajo,28,1954,0
+28020,Berzosa del Lozoya,28,241,0
+28021,"Berrueco, El",28,785,0
+28022,Boadilla del Monte,28,67615,0
+28023,"Boalo, El",28,8947,0
+28024,Braojos,28,239,0
+28025,Brea de Tajo,28,627,0
+28026,Brunete,28,11339,0
+28027,Buitrago del Lozoya,28,2108,0
+28028,Bustarviejo,28,2967,0
+28029,Cabanillas de la Sierra,28,964,0
+28030,"Cabrera, La",28,2953,0
+28031,Cadalso de los Vidrios,28,3473,0
+28032,Camarma de Esteruelas,28,8673,0
+28033,Campo Real,28,7229,0
+28034,Canencia,28,495,0
+28035,Carabaña,28,2584,0
+28036,Casarrubuelos,28,4408,0
+28037,Cenicientos,28,2188,0
+28038,Cercedilla,28,7754,0
+28039,Cervera de Buitrago,28,171,0
+28040,Ciempozuelos,28,26891,0
+28041,Cobeña,28,7739,0
+28042,Colmenar del Arroyo,28,2048,0
+28043,Colmenar de Oreja,28,9445,0
+28044,Colmenarejo,28,9717,0
+28045,Colmenar Viejo,28,60744,0
+28046,Collado Mediano,28,7857,0
+28047,Collado Villalba,28,68238,0
+28048,Corpa,28,855,0
+28049,Coslada,28,79954,0
+28050,Cubas de la Sagra,28,7282,0
+28051,Chapinería,28,2701,0
+28052,Chinchón,28,5812,0
+28053,Daganzo de Arriba,28,10885,0
+28054,"Escorial, El",28,17373,0
+28055,Estremera,28,1493,0
+28056,Fresnedillas de la Oliva,28,1948,0
+28057,Fresno de Torote,28,2626,0
+28058,Fuenlabrada,28,190477,0
+28059,Fuente el Saz de Jarama,28,7637,0
+28060,Fuentidueña de Tajo,28,2474,0
+28061,Galapagar,28,37226,0
+28062,Garganta de los Montes,28,448,0
+28063,Gargantilla del Lozoya y Pinilla de Buitrago,28,432,0
+28064,Gascones,28,253,0
+28065,Getafe,28,196337,0
+28066,Griñón,28,10889,0
+28067,Guadalix de la Sierra,28,7038,0
+28068,Guadarrama,28,17975,0
+28069,"Hiruela, La",28,85,0
+28070,Horcajo de la Sierra-Aoslos,28,217,0
+28071,Horcajuelo de la Sierra,28,101,0
+28072,Hoyo de Manzanares,28,9503,0
+28073,Humanes de Madrid,28,21068,0
+28074,Leganés,28,197096,0
+28075,Loeches,28,9601,0
+28076,Lozoya,28,629,0
+28078,Madarcos,28,65,0
+28079,Madrid,28,3486621,1
+28080,Majadahonda,28,73472,0
+28082,Manzanares el Real,28,9738,0
+28083,Meco,28,16074,0
+28084,Mejorada del Campo,28,25435,0
+28085,Miraflores de la Sierra,28,7437,0
+28086,"Molar, El",28,10044,0
+28087,"Molinos, Los",28,4777,0
+28088,Montejo de la Sierra,28,390,0
+28089,Moraleja de Enmedio,28,5625,0
+28090,Moralzarzal,28,14874,0
+28091,Morata de Tajuña,28,8706,0
+28092,Móstoles,28,215945,0
+28093,Navacerrada,28,3366,0
+28094,Navalafuente,28,1705,0
+28095,Navalagamella,28,3216,0
+28096,Navalcarnero,28,34323,0
+28097,Navarredonda y San Mamés,28,159,0
+28099,Navas del Rey,28,3507,0
+28100,Nuevo Baztán,28,7563,0
+28101,Olmeda de las Fuentes,28,438,0
+28102,Orusco de Tajuña,28,1569,0
+28104,Paracuellos de Jarama,28,28155,0
+28106,Parla,28,140054,0
+28107,Patones,28,614,0
+28108,Pedrezuela,28,6744,0
+28109,Pelayos de la Presa,28,3274,0
+28110,Perales de Tajuña,28,3343,0
+28111,Pezuela de las Torres,28,1030,0
+28112,Pinilla del Valle,28,211,0
+28113,Pinto,28,57140,0
+28114,Piñuécar-Gandullas,28,188,0
+28115,Pozuelo de Alarcón,28,90639,0
+28116,Pozuelo del Rey,28,1326,0
+28117,Prádena del Rincón,28,149,0
+28118,Puebla de la Sierra,28,103,0
+28119,Quijorna,28,4167,0
+28120,Rascafría,28,1707,0
+28121,Redueña,28,300,0
+28122,Ribatejada,28,937,0
+28123,Rivas-Vaciamadrid,28,104919,0
+28124,Robledillo de la Jara,28,116,0
+28125,Robledo de Chavela,28,4982,0
+28126,Robregordo,28,76,0
+28127,"Rozas de Madrid, Las",28,99448,0
+28128,Rozas de Puerto Real,28,584,0
+28129,San Agustín del Guadalix,28,14032,0
+28130,San Fernando de Henares,28,39233,0
+28131,San Lorenzo de El Escorial,28,18971,0
+28132,San Martín de la Vega,28,21333,0
+28133,San Martín de Valdeiglesias,28,9673,0
+28134,San Sebastián de los Reyes,28,100530,0
+28135,Santa María de la Alameda,28,1666,0
+28136,Santorcaz,28,1031,0
+28137,"Santos de la Humosa, Los",28,2917,0
+28138,"Serna del Monte, La",28,123,0
+28140,Serranillos del Valle,28,4712,0
+28141,Sevilla la Nueva,28,9833,0
+28143,Somosierra,28,95,0
+28144,Soto del Real,28,9476,0
+28145,Talamanca de Jarama,28,4824,0
+28146,Tielmes,28,3016,0
+28147,Titulcia,28,1397,0
+28148,Torrejón de Ardoz,28,146359,0
+28149,Torrejón de la Calzada,28,10885,0
+28150,Torrejón de Velasco,28,4992,0
+28151,Torrelaguna,28,5200,0
+28152,Torrelodones,28,25524,0
+28153,Torremocha de Jarama,28,1171,0
+28154,Torres de la Alameda,28,7963,0
+28155,Valdaracete,28,663,0
+28156,Valdeavero,28,1979,0
+28157,Valdelaguna,28,1146,0
+28158,Valdemanco,28,1110,0
+28159,Valdemaqueda,28,891,0
+28160,Valdemorillo,28,14904,0
+28161,Valdemoro,28,88275,0
+28162,Valdeolmos-Alalpardo,28,4719,0
+28163,Valdepiélagos,28,619,0
+28164,Valdetorres de Jarama,28,5226,0
+28165,Valdilecha,28,3375,0
+28166,Valverde de Alcalá,28,554,0
+28167,Velilla de San Antonio,28,14814,0
+28168,"Vellón, El",28,2347,0
+28169,Venturada,28,2661,0
+28170,Villaconejos,28,3658,0
+28171,Villa del Prado,28,8055,0
+28172,Villalbilla,28,19693,0
+28173,Villamanrique de Tajo,28,893,0
+28174,Villamanta,28,2920,0
+28175,Villamantilla,28,1694,0
+28176,Villanueva de la Cañada,28,24020,0
+28177,Villanueva del Pardillo,28,18673,0
+28178,Villanueva de Perales,28,1806,0
+28179,Villar del Olmo,28,2414,0
+28180,Villarejo de Salvanés,28,8140,0
+28181,Villaviciosa de Odón,28,30936,0
+28182,Villavieja del Lozoya,28,340,0
+28183,Zarzalejo,28,1987,0
+28901,Lozoyuela-Navas-Sieteiglesias,28,1510,0
+28902,Puentes Viejas,28,791,0
+28903,Tres Cantos,28,56075,0
+40001,Abades,40,876,0
+40002,Adrada de Pirón,40,38,0
+40003,Adrados,40,119,0
+40004,Aguilafuente,40,563,0
+40005,Alconada de Maderuelo,40,23,0
+40006,Aldealcorvo,40,13,0
+40007,Aldealengua de Pedraza,40,74,0
+40008,Aldealengua de Santa María,40,53,0
+40009,Aldeanueva de la Serrezuela,40,44,0
+40010,Aldeanueva del Codonal,40,110,0
+40012,Aldea Real,40,266,0
+40013,Aldeasoña,40,62,0
+40014,Aldehorno,40,64,0
+40015,Aldehuela del Codonal,40,26,0
+40016,Aldeonte,40,52,0
+40017,Anaya,40,107,0
+40018,Añe,40,65,0
+40019,Arahuetes,40,29,0
+40020,Arcones,40,170,0
+40021,Arevalillo de Cega,40,22,0
+40022,Armuña,40,251,0
+40024,Ayllón,40,1104,0
+40025,Barbolla,40,126,0
+40026,Basardilla,40,142,0
+40028,Bercial,40,98,0
+40029,Bercimuel,40,29,0
+40030,Bernardos,40,462,0
+40031,Bernuy de Porreros,40,1430,0
+40032,Boceguillas,40,735,0
+40033,Brieva,40,102,0
+40034,Caballar,40,76,0
+40035,Cabañas de Polendos,40,213,0
+40036,Cabezuela,40,686,0
+40037,Calabazas de Fuentidueña,40,24,0
+40039,Campo de San Pedro,40,250,0
+40040,Cantalejo,40,3627,0
+40041,Cantimpalos,40,1566,0
+40043,Carbonero el Mayor,40,2468,0
+40044,Carrascal del Río,40,144,0
+40045,Casla,40,166,0
+40046,Castillejo de Mesleón,40,130,0
+40047,Castro de Fuentidueña,40,42,0
+40048,Castrojimeno,40,25,0
+40049,Castroserna de Abajo,40,27,0
+40051,Castroserracín,40,25,0
+40052,Cedillo de la Torre,40,76,0
+40053,Cerezo de Abajo,40,144,0
+40054,Cerezo de Arriba,40,129,0
+40055,Cilleruelo de San Mamés,40,42,0
+40056,Cobos de Fuentidueña,40,24,0
+40057,Coca,40,1723,0
+40058,Codorniz,40,291,0
+40059,Collado Hermoso,40,111,0
+40060,Condado de Castilnovo,40,75,0
+40061,Corral de Ayllón,40,79,0
+40062,Cubillo,40,76,0
+40063,Cuéllar,40,9524,0
+40065,Chañe,40,762,0
+40068,Domingo García,40,29,0
+40069,Donhierro,40,70,0
+40070,Duruelo,40,172,0
+40071,Encinas,40,37,0
+40072,Encinillas,40,378,0
+40073,Escalona del Prado,40,463,0
+40074,Escarabajosa de Cabezas,40,276,0
+40075,Escobar de Polendos,40,180,0
+40076,"Espinar, El",40,10765,0
+40077,Espirdo,40,1730,0
+40078,Fresneda de Cuéllar,40,152,0
+40079,Fresno de Cantespino,40,294,0
+40080,Fresno de la Fuente,40,77,0
+40081,Frumales,40,122,0
+40082,Fuente de Santa Cruz,40,105,0
+40083,Fuente el Olmo de Fuentidueña,40,321,0
+40084,Fuente el Olmo de Íscar,40,89,0
+40086,Fuentepelayo,40,745,0
+40087,Fuentepiñel,40,62,0
+40088,Fuenterrebollo,40,304,0
+40089,Fuentesaúco de Fuentidueña,40,225,0
+40091,Fuentesoto,40,94,0
+40092,Fuentidueña,40,120,0
+40093,Gallegos,40,84,0
+40094,Garcillán,40,546,0
+40095,Gomezserracín,40,621,0
+40097,Grajera,40,271,0
+40099,Honrubia de la Cuesta,40,48,0
+40100,Hontalbilla,40,282,0
+40101,Hontanares de Eresma,40,1723,0
+40103,"Huertos, Los",40,176,0
+40104,Ituero y Lama,40,517,0
+40105,Juarros de Riomoros,40,53,0
+40106,Juarros de Voltoya,40,189,0
+40107,Labajos,40,91,0
+40108,Laguna de Contreras,40,108,0
+40109,Languilla,40,76,0
+40110,Lastras de Cuéllar,40,297,0
+40111,Lastras del Pozo,40,49,0
+40112,"Lastrilla, La",40,4861,0
+40113,"Losa, La",40,543,0
+40115,Maderuelo,40,97,0
+40118,Marazuela,40,58,0
+40119,Martín Miguel,40,273,0
+40120,Martín Muñoz de la Dehesa,40,296,0
+40121,Martín Muñoz de las Posadas,40,250,0
+40122,Marugán,40,793,0
+40123,Matabuena,40,205,0
+40124,Mata de Cuéllar,40,261,0
+40125,"Matilla, La",40,65,0
+40126,Melque de Cercos,40,57,0
+40127,Membibre de la Hoz,40,41,0
+40128,Migueláñez,40,133,0
+40129,Montejo de Arévalo,40,153,0
+40130,Montejo de la Vega de la Serrezuela,40,121,0
+40131,Monterrubio,40,52,0
+40132,Moral de Hornuez,40,36,0
+40134,Mozoncillo,40,964,0
+40135,Muñopedro,40,281,0
+40136,Muñoveros,40,126,0
+40138,Nava de la Asunción,40,2870,0
+40139,Navafría,40,271,0
+40140,Navalilla,40,89,0
+40141,Navalmanzano,40,1044,0
+40142,Navares de Ayuso,40,58,0
+40143,Navares de Enmedio,40,90,0
+40144,Navares de las Cuevas,40,24,0
+40145,Navas de Oro,40,1324,0
+40146,Navas de San Antonio,40,382,0
+40148,Nieva,40,252,0
+40149,Olombrada,40,465,0
+40150,Orejana,40,60,0
+40151,Ortigosa de Pestaño,40,52,0
+40152,Otero de Herreros,40,1022,0
+40154,Pajarejos,40,20,0
+40155,Palazuelos de Eresma,40,6216,0
+40156,Pedraza,40,323,0
+40157,Pelayos del Arroyo,40,47,0
+40158,Perosillo,40,16,0
+40159,Pinarejos,40,225,0
+40160,Pinarnegrillo,40,97,0
+40161,Carabias,40,56,0
+40162,Prádena,40,469,0
+40163,Puebla de Pedraza,40,54,0
+40164,Rapariegos,40,188,0
+40165,Rebollo,40,70,0
+40166,Remondo,40,315,0
+40168,Riaguas de San Bartolomé,40,33,0
+40170,Riaza,40,2123,0
+40171,Ribota,40,40,0
+40172,Riofrío de Riaza,40,25,0
+40173,Roda de Eresma,40,265,0
+40174,Sacramenia,40,321,0
+40176,Samboal,40,446,0
+40177,San Cristóbal de Cuéllar,40,164,0
+40178,San Cristóbal de la Vega,40,79,0
+40179,Sanchonuño,40,1071,0
+40180,Sangarcía,40,267,0
+40181,Real Sitio de San Ildefonso,40,5194,0
+40182,San Martín y Mudrián,40,266,0
+40183,San Miguel de Bernuy,40,128,0
+40184,San Pedro de Gaíllos,40,329,0
+40185,Santa María la Real de Nieva,40,871,0
+40186,Santa Marta del Cerro,40,38,0
+40188,Santiuste de Pedraza,40,80,0
+40189,Santiuste de San Juan Bautista,40,513,0
+40190,Santo Domingo de Pirón,40,51,0
+40191,Santo Tomé del Puerto,40,226,0
+40192,Sauquillo de Cabezas,40,139,0
+40193,Sebúlcor,40,239,0
+40194,Segovia,40,53240,1
+40195,Sepúlveda,40,1019,0
+40196,Sequera de Fresno,40,46,0
+40198,Sotillo,40,30,0
+40199,Sotosalbos,40,135,0
+40200,Tabanera la Luenga,40,49,0
+40201,Tolocirio,40,39,0
+40202,Torreadrada,40,55,0
+40203,Torrecaballeros,40,1548,0
+40204,Torrecilla del Pinar,40,162,0
+40205,Torreiglesias,40,256,0
+40206,Torre Val de San Pedro,40,165,0
+40207,Trescasas,40,1152,0
+40208,Turégano,40,1022,0
+40210,Urueñas,40,102,0
+40211,Valdeprados,40,63,0
+40212,Valdevacas de Montejo,40,28,0
+40213,Valdevacas y Guijar,40,80,0
+40214,Valseca,40,203,0
+40215,Valtiendas,40,75,0
+40216,Valverde del Majano,40,1143,0
+40218,Valle de Tabladillo,40,79,0
+40219,Vallelado,40,762,0
+40220,Valleruela de Pedraza,40,59,0
+40221,Valleruela de Sepúlveda,40,46,0
+40222,Veganzones,40,212,0
+40223,Vegas de Matute,40,395,0
+40224,Ventosilla y Tejadilla,40,14,0
+40225,Villacastín,40,1592,0
+40228,Villaverde de Íscar,40,658,0
+40229,Villaverde de Montejo,40,22,0
+40230,Villeguillo,40,126,0
+40231,Yanguas de Eresma,40,115,0
+40233,Zarzuela del Monte,40,533,0
+40234,Zarzuela del Pinar,40,402,0
+40901,Ortigosa del Monte,40,614,0
+40902,Cozuelos de Fuentidueña,40,98,0
+40903,Marazoleja,40,102,0
+40904,Navas de Riofrío,40,414,0
+40905,Cuevas de Provanco,40,126,0
+40906,San Cristóbal de Segovia,40,3173,0
+45001,Ajofrín,45,2434,0
+45002,Alameda de la Sagra,45,4562,0
+45003,Albarreal de Tajo,45,811,0
+45004,Alcabón,45,852,0
+45005,Alcañizo,45,264,0
+45006,Alcaudete de la Jara,45,1817,0
+45007,Alcolea de Tajo,45,853,0
+45008,Aldea en Cabo,45,202,0
+45009,Aldeanueva de Barbarroya,45,447,0
+45010,Aldeanueva de San Bartolomé,45,375,0
+45011,Almendral de la Cañada,45,329,0
+45012,Almonacid de Toledo,45,997,0
+45013,Almorox,45,2637,0
+45014,Añover de Tajo,45,5552,0
+45015,Arcicóllar,45,1134,0
+45016,Argés,45,7444,0
+45017,Azután,45,262,0
+45018,Barcience,45,1150,0
+45019,Bargas,45,11393,0
+45020,Belvís de la Jara,45,1491,0
+45021,Borox,45,4381,0
+45022,Buenaventura,45,384,0
+45023,Burguillos de Toledo,45,3951,0
+45024,Burujón,45,1376,0
+45025,Cabañas de la Sagra,45,2225,0
+45026,Cabañas de Yepes,45,344,0
+45027,Cabezamesada,45,379,0
+45028,Calera y Chozas,45,4926,0
+45029,Caleruela,45,207,0
+45030,Calzada de Oropesa,45,536,0
+45031,Camarena,45,5229,0
+45032,Camarenilla,45,617,0
+45033,"Campillo de la Jara, El",45,326,0
+45034,Camuñas,45,1706,0
+45035,Cardiel de los Montes,45,418,0
+45036,Carmena,45,737,0
+45037,"Carpio de Tajo, El",45,1967,0
+45038,Carranque,45,5387,0
+45039,Carriches,45,277,0
+45040,"Casar de Escalona, El",45,2521,0
+45041,Casarrubios del Monte,45,7794,0
+45042,Casasbuenas,45,220,0
+45043,Castillo de Bayuela,45,906,0
+45045,Cazalegas,45,2231,0
+45046,Cebolla,45,3402,0
+45047,Cedillo del Condado,45,5030,0
+45048,"Cerralbos, Los",45,448,0
+45049,Cervera de los Montes,45,527,0
+45050,Ciruelos,45,741,0
+45051,Cobeja,45,2753,0
+45052,Cobisa,45,4559,0
+45053,Consuegra,45,9776,0
+45054,Corral de Almaguer,45,5402,0
+45055,Cuerva,45,1242,0
+45056,Chozas de Canales,45,5368,0
+45057,Chueca,45,246,0
+45058,Domingo Pérez,45,451,0
+45059,Dosbarrios,45,2299,0
+45060,Erustes,45,231,0
+45061,Escalona,45,4160,0
+45062,Escalonilla,45,1567,0
+45063,Espinoso del Rey,45,418,0
+45064,Esquivias,45,5917,0
+45065,"Estrella, La",45,237,0
+45066,Fuensalida,45,12976,0
+45067,Gálvez,45,3053,0
+45068,Garciotum,45,221,0
+45069,Gerindote,45,3055,0
+45070,Guadamur,45,1817,0
+45071,"Guardia, La",45,2257,0
+45072,"Herencias, Las",45,861,0
+45073,Herreruela de Oropesa,45,333,0
+45074,Hinojosa de San Vicente,45,361,0
+45075,Hontanar,45,128,0
+45076,Hormigos,45,1121,0
+45077,Huecas,45,921,0
+45078,Huerta de Valdecarábanos,45,1903,0
+45079,"Iglesuela del Tiétar, La",45,452,0
+45080,Illán de Vacas,45,6,0
+45081,Illescas,45,34369,0
+45082,Lagartera,45,1334,0
+45083,Layos,45,988,0
+45084,Lillo,45,2572,0
+45085,Lominchar,45,3403,0
+45086,Lucillos,45,714,0
+45087,Madridejos,45,10117,0
+45088,Magán,45,4567,0
+45089,Malpica de Tajo,45,1687,0
+45090,Manzaneque,45,434,0
+45091,Maqueda,45,603,0
+45092,Marjaliza,45,257,0
+45093,Marrupe,45,165,0
+45094,Mascaraque,45,487,0
+45095,"Mata, La",45,943,0
+45096,Mazarambroz,45,1256,0
+45097,Mejorada,45,1422,0
+45098,Menasalbas,45,2490,0
+45099,Méntrida,45,6809,0
+45100,Mesegar de Tajo,45,212,0
+45101,Miguel Esteban,45,4736,0
+45102,Mocejón,45,5251,0
+45103,Mohedas de la Jara,45,382,0
+45104,Montearagón,45,607,0
+45105,Montesclaros,45,363,0
+45106,Mora,45,10085,0
+45107,Nambroca,45,5342,0
+45108,"Nava de Ricomalillo, La",45,518,0
+45109,Navahermosa,45,3670,0
+45110,Navalcán,45,1855,0
+45111,Navalmoralejo,45,57,0
+45112,"Navalmorales, Los",45,2047,0
+45113,"Navalucillos, Los",45,1882,0
+45114,Navamorcuende,45,567,0
+45115,Noblejas,45,4047,0
+45116,Noez,45,1100,0
+45117,Nombela,45,927,0
+45118,Novés,45,3664,0
+45119,Numancia de la Sagra,45,5787,0
+45120,Nuño Gómez,45,177,0
+45121,Ocaña,45,16596,0
+45122,Olías del Rey,45,9431,0
+45123,Ontígola,45,5198,0
+45124,Orgaz,45,2680,0
+45125,Oropesa,45,2628,0
+45126,Otero,45,507,0
+45127,Palomeque,45,1294,0
+45128,Pantoja,45,3722,0
+45129,Paredes de Escalona,45,143,0
+45130,Parrillas,45,322,0
+45131,Pelahustán,45,330,0
+45132,Pepino,45,3497,0
+45133,Polán,45,4068,0
+45134,Portillo de Toledo,45,2469,0
+45135,"Puebla de Almoradiel, La",45,4978,0
+45136,"Puebla de Montalbán, La",45,8370,0
+45137,"Pueblanueva, La",45,2201,0
+45138,"Puente del Arzobispo, El",45,1165,0
+45139,Puerto de San Vicente,45,138,0
+45140,Pulgar,45,1613,0
+45141,Quero,45,1039,0
+45142,Quintanar de la Orden,45,11489,0
+45143,Quismondo,45,1909,0
+45144,"Real de San Vicente, El",45,926,0
+45145,Recas,45,5185,0
+45146,Retamoso de la Jara,45,110,0
+45147,Rielves,45,940,0
+45148,Robledo del Mazo,45,228,0
+45149,"Romeral, El",45,544,0
+45150,San Bartolomé de las Abiertas,45,666,0
+45151,San Martín de Montalbán,45,760,0
+45152,San Martín de Pusa,45,617,0
+45153,San Pablo de los Montes,45,1635,0
+45154,San Román de los Montes,45,2274,0
+45155,Santa Ana de Pusa,45,346,0
+45156,Santa Cruz de la Zarza,45,4247,0
+45157,Santa Cruz del Retamar,45,4497,0
+45158,Santa Olalla,45,3752,0
+45159,Sartajada,45,110,0
+45160,Segurilla,45,1414,0
+45161,Seseña,45,32154,0
+45162,Sevilleja de la Jara,45,630,0
+45163,Sonseca,45,11609,0
+45164,Sotillo de las Palomas,45,192,0
+45165,Talavera de la Reina,45,84757,0
+45166,Tembleque,45,2018,0
+45167,"Toboso, El",45,1700,0
+45168,Toledo,45,87925,1
+45169,Torralba de Oropesa,45,178,0
+45170,Torrecilla de la Jara,45,224,0
+45171,"Torre de Esteban Hambrán, La",45,1970,0
+45172,Torrico,45,684,0
+45173,Torrijos,45,14620,0
+45174,Totanés,45,359,0
+45175,Turleque,45,720,0
+45176,Ugena,45,6139,0
+45177,Urda,45,2508,0
+45179,Valdeverdeja,45,608,0
+45180,Valmojado,45,4913,0
+45181,Velada,45,2876,0
+45182,"Ventas con Peña Aguilera, Las",45,1078,0
+45183,"Ventas de Retamosa, Las",45,4378,0
+45184,"Ventas de San Julián, Las",45,233,0
+45185,Villacañas,45,9444,0
+45186,"Villa de Don Fadrique, La",45,3558,0
+45187,Villafranca de los Caballeros,45,4877,0
+45188,Villaluenga de la Sagra,45,4371,0
+45189,Villamiel de Toledo,45,1112,0
+45190,Villaminaya,45,520,0
+45191,Villamuelas,45,597,0
+45192,Villanueva de Alcardete,45,2884,0
+45193,Villanueva de Bogas,45,693,0
+45194,Villarejo de Montalbán,45,77,0
+45195,Villarrubia de Santiago,45,2690,0
+45196,Villaseca de la Sagra,45,1935,0
+45197,Villasequilla,45,2680,0
+45198,Villatobas,45,3108,0
+45199,"Viso de San Juan, El",45,6689,0
+45200,"Yébenes, Los",45,5806,0
+45201,Yeles,45,6931,0
+45202,Yepes,45,6033,0
+45203,Yuncler,45,5436,0
+45204,Yunclillos,45,826,0
+45205,Yuncos,45,13662,0
+45901,Santo Domingo-Caudilla,45,1380,0

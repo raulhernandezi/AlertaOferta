@@ -1,0 +1,8 @@
+clave,eur_m2,nota
+# clave = código INE del municipio (5 dígitos), "cp:<código postal>" (BOE trae CP) o
+# "zona:<código INE>:<barrio>" (se busca el texto en el barrio del anuncio; pisos.com no da CP).
+# Prevalece sobre precios_mercado.csv.
+# Útil sobre todo en Madrid capital, donde la media municipal no sirve (p. ej. Villaverde vs Salamanca).
+# Ejemplo:
+# cp:28021,2600,Villaverde - revisar periódicamente
+# zona:28079:villaverde,2600,Villaverde (Madrid)

@@ -1,0 +1,40 @@
+# Criterios de búsqueda de pisos-baratos.
+# Los secretos (token de Telegram) van en .env, no aquí.
+
+criterios:
+  precio_max: 90000          # € — anuncios por encima se descartan
+  precio_estrella: 85000     # € — a partir de aquí se marca con ★
+  descuento_min: 0.20        # 20 % por debajo del €/m² de referencia (null = solo informativo)
+  aviso_bajada_precio: 0.05  # re-notificar si el precio baja ≥ 5 % desde el último aviso
+  poblacion_min: 20000       # habitantes; las capitales de provincia siempre pasan
+  # Códigos INE de provincia: Madrid y colindantes
+  provincias: ["28", "45", "19", "16", "40", "05"]
+
+subastas:
+  # En subasta la puja final suele quedar por debajo del valor de subasta, por eso el tope es mayor.
+  valor_max: 120000
+  # Sumar las cargas que asume el adjudicatario (p. ej. hipoteca anterior vigente) al precio.
+  sumar_cargas: true
+  # El valor de subasta judicial suele ser ≈ tasación, así que el descuento no es significativo:
+  # por defecto se muestra pero no se exige descuento_min a las subastas.
+  aplicar_descuento_min: false
+
+fuentes:
+  boe:
+    activa: true
+    # PU = próxima apertura, EJ = celebrándose
+    estados: ["PU", "EJ"]
+  pisoscom:
+    activa: true
+    max_paginas: 15            # por provincia; la primera ejecución recorre más
+    paginas_sin_novedades: 2   # parar cuando N páginas seguidas no traen nada nuevo
+  solvia:
+    # Servicer de inmuebles de bancos. Su web no permite filtrar por precio ni ordenar por fecha
+    # sin JavaScript, así que se recorre cada provincia entera (Madrid ≈ 13 páginas de 20).
+    activa: true
+    max_paginas: 30            # por provincia, tope de seguridad
+
+http:
+  retardo_min: 2.0   # segundos entre peticiones al mismo dominio
+  retardo_max: 5.0
+  timeout: 30

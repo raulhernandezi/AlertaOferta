@@ -1,0 +1,113 @@
+# pisos-baratos
+
+Alertas por Telegram de pisos muy por debajo de su precio de mercado, para house flipping.
+Rastrea portales inmobiliarios y el Portal de Subastas del BOE en Madrid y sus provincias
+colindantes (Toledo, Guadalajara, Cuenca, Segovia, Ávila), en capitales de provincia y
+municipios de ≥ 20.000 habitantes.
+
+## Qué filtra
+
+| Criterio | Regla (configurable en `config.yaml`) |
+|---|---|
+| Precio | ≤ 90.000 € (★ si ≤ 85.000 €). En subastas: valor de subasta **+ cargas que se heredan** ≤ 120.000 € |
+| Descuento | €/m² del anuncio frente al valor tasado medio del municipio; se exige ≥ 20 % (en subastas es informativo) |
+| Zona | 6 provincias; capitales o municipios ≥ 20.000 hab. (padrón INE) |
+| Ocupación | Fuera: okupas, ocupado, alquilado/inquilinos, nuda propiedad, cesión de crédito/NPL, cuotas parciales (pro indiviso, "25 % vivienda") |
+| Avisos (no excluyen) | Posesión "no consta", no visitable, vivienda habitual u ocupada por el deudor, sin fotos, sin m² |
+| Cesión de remate | Pasa, etiquetada ⚖️ con lista de comprobaciones |
+
+## Fuentes
+
+| Fuente | Qué trae | Tags |
+|---|---|---|
+| **Subastas BOE** | Todas las procedencias del portal: judiciales, notariales, AEAT, otras administraciones tributarias (diputaciones, CCAA) y administrativas generales | `#subasta` + `#judicial` / `#notarial` / `#aeat` / `#administrativa` |
+| **pisos.com** | Particulares y agencias | `#venta` |
+| **Solvia** | Inmuebles de bancos y fondos (incluye ventas flash) | `#venta #banco`, `#ventaflash`, `#situacion_especial` |
+
+Solvia marca algunos inmuebles «en situación especial» sin explicar el motivo; suele ser
+ocupación o una incidencia jurídica (p. ej. venta de una parte de la nuda propiedad). No se
+descartan, pero llevan aviso: pregunta antes de visitar u ofertar.
+
+### Portales que no se rastrean, y por qué
+
+Criterio para añadir un portal: su robots.txt permite las páginas de listado y ficha, sus
+condiciones no prohíben el acceso automatizado ni la extracción de contenidos, y sirve HTML
+normal (sin captcha ni bloqueo anti-bot).
+
+- **Idealista, Fotocasa, habitaclia**: anti-bot y condiciones de uso. Idealista solo vía su API oficial.
+- **Servihabitat**: su robots.txt excluye los listados (`/venta`).
+- **Aliseda / Anticipa**: su aviso legal prohíbe expresamente la «extracción y/o reutilización».
+- **Altamira**: bloquea a clientes automáticos (403).
+- **Haya**: no respondía (diciembre de 2026). Parte de su cartera aparece ya en Solvia.
+- **Seguridad Social (TGSS)**: no usa el portal de subastas del BOE; publica en
+  www.seg-social.es («compra y venta de inmuebles») y en anuncios del BOE en PDF. Su sede
+  electrónica ofrece una suscripción gratuita de avisos por email.
+
+## Instalación
+
+Requiere [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+cp .env.example .env   # y rellenar (ver Telegram)
+uv run pisos test-notify
+uv run pisos run --dry-run -v   # prueba sin guardar ni enviar
+```
+
+### Telegram
+
+1. En Telegram, habla con **@BotFather** → `/newbot` → copia el token en `TELEGRAM_BOT_TOKEN`.
+2. Escribe cualquier cosa a tu bot y abre
+   `https://api.telegram.org/bot<TOKEN>/getUpdates`; el número en `"chat":{"id": ...}` va en
+   `TELEGRAM_CHAT_ID`. (Para un grupo: añade el bot al grupo; el id empieza por `-`.)
+
+## Uso
+
+```bash
+uv run pisos run                 # pasada normal: guarda en data/pisos.db y avisa por Telegram
+uv run pisos run -s boe          # solo una fuente (boe | pisoscom | solvia)
+uv run pisos run --dry-run -v    # muestra aceptados y motivos de descarte, sin guardar ni enviar
+uv run pisos run --dry-run --cache  # igual, pero guarda los descartes para que las siguientes pasadas sean rápidas
+uv run pisos list --days 7       # lo aceptado esta semana (--all incluye descartados)
+```
+
+Se avisa una vez por anuncio, y otra vez si baja de precio ≥ 5 %. La primera ejecución es
+lenta (descarga muchas fichas con pausas de 2–5 s entre peticiones); las siguientes solo
+procesan lo nuevo.
+
+## Ejecución periódica en WSL
+
+WSL no arranca `cron` por defecto. Opción A (systemd en WSL):
+
+```bash
+sudo tee -a /etc/wsl.conf <<'EOF'
+[boot]
+systemd=true
+EOF
+# en PowerShell: wsl --shutdown ; vuelve a abrir WSL
+crontab -e
+# cada 3 horas entre las 8 y las 23:
+0 8-23/3 * * * cd ~/workspace/pisos-baratos && ~/.local/bin/uv run pisos run >> data/cron.log 2>&1
+```
+
+Opción B: Programador de tareas de Windows con la acción
+`wsl.exe -e bash -lc "cd ~/workspace/pisos-baratos && ~/.local/bin/uv run pisos run >> data/cron.log 2>&1"`.
+
+Solo rastrea mientras el PC está encendido.
+
+## Datos de referencia
+
+- `data/municipios.csv` — población por municipio (INE, padrón). Regenerar si cambias
+  provincias: `uv run python scripts/build_municipios.py`.
+- `data/precios_mercado.csv` — €/m² tasado de vivienda de más de 5 años, municipios > 25.000 hab.
+  (Ministerio de Vivienda, trimestral) + mediana provincial como respaldo. Actualizar cada
+  trimestre: `uv run python scripts/build_precios.py`.
+- `data/precios_manual.csv` — tus propios valores por municipio (código INE) o por código
+  postal (`cp:28021`). Tienen prioridad. **Recomendado para Madrid capital**: la media de la
+  ciudad (~5.400 €/m²) hace que casi todo parezca un chollo; pon valores por código postal
+  de los barrios que te interesen.
+
+## Aviso
+
+Las alertas son un filtro, no un análisis. Una subasta o una cesión de remate requiere
+revisar el procedimiento, cargas, posesión y deudas con un abogado antes de comprometer dinero.

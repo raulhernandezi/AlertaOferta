@@ -1,0 +1,43 @@
+clave,municipio,eur_m2,fecha,fuente
+05019,Ávila,1635.9,T2A2026,MIVAU valor tasado >5 años
+40194,Segovia,2179.8,T2A2026,MIVAU valor tasado >5 años
+16078,Cuenca,1575.8,T2A2026,MIVAU valor tasado >5 años
+19046,Azuqueca de Henares,2110.0,T2A2026,MIVAU valor tasado >5 años
+19130,Guadalajara,2130.3,T2A2026,MIVAU valor tasado >5 años
+45081,Illescas,1833.5,T2A2026,MIVAU valor tasado >5 años
+45165,Talavera de la Reina,1239.0,T2A2026,MIVAU valor tasado >5 años
+45168,Toledo,2102.9,T2A2026,MIVAU valor tasado >5 años
+28005,Alcalá de Henares,2897.9,T2A2026,MIVAU valor tasado >5 años
+28006,Alcobendas,4882.9,T2A2026,MIVAU valor tasado >5 años
+28007,Alcorcón,3562.9,T2A2026,MIVAU valor tasado >5 años
+28013,Aranjuez,2183.3,T2A2026,MIVAU valor tasado >5 años
+28014,Arganda del Rey,2683.6,T2A2026,MIVAU valor tasado >5 años
+28022,Boadilla del Monte,4347.2,T2A2026,MIVAU valor tasado >5 años
+28045,Colmenar Viejo,3117.3,T2A2026,MIVAU valor tasado >5 años
+28047,Collado Villalba,2997.1,T2A2026,MIVAU valor tasado >5 años
+28049,Coslada,3277.1,T2A2026,MIVAU valor tasado >5 años
+28058,Fuenlabrada,2919.6,T2A2026,MIVAU valor tasado >5 años
+28061,Galapagar,2841.8,T2A2026,MIVAU valor tasado >5 años
+28065,Getafe,3256.3,T2A2026,MIVAU valor tasado >5 años
+28074,Leganés,3253.8,T2A2026,MIVAU valor tasado >5 años
+28079,Madrid,5395.0,T2A2026,MIVAU valor tasado >5 años
+28080,Majadahonda,5013.9,T2A2026,MIVAU valor tasado >5 años
+28092,Móstoles,3066.4,T2A2026,MIVAU valor tasado >5 años
+28096,Navalcarnero,2464.9,T2A2026,MIVAU valor tasado >5 años
+28106,Parla,2408.9,T2A2026,MIVAU valor tasado >5 años
+28113,Pinto,2950.1,T2A2026,MIVAU valor tasado >5 años
+28115,Pozuelo de Alarcón,5195.5,T2A2026,MIVAU valor tasado >5 años
+28123,Rivas-Vaciamadrid,3511.6,T2A2026,MIVAU valor tasado >5 años
+28127,"Rozas de Madrid, Las",4469.4,T2A2026,MIVAU valor tasado >5 años
+28130,San Fernando de Henares,2928.6,T2A2026,MIVAU valor tasado >5 años
+28134,San Sebastián de los Reyes,4035.9,T2A2026,MIVAU valor tasado >5 años
+28148,Torrejón de Ardoz,3006.3,T2A2026,MIVAU valor tasado >5 años
+28161,Valdemoro,2639.4,T2A2026,MIVAU valor tasado >5 años
+28181,Villaviciosa de Odón,3468.6,T2A2026,MIVAU valor tasado >5 años
+28903,Tres Cantos,4395.5,T2A2026,MIVAU valor tasado >5 años
+prov:05,mediana provincia 05,1635.9,T2A2026,MIVAU valor tasado >5 años (mediana provincial)
+prov:16,mediana provincia 16,1575.8,T2A2026,MIVAU valor tasado >5 años (mediana provincial)
+prov:19,mediana provincia 19,2120.2,T2A2026,MIVAU valor tasado >5 años (mediana provincial)
+prov:28,mediana provincia 28,3185.6,T2A2026,MIVAU valor tasado >5 años (mediana provincial)
+prov:40,mediana provincia 40,2179.8,T2A2026,MIVAU valor tasado >5 años (mediana provincial)
+prov:45,mediana provincia 45,1833.5,T2A2026,MIVAU valor tasado >5 años (mediana provincial)
