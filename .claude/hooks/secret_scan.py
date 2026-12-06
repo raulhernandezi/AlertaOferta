@@ -5,6 +5,7 @@ Mira solo las líneas AÑADIDAS (diff). Nunca imprime el valor encontrado, solo 
 Patrones genéricos aquí; los específicos del proyecto (p. ej. el ref de Supabase) van en
 `.claude/local/secret_patterns.txt` (ignorado por git, una expresión regular por línea).
 """
+
 import json
 import os
 import re
@@ -22,16 +23,21 @@ GENERICOS = {
 
 
 def patrones_locales():
-    ruta = os.path.join(os.environ.get("CLAUDE_PROJECT_DIR", "."), ".claude", "local", "secret_patterns.txt")
+    ruta = os.path.join(
+        os.environ.get("CLAUDE_PROJECT_DIR", "."), ".claude", "local", "secret_patterns.txt"
+    )
     try:
         with open(ruta, encoding="utf-8") as f:
-            return {"patrón local": l.strip() for l in f if l.strip() and not l.startswith("#")}
+            lineas = [x.strip() for x in f if x.strip() and not x.startswith("#")]
+            return {f"patrón local {i + 1}": x for i, x in enumerate(lineas)}
     except OSError:
         return {}
 
 
-def git(*args):
-    return subprocess.run(["git", *args], capture_output=True, text=True).stdout
+def git(*args, cwd=None):
+    return subprocess.run(
+        ["git", *args], capture_output=True, text=True, cwd=cwd, timeout=60
+    ).stdout
 
 
 def main() -> int:
@@ -40,18 +46,23 @@ def main() -> int:
     except ValueError:
         return 0
     comando = (datos.get("tool_input") or {}).get("command", "")
-    es_commit = re.search(r"(?:^|[;&|(]\s*|&&\s*)git\s+(?:-C\s+\S+\s+)?commit\b", comando)
-    es_push = re.search(r"(?:^|[;&|(]\s*|&&\s*)git\s+(?:-C\s+\S+\s+)?push\b", comando)
-    if not (es_commit or es_push):
+    # `git [-C dir] [-c k=v] commit|push`, también tras ; && | saltos de línea, `env X=1`, `bash -c "…"` o comillas.
+    sep = r"(?:^|[;&|(\n'\"`]\s*)(?:env\s+\S+=\S*\s+)*git((?:\s+-C\s+\S+|\s+-c\s+\S+|\s+--\S+)*)\s+"
+    m_commit = re.search(sep + r"commit\b", comando)
+    m_push = re.search(sep + r"push\b", comando)
+    if not (m_commit or m_push):
         return 0
+    opciones = (m_commit or m_push).group(1)
+    d = re.search(r"-C\s+(\S+)", opciones)
+    cwd = d.group(1) if d else None
     diffs = []
-    if es_commit:
-        diffs.append(git("diff", "--cached", "-U0"))
+    if m_commit:
+        diffs.append(git("diff", "--cached", "-U0", cwd=cwd))
         if re.search(r"\s-\w*a\w*\b|--all\b", comando):  # commit -a / -am
-            diffs.append(git("diff", "-U0"))
-    if es_push:
-        base = "@{u}" if git("rev-parse", "--abbrev-ref", "@{u}").strip() else "origin/master"
-        diffs.append(git("log", "-p", "-U0", f"{base}..HEAD"))
+            diffs.append(git("diff", "-U0", cwd=cwd))
+    if m_push:
+        # commits locales que aún no están en ningún remoto (vale con o sin upstream)
+        diffs.append(git("log", "-p", "-U0", "HEAD", "--not", "--remotes", cwd=cwd))
     pats = {**GENERICOS, **patrones_locales()}
     hallazgos, fichero = [], "?"
     for linea in "\n".join(diffs).splitlines():
@@ -59,8 +70,15 @@ def main() -> int:
             fichero = linea[6:]
         elif linea.startswith("+") and not linea.startswith("+++"):
             for nombre, pat in pats.items():
-                if re.search(pat, linea):
-                    hallazgos.append(f"{fichero}: {nombre}")
+                try:
+                    if re.search(pat, linea):
+                        hallazgos.append(f"{fichero}: {nombre}")
+                except re.error:
+                    print(
+                        f"secret_scan: expresión inválida en {nombre}; revísala en .claude/local/secret_patterns.txt",
+                        file=sys.stderr,
+                    )
+                    return 2
     if hallazgos:
         únicos = sorted(set(hallazgos))
         print(
@@ -74,4 +92,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as e:  # falla cerrado
+        print(
+            f"secret_scan: error inesperado ({type(e).__name__}); no se sube hasta poder comprobarlo.",
+            file=sys.stderr,
+        )
+        sys.exit(2)

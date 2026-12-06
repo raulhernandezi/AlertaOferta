@@ -3,6 +3,7 @@
 
 Uso: printf 'texto #14202b #eceeea\nborde-input #6b7771 #ffffff\n' | python3 scripts/verificar_ui/contraste.py
 """
+
 import sys
 
 

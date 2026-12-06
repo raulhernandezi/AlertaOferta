@@ -5,9 +5,6 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const dist = process.argv[2]
-const fotos = [
-  'https://picsum.photos/seed/a/640/400',
-]
 const items = Array.from({ length: 14 }, (_, i) => ({
   source: i % 3 === 0 ? 'boe' : i % 3 === 1 ? 'pisoscom' : 'solvia',
   source_id: `ID-${i}`,
@@ -63,4 +60,4 @@ http
     const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' }
     res.writeHead(200, { 'content-type': types[ext] ?? 'application/octet-stream' }).end(fs.readFileSync(f))
   })
-  .listen(Number(process.env.PORT ?? 4173), '0.0.0.0')
+  .listen(Number(process.env.PORT ?? 4173), '127.0.0.1')
