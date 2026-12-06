@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import ListingsPreview from './components/ListingsPreview'
+import ListingsList from './components/ListingsList'
 import NamePrompt from './components/NamePrompt'
 import { useUser } from './hooks/useUser'
 
@@ -34,8 +34,8 @@ export default function App() {
         <NamePrompt onDone={() => setCambiando(false)} />
       ) : (
         <main className="contenedor">
-          <h2>Últimos anuncios</h2>
-          <ListingsPreview />
+          <h2>Anuncios</h2>
+          <ListingsList />
         </main>
       )}
     </>

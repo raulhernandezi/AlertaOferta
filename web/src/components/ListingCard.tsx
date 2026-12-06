@@ -1,0 +1,58 @@
+import { formatEuros, formatNumero, formatPorcentaje } from '../lib/format'
+import type { Listing } from '../types'
+import { badgesDe } from '../lib/badges'
+
+export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
+  const precio = a.effective_price ?? a.price
+  const titulo = a.title ?? `${a.source} ${a.source_id}`
+  const ubicacion = [a.municipio, a.provincia].filter(Boolean).join(', ') || 'Ubicación desconocida'
+  const badges = badgesDe(a)
+
+  return (
+    <li className="tarjeta" data-testid="tarjeta">
+      <div className="tarjeta-foto">
+        {a.photo_url ? (
+          <img src={a.photo_url} alt={titulo} loading="lazy" />
+        ) : (
+          <div className="tarjeta-sin-foto" role="img" aria-label="Sin foto">
+            Sin foto
+          </div>
+        )}
+        {a.discount != null && a.discount > 0 && (
+          <span className="tarjeta-descuento">{formatPorcentaje(a.discount)} bajo mercado</span>
+        )}
+      </div>
+      <div className="tarjeta-cuerpo">
+        {badges.length > 0 && (
+          <ul className="badges" aria-label="Etiquetas">
+            {badges.map((b) => (
+              <li key={b.clave} className={`badge badge-${b.tipo}`}>
+                {b.texto}
+              </li>
+            ))}
+          </ul>
+        )}
+        <h3>
+          {a.url ? (
+            <a href={a.url} target="_blank" rel="noopener noreferrer">
+              {titulo}
+            </a>
+          ) : (
+            titulo
+          )}
+        </h3>
+        <p className="meta">📍 {ubicacion}</p>
+        <p className="precio">{precio != null ? formatEuros(precio) : 'Precio desconocido'}</p>
+        <p className="meta">
+          {[
+            a.m2 != null ? `${formatNumero(a.m2)} m²` : null,
+            a.eur_m2 != null ? `${formatNumero(a.eur_m2)} €/m²` : null,
+            a.rooms != null ? `${a.rooms} hab.` : null,
+          ]
+            .filter(Boolean)
+            .join(' · ') || 'Sin datos de superficie'}
+        </p>
+      </div>
+    </li>
+  )
+}
