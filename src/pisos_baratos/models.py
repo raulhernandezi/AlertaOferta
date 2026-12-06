@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from typing import Any
 
 
@@ -50,6 +50,12 @@ class Listing:
     ref_eur_m2: float | None = None
     ref_source: str | None = None
     warnings: list[str] = field(default_factory=list)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Listing:
+        """Reconstruye un Listing desde `asdict()`; ignora claves desconocidas y usa defaults."""
+        known = {f.name for f in fields(cls)}
+        return cls(**{k: v for k, v in data.items() if k in known})
 
     @property
     def key(self) -> tuple[str, str]:
