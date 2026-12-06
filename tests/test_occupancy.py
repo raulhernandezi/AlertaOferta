@@ -77,9 +77,3 @@ def test_servicer_wording_excluded():
         "2. Venta sin posesión. Desconocemos si la propiedad está ocupada."
     )
     assert analyze_text(txt).excluded
-
-
-def test_auction_intermediary_warning():
-    r = analyze_text("PROPIEDAD EN PROCESO DE SUBASTA. Accede a nuestra web")
-    assert r.excluded is None
-    assert any("intermediario" in w for w in r.warnings)

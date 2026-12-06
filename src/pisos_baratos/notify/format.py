@@ -68,7 +68,11 @@ def format_listing(listing: Listing, cfg: Config, price_drop_from: float | None 
 
     if listing.is_auction:
         f = listing.auction_fields
-        auction = [f"🔨 Subasta: valor {fmt_eur(listing.price)}"]
+        if f.get("via_portal"):
+            # Detectada en el texto de un portal de venta: el precio es el publicado, no un valor de subasta.
+            auction = [f"🔨 Subasta (según el anuncio): precio publicado {fmt_eur(listing.price)}"]
+        else:
+            auction = [f"🔨 Subasta: valor {fmt_eur(listing.price)}"]
         if listing.cargas:
             auction.append(f"cargas {fmt_eur(listing.cargas)}")
         if f.get("tasacion"):

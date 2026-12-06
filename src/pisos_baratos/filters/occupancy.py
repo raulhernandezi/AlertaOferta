@@ -56,10 +56,6 @@ _OCUPADA_DEUDOR = re.compile(
     r"(?:deudor|ejecutad[oa]|obligad[oa]|propietari[oa]|titular|demandad[oa])\w*"
 )
 _CESION_REMATE = re.compile(r"\bcesion (?:de|del) remate\b")
-# Intermediarios que anuncian subastas en portales: el precio publicado no es el de compra.
-_SUBASTA_INTERMEDIARIO = re.compile(
-    r"\bproceso de subasta\b|\bsubastas? (?:judicial|administrativa|online)"
-)
 _NO_VISITA = re.compile(r"\bno (?:se puede|es posible|admite|se permiten?) visita|\bsin visitas?\b")
 
 
@@ -88,8 +84,6 @@ def analyze_text(text: str) -> OccupancyResult:
             return res
     if _CESION_REMATE.search(t):
         res.is_cesion_remate = True
-    if _SUBASTA_INTERMEDIARIO.search(t):
-        res.warnings.append("anuncio de subasta vía intermediario: el precio es orientativo")
     if _NO_VISITA.search(t):
         res.warnings.append("no se puede visitar")
     return res

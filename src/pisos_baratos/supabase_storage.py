@@ -235,6 +235,14 @@ class SupabaseStorage:
             params["status"] = "eq.ok"
         return self._select(params)
 
+    def all_rows(self, sources: list[str] | None = None) -> list[dict[str, Any]]:
+        """Todas las filas (ok y descartadas), p. ej. para re-evaluar lo guardado."""
+        self.flush()
+        params = {"select": "*", "order": "source.asc,source_id.asc"}
+        if sources:
+            params["source"] = "in.(" + ",".join(_quote(x) for x in sources) + ")"
+        return self._select(params)
+
     def all_ok(self) -> list[dict[str, Any]]:
         self.flush()
         return self._select(

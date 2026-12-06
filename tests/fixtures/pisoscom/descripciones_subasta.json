@@ -1,0 +1,35 @@
+{
+  "_nota": "Descripciones reales de anuncios de pisos.com (recortadas) que son subastas; origen = lo esperado",
+  "casos": [
+    {
+      "id": "grupinval",
+      "origen": "judicial",
+      "texto": "PROPIEDAD EN PROCESO DE SUBASTA*Accede a la web de GRUPINVAL para más información. Tendrás todas las características de la subasta y la forma de poder asesorarte para realizar una buena inversión. Gestionamos y asesoramos sobre todo tipo de subastas judiciales y administrativas. ¡¡En este tipo de compras, como norma general, no se puede visitar la vivienda ni acceder a la financiación tradicional!!"
+    },
+    {
+      "id": "cesion_talavera",
+      "origen": "judicial",
+      "texto": "CESIÓN de REMATE- La adquisición del inmueble publicitado se llevará a cabo de forma exclusiva mediante cesión de remate, en el marco del proceso de Subasta Judicial en el que se encuentra actualmente, sin que exista la posibilidad de compraventa directa. Consecuencia de lo anterior: (i) el precio publicado se trata de una orientación al precio de puja mínimo por la cual puede ser adjudicado el inmueble y (ii) no se contará con la posesión del inmueble en el momento de la adquisición, no siendo posible visitarlo. Piso situado en la localidad de Talavera de la Reina. Tiene una superficie de 122 m2."
+    },
+    {
+      "id": "hipoges_cesion",
+      "origen": "judicial",
+      "texto": "Al tratarse de una Cesión de Remate derivada de una subasta judicial, el importe debe ser aprobado por el juzgado competente.El inmueble se transmite con las cargas y gravámenes reflejados en el registro, quedando las anteriores subrogadas. No es posible visitar el inmueble al desconocer su estado de ocupación. Para más información sobre la cesión, llámenos."
+    },
+    {
+      "id": "valoracion_subasta",
+      "origen": "judicial",
+      "texto": "El precio indicado es la valoración obtenida para efectos de subasta, pudiéndose realizar libremente las pujas al no existir puja mínima. Al tratarse de una subasta judicial, se considerará mejor postor al que realice la puja más alta al cierre. El inmueble se transmite con las cargas y gravámenes reflejados en el registro."
+    },
+    {
+      "id": "fase_solicitud",
+      "origen": "judicial",
+      "texto": "Judicialmente nos encontramos en fase de solicitud de subasta. Sección civil del tribunal de instancia de toledo. Esta casa en p..."
+    },
+    {
+      "id": "proceso_judicial",
+      "origen": "judicial",
+      "texto": "El activo se encuentra en proceso de subasta judicial, por lo que el importe de venta puede variar del publicado.&nbsp; Al encontr..."
+    }
+  ]
+}

@@ -17,6 +17,7 @@ municipios de ≥ 20.000 habitantes.
 | Ocupación | Fuera: okupas, ocupado, alquilado/inquilinos, nuda propiedad, cesión de crédito/NPL, cuotas parciales (pro indiviso, "25 % vivienda") |
 | Avisos (no excluyen) | Posesión "no consta", no visitable, vivienda habitual u ocupada por el deudor, sin fotos, sin m² |
 | Cesión de remate | Pasa, etiquetada ⚖️ con lista de comprobaciones |
+| Subasta en portales de venta | Si el texto de un anuncio de pisos.com, Solvia, etc. dice "en proceso de subasta", "subasta judicial", "cesión de remate"... se trata como subasta (`#subasta`, tope de subastas, origen). Frases negadas ("sin subasta", "fuera de subasta") no cuentan. El aviso lo indica: el precio es el publicado, sin valor de subasta ni cargas verificados |
 
 ## Fuentes
 
@@ -79,6 +80,8 @@ uv run pisos run                 # pasada normal: guarda en Supabase y avisa por
 uv run pisos run -s boe          # solo una fuente (boe | pisoscom | solvia)
 uv run pisos run --dry-run -v    # muestra aceptados y motivos de descarte, sin guardar ni enviar (nunca escribe en Supabase)
 uv run pisos run --dry-run --cache  # (--cache se ignora: un dry-run no escribe nunca)
+uv run pisos run --reevaluar --dry-run  # sin rastrear: qué cambiaría al re-evaluar lo guardado cuyo texto indica subasta
+uv run pisos run --reevaluar     # lo aplica; solo avisa de lo que pasa de descartado a aceptado
 uv run pisos list --days 7       # lo aceptado esta semana (--all incluye descartados)
 ```
 

@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 from .config import Config
+from .filters import auction
 from .filters.geo import Geo
 from .filters.market import Market
 from .filters.pipeline import Decision, Pipeline
@@ -56,6 +57,8 @@ class RunStats:
     notificados: int = 0
     descartados: dict[str, int] = field(default_factory=dict)
     errores: dict[str, str] = field(default_factory=dict)
+    # Solo `reevaluar`: líneas descriptivas de cada anuncio reclasificado.
+    reclasificados: list[str] = field(default_factory=list)
 
     def merge(self, other: RunStats) -> None:
         self.vistos += other.vistos
@@ -182,3 +185,69 @@ def _run_source(
                 # re-avisar. Un solo intento; si falla, queda en memoria y se reintenta (con
                 # esperas) al acabar la fuente.
                 _flush(storage, listing.key[1], retry=False)
+
+
+def reevaluar(
+    cfg: Config,
+    storage: SupabaseStorage,
+    send: Callable[[str, str | None], None] | None,
+    only: list[str] | None = None,
+    dry_run: bool = False,
+) -> RunStats:
+    """Re-evalúa lo ya guardado cuyo texto indica subasta, sin descargar nada de los portales.
+
+    Los anuncios ya guardados con el mismo precio se saltan en `prefilter` ("touch & skip"), así
+    que una regla nueva de detección no les llega sola. Aquí se reconstruyen desde Supabase los
+    que aún no están marcados como subasta pero cuyo texto sí lo indica, se pasan por el
+    pipeline y se guardan con el nuevo estado.
+
+    Avisos: solo se envía el de un anuncio que antes estaba descartado y ahora se acepta (y no
+    había sido avisado). Un anuncio ya `ok` o ya avisado se actualiza en silencio, aunque
+    cambie de etiqueta; si pasa a descartado se guarda como descartado. Los warnings previos se
+    conservan (los de la ficha original no se pueden regenerar) y se añaden los nuevos.
+    """
+    pipeline = build_pipeline(cfg)
+    stats = RunStats()
+    rows = storage.all_rows(only)
+    for r in rows:
+        if r.get("is_auction") or r.get("price") is None:
+            continue
+        listing = SupabaseStorage.listing_from_row(r)
+        if not auction.detect(f"{listing.title} {listing.description}").is_auction:
+            continue
+        stats.vistos += 1
+        prev = storage.get(listing.source, listing.source_id)
+        prev_ok = prev is not None and prev.status == "ok"
+        # Restablece lo que calculan los filtros (se recalcula; los warnings se conservan).
+        listing.is_cesion_remate = False
+        listing.discount = listing.ref_eur_m2 = listing.ref_source = None
+        d = pipeline.evaluate(listing)
+        if d.ok:
+            if not prev_ok:
+                listing.add_warning("reclasificado sin descargar la ficha: ocupación no verificada")
+            status, reason = "ok", ""
+        else:
+            status, reason = "descartado", d.reason
+            stats.descartados[d.kind] = stats.descartados.get(d.kind, 0) + 1
+        cambio = (
+            f"{listing.source}:{listing.source_id} {'ok' if prev_ok else 'descartado'} → {status}"
+        )
+        stats.reclasificados.append(cambio + (f" ({reason})" if reason else ""))
+        notify = (
+            d.ok
+            and not prev_ok
+            and SupabaseStorage.should_notify(prev, listing, cfg.criterios.aviso_bajada_precio)
+        )
+        if notify:
+            stats.aceptados.append(listing)  # los que se avisarían (o se avisan)
+        if dry_run:
+            continue
+        storage.record(listing, status, reason)
+        if notify and send:
+            send(format_listing(listing, cfg), listing.photo_url)
+            storage.mark_notified(listing)
+            stats.notificados += 1
+            _flush(storage, listing.source_id, retry=False)
+    if not dry_run:
+        _flush(storage, "reevaluar", stats)
+    return stats
