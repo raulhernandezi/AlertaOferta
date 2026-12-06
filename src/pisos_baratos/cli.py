@@ -95,7 +95,7 @@ def test_notify() -> None:
     if tg is None:
         typer.secho("Faltan TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID en .env", fg="red")
         raise typer.Exit(1)
-    tg.send("✅ <b>pisos-baratos</b>: Telegram configurado correctamente.")
+    tg.send("✅ <b>pisos-baratos</b>: Telegram Bot configurado correctamente.")
     typer.echo("Mensaje enviado.")
 
 
