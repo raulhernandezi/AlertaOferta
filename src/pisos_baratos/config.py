@@ -64,8 +64,14 @@ class Config(BaseModel):
 
     telegram_bot_token: str | None = None
     telegram_chat_id: str | None = None
+    supabase_url: str | None = None
+    supabase_service_key: str | None = None
     db_path: Path = DATA_DIR / "pisos.db"
     data_dir: Path = DATA_DIR
+
+    @property
+    def supabase_configured(self) -> bool:
+        return bool(self.supabase_url and self.supabase_service_key)
 
 
 def load_config(path: Path | None = None) -> Config:
@@ -75,4 +81,6 @@ def load_config(path: Path | None = None) -> Config:
     cfg = Config.model_validate(raw or {})
     cfg.telegram_bot_token = os.getenv("TELEGRAM_BOT_TOKEN") or None
     cfg.telegram_chat_id = os.getenv("TELEGRAM_CHAT_ID") or None
+    cfg.supabase_url = os.getenv("SUPABASE_URL") or None
+    cfg.supabase_service_key = os.getenv("SUPABASE_SERVICE_KEY") or None
     return cfg
