@@ -15,6 +15,86 @@ body {
   color: #fff;
   padding: 0.75rem 1rem;
 }
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.nombre-form {
+  max-width: 420px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.nombre-form h2 {
+  margin: 0;
+}
+.nombre-form label {
+  font-weight: 600;
+}
+.nombre-form input {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+}
+.nombre-form input[aria-invalid='true'] {
+  border-color: #b91c1c;
+}
+.contador {
+  text-align: right;
+}
+.error-campo {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.875rem;
+}
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.boton {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #0f766e;
+  color: #fff;
+  cursor: pointer;
+}
+.boton:hover {
+  background: #115e59;
+}
+.boton-secundario {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+.boton-secundario:hover {
+  background: #d1d5db;
+}
+.boton-cabecera {
+  background: rgb(255 255 255 / 0.15);
+  padding: 0.25rem 0.75rem;
+}
+.boton-cabecera:hover {
+  background: rgb(255 255 255 / 0.3);
+}
+@media (max-width: 480px) {
+  .nombre-form {
+    margin: 1rem 0;
+  }
+}
 .cabecera h1 {
   margin: 0;
   font-size: 1.25rem;
