@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-import fcntl
 import json
 import logging
 from typing import Annotated
@@ -51,9 +50,20 @@ def _open_storage(cfg) -> SupabaseStorage:
 def _lock_unica_ejecucion(cfg):
     """Evita dos `pisos run` a la vez en esta máquina (se pisarían el estado de avisos).
 
-    Devuelve el fichero con el bloqueo (hay que mantenerlo abierto hasta el final).
+    Devuelve el fichero con el bloqueo (hay que mantenerlo abierto hasta el final) o None si
+    el sistema no soporta `fcntl` (Windows): ahí no se protege, solo se avisa.
     No cubre ejecuciones desde otras máquinas contra el mismo Supabase.
     """
+    try:
+        import fcntl
+    except ImportError:
+        typer.secho(
+            "Aviso: este sistema no permite bloquear ejecuciones simultáneas; "
+            "no lances dos `pisos run` a la vez.",
+            fg="yellow",
+            err=True,
+        )
+        return None
     cfg.data_dir.mkdir(parents=True, exist_ok=True)
     f = open(cfg.data_dir / ".run.lock", "w")  # noqa: SIM115
     try:
@@ -74,12 +84,14 @@ def run(
     source: Annotated[
         list[str] | None, typer.Option("--source", "-s", help="Solo esta fuente")
     ] = None,
-    dry_run: Annotated[bool, typer.Option("--dry-run", help="No guarda ni envía nada")] = False,
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Solo lee: no escribe en Supabase ni envía nada")
+    ] = False,
     cache: Annotated[
         bool,
         typer.Option(
             "--cache",
-            help="Con --dry-run: guarda los descartes (no avisa ni guarda aceptados) para acelerar las siguientes ejecuciones",
+            help="Obsoleto: se ignora (un --dry-run nunca escribe en Supabase)",
         ),
     ] = False,
     verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Muestra los descartes")] = False,
@@ -98,11 +110,17 @@ def run(
     def on_reject(listing: Listing, reason: str) -> None:
         if verbose:
             typer.echo(
-                f"  ✗ [{listing.source}] {listing.municipio or '?'} {fmt_eur(listing.price)} — {reason}"
+                f"  ✗ [{listing.source}] {listing.municipio or '?'} "
+                f"{fmt_eur(listing.price)} — {reason}"
             )
 
     lock = None if dry_run else _lock_unica_ejecucion(cfg)
-    storage = _open_storage(cfg)
+    try:
+        storage = _open_storage(cfg)
+    except typer.Exit:
+        if lock:
+            lock.close()
+        raise
     try:
         stats = run_once(
             cfg,

@@ -40,12 +40,11 @@ Source.fetch() → stubs ─→ Pipeline.prefilter() ─→ already in Supabase 
 
 `SupabaseStorage` loads all known state in memory at start and uploads writes in batches (`flush()`/`commit()`).
 Runner persistence rules (`runner._flush`): right after each successful Telegram send the notice state is
-flushed (one request per notice, single attempt) so a later failure can't cause a duplicate; each source flushes
+flushed (pending upserts + notice patches, single attempt) so a later failure can't cause a duplicate; each source flushes
 at its end and the run flushes once more at the end, with retries (`FLUSH_RETRY_DELAYS`). A Supabase failure never
 aborts other sources nor loses detected notices (pending state stays in memory); it is recorded in
 `stats.errores["supabase"]`, reported on Telegram and `pisos run` exits 1. Delivery is at-least-once: if the
-process dies between send and flush the notice can repeat. `--dry-run` only reads (with `--cache` it also writes
-the discards). Only one `pisos run` at a time: a local lock (`data/.run.lock`) prevents overlapping runs on the same
+process dies between send and flush the notice can repeat. `--dry-run` only reads, never writes to Supabase (`--cache` is ignored there). Only one `pisos run` at a time: a local lock (`data/.run.lock`) prevents overlapping runs on the same
 machine; runs from different machines can overwrite each other's notice state.
 The SQLite `Storage` and `pisos sync` still exist until AO-29 but `run`/`list` no longer use them.
 

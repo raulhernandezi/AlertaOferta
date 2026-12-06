@@ -219,3 +219,53 @@ def test_cli_run_bloqueo_concurrente(tmp_path, monkeypatch):
         fcntl.flock(f, fcntl.LOCK_EX)
         r = cli_runner.invoke(cli.app, ["run"])
     assert r.exit_code == 1 and "otro `pisos run`" in r.output
+
+
+def test_cli_run_sin_credenciales_libera_el_lock(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "load_config", lambda: _cfg(tmp_path, creds=False))
+    r = cli_runner.invoke(cli.app, ["run"])
+    assert r.exit_code == 1
+    with open(tmp_path / ".run.lock", "w") as f:  # si el lock siguiera tomado, fallaría
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def test_dry_run_con_cache_tampoco_escribe(fuentes):
+    cfg = fuentes(make_source([_lst("A1"), _lst("A2", price=500000)]))
+    fake = FakeSupabase()
+    st = storage(fake)
+    stats = runner.run(cfg, st, None, only=["fake"], dry_run=True, cache=True)
+    st.close()
+    assert len(stats.aceptados) == 1 and stats.descartados
+    assert {r.method for r in fake.requests} == {"GET"}
+    assert fake.rows == {}
+
+
+def test_error_de_supabase_llega_al_resumen_de_telegram(fuentes):
+    cfg = fuentes(make_source([_lst("A1")]))
+    fake = Flaky()
+    fake.down = True
+    sent = []
+    stats = runner.run(cfg, storage(fake), lambda h, p: sent.append(h), only=["fake"])
+    assert "supabase" in stats.errores
+    assert "supabase" in sent[-1].lower() and "avisarse de nuevo" in sent[-1]
+
+
+def test_flush_de_aviso_fallido_se_recupera_en_la_misma_fuente(fuentes, monkeypatch):
+    cfg = fuentes(make_source([_lst("A1")]))
+    fake = Flaky()
+    st = storage(fake)
+
+    def send(html, photo):
+        fake.down = True  # el flush justo tras avisar falla
+
+    orig_flush = runner._flush
+
+    def flush(storage_, label, stats=None, retry=True):
+        if retry:
+            fake.down = False  # al acabar la fuente Supabase ya responde
+        return orig_flush(storage_, label, stats, retry)
+
+    monkeypatch.setattr(runner, "_flush", flush)
+    stats = runner.run(cfg, st, send, only=["fake"])
+    assert not stats.errores
+    assert fake.stored("fake", "A1")["notified_at"]

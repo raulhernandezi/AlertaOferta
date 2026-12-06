@@ -51,7 +51,7 @@ Requiere [uv](https://docs.astral.sh/uv/).
 uv sync
 cp .env.example .env   # y rellenar (ver Telegram)
 uv run pisos test-notify
-uv run pisos run --dry-run -v   # prueba sin guardar ni enviar
+uv run pisos run --dry-run -v   # prueba sin guardar ni enviar (nunca escribe en Supabase)
 ```
 
 ### Telegram
@@ -66,8 +66,8 @@ uv run pisos run --dry-run -v   # prueba sin guardar ni enviar
 ```bash
 uv run pisos run                 # pasada normal: guarda en Supabase y avisa por Telegram
 uv run pisos run -s boe          # solo una fuente (boe | pisoscom | solvia)
-uv run pisos run --dry-run -v    # muestra aceptados y motivos de descarte, sin guardar ni enviar
-uv run pisos run --dry-run --cache  # igual, pero guarda los descartes para que las siguientes pasadas sean rápidas
+uv run pisos run --dry-run -v    # muestra aceptados y motivos de descarte, sin guardar ni enviar (nunca escribe en Supabase)
+uv run pisos run --dry-run --cache  # (--cache se ignora: un dry-run no escribe nunca)
 uv run pisos list --days 7       # lo aceptado esta semana (--all incluye descartados)
 ```
 
