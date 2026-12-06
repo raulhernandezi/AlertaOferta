@@ -7,7 +7,8 @@
 --     con su motivo en `reason`) y el estado de avisos (`notified_at`, `last_notified_price`).
 --   * El frontend usa solo la anon (publishable) key:
 --       - listings: solo lectura y SOLO de filas con status = 'ok' (los descartados no se ven).
---       - favorites y comments: lectura, alta y borrado (sin UPDATE).
+--       - favorites y comments: lectura, alta y borrado (sin UPDATE), solo sobre anuncios 'ok'
+--         (no se puede detectar un descartado ni ver sus favoritos/comentarios).
 --   * DECISION ASUMIDA: al no haber autenticacion, cualquiera que tenga la anon key (que es
 --     publica por diseno, va en el frontend) puede leer, crear y borrar favoritos y comentarios
 --     de cualquier user_name. Es aceptable para una app de uso personal/privado.
@@ -47,7 +48,7 @@ create table if not exists public.listings (
     cargas            numeric,
     ref_source        text,
     -- Estado del scraper (antes data/pisos.db).
-    status            text        not null default 'ok',   -- 'ok' | 'descartado'
+    status            text        not null,                -- 'ok' | 'descartado' (siempre explicito)
     reason            text,                                -- motivo del descarte
     notified_at       timestamptz,                         -- fecha del ultimo aviso
     last_notified_price numeric,                           -- precio en el ultimo aviso
@@ -67,16 +68,16 @@ alter table public.listings
     add column if not exists notified_at         timestamptz,
     add column if not exists last_notified_price numeric;
 
-do $$
-begin
-    if not exists (
-        select 1 from pg_constraint
-        where conrelid = 'public.listings'::regclass and conname = 'listings_status_check'
-    ) then
-        alter table public.listings
-            add constraint listings_status_check check (status in ('ok', 'descartado'));
-    end if;
-end $$;
+-- status siempre se envia explicito (listing_to_row): sin default.
+alter table public.listings alter column status drop default;
+alter table public.listings alter column status set not null;
+
+alter table public.listings drop constraint if exists listings_status_check;
+alter table public.listings
+    add constraint listings_status_check check (status in ('ok', 'descartado'));
+
+-- NOTA: cada campo nuevo de `Listing` que deba persistirse exige una migracion (columna aqui y
+-- en listing_to_row); PostgREST rechaza columnas desconocidas.
 
 create table if not exists public.favorites (
     user_name   text        not null check (length(btrim(user_name)) between 1 and 50),
@@ -103,9 +104,12 @@ create table if not exists public.comments (
 -- Indices
 -- ---------------------------------------------------------------------------
 
-create index if not exists listings_first_seen_idx on public.listings (first_seen desc);
+-- (status, first_seen desc) cubre tambien las consultas por first_seen: no hace falta indice propio.
+drop index if exists public.listings_first_seen_idx;
+drop index if exists public.listings_price_idx;
 create index if not exists listings_provincia_idx  on public.listings (provincia);
-create index if not exists listings_price_idx      on public.listings (price);
+-- La web ordena por effective_price.
+create index if not exists listings_effective_price_idx on public.listings (effective_price);
 -- Listados del scraper (`pisos list`, recientes por estado) y limpieza por ultimo visto.
 create index if not exists listings_status_first_seen_idx on public.listings (status, first_seen desc);
 create index if not exists listings_last_seen_idx         on public.listings (last_seen);
@@ -139,22 +143,22 @@ create policy listings_anon_select on public.listings
 
 drop policy if exists favorites_anon_select on public.favorites;
 create policy favorites_anon_select on public.favorites
-    for select to anon using (true);
+    for select to anon using (exists (select 1 from public.listings l where l.source = favorites.source and l.source_id = favorites.source_id and l.status = 'ok'));
 drop policy if exists favorites_anon_insert on public.favorites;
 create policy favorites_anon_insert on public.favorites
-    for insert to anon with check (true);
+    for insert to anon with check (exists (select 1 from public.listings l where l.source = favorites.source and l.source_id = favorites.source_id and l.status = 'ok'));
 drop policy if exists favorites_anon_delete on public.favorites;
 create policy favorites_anon_delete on public.favorites
-    for delete to anon using (true);
+    for delete to anon using (exists (select 1 from public.listings l where l.source = favorites.source and l.source_id = favorites.source_id and l.status = 'ok'));
 
 drop policy if exists comments_anon_select on public.comments;
 create policy comments_anon_select on public.comments
-    for select to anon using (true);
+    for select to anon using (exists (select 1 from public.listings l where l.source = comments.source and l.source_id = comments.source_id and l.status = 'ok'));
 drop policy if exists comments_anon_insert on public.comments;
 create policy comments_anon_insert on public.comments
-    for insert to anon with check (true);
+    for insert to anon with check (exists (select 1 from public.listings l where l.source = comments.source and l.source_id = comments.source_id and l.status = 'ok'));
 drop policy if exists comments_anon_delete on public.comments;
 create policy comments_anon_delete on public.comments
-    for delete to anon using (true);
+    for delete to anon using (exists (select 1 from public.listings l where l.source = comments.source and l.source_id = comments.source_id and l.status = 'ok'));
 
 -- service_role se salta RLS. Sin politicas de INSERT/UPDATE/DELETE para anon en listings, ni UPDATE en favorites/comments.
