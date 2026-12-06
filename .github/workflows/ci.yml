@@ -37,10 +37,6 @@ jobs:
     defaults:
       run:
         working-directory: web
-    env:
-      # Valores ficticios: el cliente de Supabase exige las variables al importarse.
-      VITE_SUPABASE_URL: http://localhost:54321
-      VITE_SUPABASE_ANON_KEY: ci-anon-key-ficticia
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

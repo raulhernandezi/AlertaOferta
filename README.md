@@ -1,6 +1,7 @@
 # pisos-baratos
 
 [![CI](https://github.com/raulhernandezi/AlertaOferta/actions/workflows/ci.yml/badge.svg)](https://github.com/raulhernandezi/AlertaOferta/actions/workflows/ci.yml)
+
 CI en GitHub Actions (`.github/workflows/ci.yml`): en cada push a `master` y en cada PR ejecuta
 pytest y ruff (Python) y lint, tests y build (`web/`), sin secretos ni red hacia los portales.
 
