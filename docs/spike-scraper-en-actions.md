@@ -1,5 +1,7 @@
 # Spike AO-21: ¿ejecutar el scraper en GitHub Actions?
 
+> **Implementado (AO-22)**: `.github/workflows/scraper.yml`, solo `schedule` (sin fase manual ni latido externo, por decisión del dueño). Ver README.
+
 Fecha: 2026-12-06. Solo investigación: no se implementa nada (eso es AO-22) y no se ha hecho ninguna
 petición a los portales. Las cifras de duración son **estimaciones** a partir de la configuración y de las
 dry-runs recientes; no hay logs de cron en el repo.
