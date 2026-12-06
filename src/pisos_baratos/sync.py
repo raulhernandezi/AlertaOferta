@@ -33,8 +33,14 @@ def listing_to_row(
     first_seen: datetime | str | None,
     last_seen: datetime | str | None,
     sumar_cargas: bool = True,
+    *,
+    state: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Convierte un Listing en una fila de `public.listings` (ver supabase/schema.sql)."""
+    """Convierte un Listing en una fila de `public.listings` (ver supabase/schema.sql).
+
+    `state` (solo SupabaseStorage) añade el estado del scraper: `reason`, `notified_at` y
+    `last_notified_price`. Sin él esas columnas no se envían (así `pisos sync` no las pisa).
+    """
     row: dict[str, Any] = {
         "source": listing.source,
         "source_id": listing.source_id,
@@ -59,10 +65,17 @@ def listing_to_row(
         "photo_url": listing.photo_url,
         "description": listing.description,
         "auction_fields": dict(listing.auction_fields) if listing.auction_fields else None,
+        "ine_code": listing.ine_code,
+        "zone": listing.zone,
+        "has_photos": listing.has_photos,
+        "cargas": listing.cargas,
+        "ref_source": listing.ref_source,
         "status": status,
         "first_seen": _iso(first_seen),
         "last_seen": _iso(last_seen),
     }
+    if state:
+        row.update(state)
     # Con first_seen/last_seen ausentes, que mande el default de la base de datos.
     return {k: v for k, v in row.items() if not (k in ("first_seen", "last_seen") and v is None)}
 
