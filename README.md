@@ -1,5 +1,9 @@
 # pisos-baratos
 
+[![CI](https://github.com/raulhernandezi/AlertaOferta/actions/workflows/ci.yml/badge.svg)](https://github.com/raulhernandezi/AlertaOferta/actions/workflows/ci.yml)
+CI en GitHub Actions (`.github/workflows/ci.yml`): en cada push a `master` y en cada PR ejecuta
+pytest y ruff (Python) y lint, tests y build (`web/`), sin secretos ni red hacia los portales.
+
 Alertas por Telegram de pisos muy por debajo de su precio de mercado, para house flipping.
 Rastrea portales inmobiliarios y el Portal de Subastas del BOE en Madrid y sus provincias
 colindantes (Toledo, Guadalajara, Cuenca, Segovia, Ávila), en capitales de provincia y
