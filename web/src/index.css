@@ -239,6 +239,54 @@ body {
   }
 }
 
+/* ===== AO-14: filtros del listado ===== */
+.filtros {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.filtros-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.875rem;
+}
+.filtro input[type='text'],
+.filtro input[type='number'],
+.filtro input[type='search'],
+.filtro select {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background: #fff;
+}
+.filtro-check {
+  justify-content: flex-end;
+}
+.filtro-check label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.filtros-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.filtros-total {
+  font-weight: 600;
+}
+/* ===== fin AO-14 ===== */
+
 /* ---- Detalle del anuncio (AO-15) ---- */
 .detalle-fondo {
   position: fixed;

@@ -124,3 +124,13 @@ def test_zone_override(cfg, geo):
     lst = make(price=80000, m2=80, ine_code="28058", zone="Centro (Fuenlabrada)")
     p.evaluate(lst)
     assert lst.ref_eur_m2 == 2919.6
+
+
+def test_check_geo_normaliza_provincia_municipio_e_ine(pipeline):
+    # BOE: provincia en texto crudo / ausente; pisos.com: solo municipio con nombre INE invertido.
+    a = make(price=60000, municipio="LAS ROZAS DE MADRID", provincia="MADRID")
+    assert pipeline.prefilter(a).ok
+    assert (a.provincia, a.municipio, a.ine_code) == ("28", "Las Rozas de Madrid", "28127")
+    b = make(price=60000, ine_code="45165", provincia=None)
+    assert pipeline.prefilter(b).ok
+    assert (b.provincia, b.municipio) == ("45", "Talavera de la Reina")

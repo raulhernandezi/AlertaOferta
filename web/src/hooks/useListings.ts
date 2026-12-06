@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchListings, TAMANO_PAGINA, type Orden } from '../lib/listings'
-import type { FiltroFavoritos } from '../lib/favorites'
+import type { Filtros } from '../lib/filters'
 import type { Listing } from '../types'
 
 export interface EstadoListado {
@@ -21,28 +21,34 @@ const INICIAL: EstadoListado = {
   hayMas: false,
 }
 
-/** Carga paginada de anuncios. Al cambiar `orden` se reinicia desde la primera página. */
+/**
+ * Carga paginada de anuncios. Al cambiar `orden`, `filtros` (por identidad: memoizarlos) o
+ * `usuario` se reinicia desde la primera página y se descartan las respuestas pendientes.
+ */
 export function useListings({
   orden,
-  tamano = TAMANO_PAGINA,
-  filtroFavoritos = 'todos',
+  filtros,
   usuario = '',
+  tamano = TAMANO_PAGINA,
 }: {
   orden: Orden
-  tamano?: number
-  filtroFavoritos?: FiltroFavoritos
+  filtros?: Filtros
   usuario?: string
+  tamano?: number
 }) {
   const [estado, setEstado] = useState<EstadoListado>(INICIAL)
-  const claveConsulta = `${orden}|${filtroFavoritos}|${usuario}`
-  const [consultaActual, setConsultaActual] = useState(claveConsulta)
+  const [consultaActual, setConsultaActual] = useState({ orden, filtros, usuario })
   const pagina = useRef(0)
   // Identifica la petición vigente para descartar respuestas de órdenes anteriores.
   const peticion = useRef(0)
 
   // Al cambiar el orden se vacía el listado durante el render (sin efecto intermedio).
-  if (claveConsulta !== consultaActual) {
-    setConsultaActual(claveConsulta)
+  if (
+    orden !== consultaActual.orden ||
+    filtros !== consultaActual.filtros ||
+    usuario !== consultaActual.usuario
+  ) {
+    setConsultaActual({ orden, filtros, usuario })
     setEstado(INICIAL)
   }
 
@@ -51,12 +57,7 @@ export function useListings({
     async (n: number, reiniciar: boolean) => {
       const id = ++peticion.current
       try {
-        const nuevos = await fetchListings({
-          orden,
-          pagina: n,
-          tamano,
-          favoritos: { filtro: filtroFavoritos, usuario },
-        })
+        const nuevos = await fetchListings({ orden, filtros, usuario, pagina: n, tamano })
         if (id !== peticion.current) return
         pagina.current = n
         setEstado((e) => ({
@@ -72,7 +73,7 @@ export function useListings({
         setEstado((s) => ({ ...s, cargando: false, cargandoMas: false, error: mensaje }))
       }
     },
-    [orden, tamano, filtroFavoritos, usuario],
+    [orden, filtros, usuario, tamano],
   )
 
   useEffect(() => {

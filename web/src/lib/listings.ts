@@ -1,6 +1,6 @@
 import { supabase } from './supabase'
 import type { Listing } from '../types'
-import { aplicarFiltroFavoritos, SELECT_CON_FAVORITOS, type FiltroFavoritos } from './favorites'
+import { aplicarFiltros, FILTROS_VACIOS, selectListados, type Filtros } from './filters'
 
 export type Orden = 'fecha' | 'descuento' | 'precio'
 
@@ -21,28 +21,28 @@ const CRITERIO: Record<Orden, { columna: string; ascendente: boolean }> = {
 
 export interface OpcionesListado {
   orden: Orden
+  filtros?: Filtros
   pagina: number
   tamano?: number
-  /** Filtro de favoritos (AO-16); `usuario` es el nombre del usuario actual. */
-  favoritos?: { filtro: FiltroFavoritos; usuario: string }
+  /** Nombre del usuario actual (para el filtro de favoritos de `filtros.favoritos`). */
+  usuario?: string
 }
 
-/**
- * Pide una página de anuncios. Punto de extensión para los filtros (AO-14):
- * añadir aquí los `.eq()/.gte()/...` antes del `.order()`.
- */
+/** Pide una página de anuncios que cumplan los filtros (ver `lib/filters.ts`). */
 export async function fetchListings({
   orden,
+  filtros = FILTROS_VACIOS,
   pagina,
   tamano = TAMANO_PAGINA,
-  favoritos,
+  usuario = '',
 }: OpcionesListado): Promise<Listing[]> {
   const { columna, ascendente } = CRITERIO[orden]
   const desde = pagina * tamano
-  const filtrando = favoritos != null && favoritos.filtro !== 'todos'
-  let consulta = supabase.from('listings').select(filtrando ? SELECT_CON_FAVORITOS : '*')
-  if (favoritos) consulta = aplicarFiltroFavoritos(consulta, favoritos.filtro, favoritos.usuario)
-  const { data, error } = await consulta
+  const { data, error } = await aplicarFiltros(
+    supabase.from('listings').select(selectListados(filtros, usuario)),
+    filtros,
+    usuario,
+  )
     .order(columna, { ascending: ascendente, nullsFirst: false })
     // Desempate estable: sin él, la paginación puede repetir u omitir filas empatadas.
     .order('source', { ascending: true })
@@ -50,4 +50,26 @@ export async function fetchListings({
     .range(desde, desde + tamano - 1)
   if (error) throw new Error(error.message)
   return (data ?? []) as unknown as Listing[]
+}
+
+/**
+ * Total de anuncios que cumplen los filtros (consulta `count` sin traer filas).
+ * Decisión: `exact` hace un escaneo completo y con `ilike '%…%'` (búsqueda de texto) no hay índice
+ * que lo acelere, y se lanza en cada cambio de filtro. Con texto se usa `planned` (estimación del
+ * planificador de Postgres, barata; la UI lo marca con "≈"); sin texto, `exact` aprovecha los
+ * índices y es preciso.
+ */
+export async function countListings(
+  filtros: Filtros = FILTROS_VACIOS,
+  usuario = '',
+): Promise<number> {
+  const { count, error } = await aplicarFiltros(
+    supabase
+      .from('listings')
+      .select(selectListados(filtros, usuario), { count: filtros.texto.trim() ? 'planned' : 'exact', head: true }),
+    filtros,
+    usuario,
+  )
+  if (error) throw new Error(error.message)
+  return count ?? 0
 }

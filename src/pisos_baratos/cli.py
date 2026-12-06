@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 import logging
 from typing import Annotated
@@ -10,6 +11,7 @@ import httpx
 import typer
 
 from .config import load_config
+from .filters.geo import Geo
 from .models import Listing
 from .notify.format import format_listing
 from .notify.telegram import Telegram
@@ -145,12 +147,33 @@ def sync_cmd(
             )
             raise typer.Exit(1)
     storage = Storage(cfg.db_path)
+    # Las filas guardadas antes de normalizar `provincia` se corrigen aquí al subirlas.
+    # Si falta o está corrupto `data/municipios.csv` se avisa y se sigue sin normalizar (no se
+    # bloquea la carga; las filas con `provincia` antigua no saldrán al filtrar por provincia).
+    municipios_csv = cfg.data_dir / "municipios.csv"
+    geo = None
+    try:
+        geo = Geo.load(municipios_csv)
+    except FileNotFoundError:
+        typer.secho(
+            f"Aviso: no existe {municipios_csv}; se sube sin normalizar provincia/municipio.",
+            fg="yellow",
+            err=True,
+        )
+    except (KeyError, ValueError, UnicodeDecodeError, csv.Error):
+        typer.secho(
+            f"Aviso: {municipios_csv} está corrupto; se sube sin normalizar provincia/municipio.",
+            fg="yellow",
+            err=True,
+        )
     try:
         rows = []
         for r in storage.all_ok():
             if not r["data"]:
                 continue
             listing = Storage.listing_from_row(r)
+            if geo is not None:
+                geo.normalize(listing)
             rows.append(
                 listing_to_row(
                     listing,

@@ -205,7 +205,8 @@ def build_listing(sub_id: str, general: dict[str, str], bienes: dict, lote: int 
         m2=extract_m2(f"{title} {descripcion}"),
         property_type=bienes["bien_tipo"].split("(")[-1].rstrip(")") or "Vivienda",
         municipio=(bien.get("localidad") or "").title() or None,
-        provincia=province_code(bien.get("provincia")) or bien.get("provincia"),
+        # Solo código INE: nunca el texto crudo (la web filtra por igualdad con el código).
+        provincia=province_code(bien.get("provincia")),
         postal_code=bien.get("codigo postal"),
         zone=bien.get("direccion"),
         description=descripcion,

@@ -2,13 +2,22 @@ import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('./supabase', () => ({ supabase: {} }))
 
-import { agruparFavoritos, aplicarFiltroFavoritos, clave } from './favorites'
+import {
+  agruparFavoritos,
+  aplicarFiltroFavoritos,
+  clave,
+  type ConsultaFiltrable,
+} from './favorites'
 
 function consultaFalsa() {
   const llamadas: string[] = []
-  const q = {
-    eq: (c: string, v: string) => (llamadas.push(`eq ${c} ${v}`), q),
-    neq: (c: string, v: string) => (llamadas.push(`neq ${c} ${v}`), q),
+  const q: ConsultaFiltrable = {
+    eq: (c, v) => (llamadas.push(`eq ${c} ${v}`), q),
+    neq: (c, v) => (llamadas.push(`neq ${c} ${v}`), q),
+    gte: () => q,
+    lte: () => q,
+    ilike: () => q,
+    or: () => q,
   }
   return { q, llamadas }
 }

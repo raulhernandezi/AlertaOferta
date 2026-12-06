@@ -9,7 +9,8 @@ import csv
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..text import canonical_place, norm
+from ..models import Listing
+from ..text import canonical_place, norm, pretty_place
 
 # Código INE de provincia → nombre (las seis provincias por defecto y alias habituales).
 PROVINCIAS = {
@@ -83,6 +84,19 @@ class Geo:
         if prov:
             return self.by_name.get((prov, key))
         return self.unique_name.get(key)
+
+    def normalize(self, listing: Listing) -> Municipio | None:
+        """Resuelve el municipio del anuncio y normaliza sus campos de zona (efecto lateral).
+
+        Deja `ine_code`, `municipio` (nombre de uso, "La Adrada") y `provincia` (código INE de
+        2 dígitos) tal como los espera la web. Si no se resuelve, no toca nada y devuelve None.
+        """
+        m = self.resolve(listing.municipio, listing.provincia, listing.ine_code)
+        if m is not None:
+            listing.ine_code = m.ine_code
+            listing.municipio = pretty_place(m.nombre)
+            listing.provincia = m.provincia
+        return m
 
     @staticmethod
     def eligible(m: Municipio, provincias: list[str], poblacion_min: int) -> bool:

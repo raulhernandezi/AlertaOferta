@@ -1,3 +1,4 @@
+import { nombreProvincia } from '../lib/filters'
 import { formatEuros, formatNumero, formatPorcentaje } from '../lib/format'
 import type { Listing } from '../types'
 import { badgesDe } from '../lib/badges'
@@ -9,7 +10,7 @@ import FavoritedBy from './FavoritedBy'
 export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
   const precio = a.effective_price ?? a.price
   const titulo = a.title ?? `${a.source} ${a.source_id}`
-  const ubicacion = [a.municipio, a.provincia].filter(Boolean).join(', ') || 'Ubicación desconocida'
+  const ubicacion = [a.municipio, nombreProvincia(a.provincia)].filter(Boolean).join(', ') || 'Ubicación desconocida'
   const badges = badgesDe(a)
 
   return (
