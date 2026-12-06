@@ -6,11 +6,14 @@ dry-runs recientes; no hay logs de cron en el repo.
 
 ## Recomendación
 
-**Viable con condiciones.** El coste en minutos y el estado ya no son problema (el estado vive en Supabase).
-El único riesgo real es que los portales bloqueen las IP de datacenter (Azure) de GitHub, y eso solo se sabe
-probando. Plan: probar primero con un workflow manual `workflow_dispatch` en dry-run (AO-22, fase 1). Si BOE,
-pisos.com y Solvia responden bien desde el runner, activar el `schedule`; si no, **no migrar** y dejar el cron
-en WSL. Mientras tanto no se cambia nada.
+**Viable con condiciones.** El estado ya no es problema (vive en Supabase) y los minutos tampoco: en repo
+privado caben (54 %) y en **repo público (decisión del dueño) los runners estándar son gratis**. El riesgo
+real es doble: (a) que los portales bloqueen las IP de datacenter (Azure) de GitHub, que solo se sabe
+probando; (b) al ser público, el `schedule` **se desactiva solo a los 60 días sin actividad en el repo y sin
+avisar**, por lo que un latido externo pasa a ser **recomendable** (ver "Si el repo es público").
+Plan: probar primero con un workflow manual `workflow_dispatch` en dry-run (AO-22, fase 1). Si BOE,
+pisos.com y Solvia responden bien desde el runner, activar el `schedule` con latido; si no, **no migrar** y
+dejar el cron en WSL. Mientras tanto no se cambia nada.
 
 ## 1. Duración y presupuesto de minutos
 
@@ -34,13 +37,15 @@ Límites (documentación oficial de GitHub):
 
 - Plan Free, repos privados: **2000 min/mes** (equivalen a 12 USD de cómputo a 0,006 USD/min en Linux de
   2 núcleos). Pasado el cupo, el uso se bloquea si no hay método de pago. Hay avisos por email al 90 % y 100 %.
-  Contar cada job redondeado hacia arriba al minuto.
+  El redondeo por job al minuto no está confirmado en la página de facturación consultada; con un solo job
+  por pasada el efecto es <1 min por ejecución (<30 min/mes), irrelevante para el cálculo.
 - Duración máxima de un job en runner de GitHub: **6 h**. Sobra de largo; poner `timeout-minutes: 30` para
   que un cuelgue no gaste cupo.
 
 Capacidad: con ~6 min facturables por pasada, 6 pasadas/día x 30 = **~1080 min/mes (54 %)**. Hasta ~9
-pasadas/día (~1620 min) cabe con margen; 12/día ya roza el límite. Mantener la frecuencia actual (cada 3 h)
-es cómodo.
+pasadas/día (~1620 min) cabe con margen; 12/día (12 x 30 x 6 = 2160 min) **supera** el cupo (con pasadas de
+5 min serían 1800, el 90 %). Mantener la frecuencia actual (cada 3 h) es cómodo. En repo público este límite
+deja de aplicar.
 
 ## 2. Riesgo de bloqueo por IP de datacenter
 
@@ -65,11 +70,13 @@ es cómodo.
   cola pueden descartarse" (sin aviso de fallo). Conviene evitar el minuto 0 de cada hora, el más cargado:
   usar un minuto como `17`. Hay reportes de la comunidad (no oficiales) de retrasos de horas y días
   omitidos; lo habitual son minutos.
-- Intervalo mínimo 5 min. Zona horaria **UTC** por defecto (se puede fijar `timezone: Europe/Madrid` en el
-  `schedule`; con UTC hay que ajustar el cambio de horario, +1/+2 h).
+- Intervalo mínimo 5 min. Zona horaria **UTC** por defecto. La doc oficial (sintaxis de workflows) permite
+  `timezone` con un nombre IANA dentro de `on.schedule`, p. ej. `- cron: '17 8-23/3 * * *'` con
+  `timezone: "Europe/Madrid"`; así se evita el desfase de horario de verano/invierno (en un salto de hora
+  primaveral, las horas omitidas avanzan a la siguiente válida).
 - Solo corre sobre la **rama por defecto** (`master`).
-- Desactivación a los 60 días sin actividad: la documentación lo limita a repositorios **públicos**. El repo es
-  privado, así que no aplica (aplicaría si se hiciera público).
+- Desactivación a los 60 días sin actividad: la documentación lo limita a repositorios **públicos**. Con el
+  repo privado no aplicaba; **al hacerlo público sí** (ver sección "Si el repo es público").
 - Los avisos de fallo de `schedule` van al usuario que editó por última vez el cron del workflow.
 - Una pasada omitida solo retrasa avisos: cada pasada recoge lo pendiente. Para detectarlas, un "latido"
   (apartado 7).
@@ -124,6 +131,35 @@ simple y menos expuesto a bloqueos.
 - No cubre las ejecuciones **omitidas**. Opcional: un servicio de latido (healthchecks.io o similar) al final
   de cada pasada correcta, que avise si falta. Valorar solo si se nota.
 
+## Si el repo es público
+
+El dueño ha decidido hacer el repo público (GitHub Pages gratis; claves rotadas e inyectadas como secrets).
+Efectos sobre este spike:
+
+- **Minutos**: la doc dice que el uso de Actions es gratis para runners estándar de GitHub en repos públicos
+  (sigue habiendo los límites técnicos de Actions, p. ej. 6 h por job). El tope de 2000 min/mes deja de ser
+  restricción y se podría subir la frecuencia, aunque conviene no abusar de los portales: mantener cada 3 h.
+- **Auto-desactivado del `schedule`**: en repos públicos se desactiva tras 60 días sin actividad en el repo y
+  el fallo es **silencioso** (solo un aviso en la página de Actions; no hay pasadas ni error). Mitigaciones:
+  mantener actividad real (commits; las ejecuciones del propio workflow no cuentan), reactivar a mano en
+  Actions -> workflow -> *Enable workflow* cuando ocurra, y un **latido externo** (p. ej. healthchecks.io
+  llamado al final de cada pasada correcta) que avise si faltan pasadas. Pasa de opcional a recomendable.
+  Un paso del workflow que se reactive a sí mismo con `gh api` es posible, pero necesita un token con permiso
+  `actions: write` y añade superficie; no se recomienda de entrada.
+- **Logs públicos**: cualquiera ve los logs de las ejecuciones. No usar `-v` en el workflow programado (vuelca
+  anuncios y motivos de descarte), no imprimir el entorno ni `set -x` con secretos, y no pasar secretos en la
+  línea de comandos. Los secretos se enmascaran en logs, pero solo si se usan tal cual.
+- **Código y datos visibles**: también `config.yaml`, `data/precios_manual.csv` y los criterios de búsqueda.
+  Publicar el scraper hace visible qué portales se rastrean; robots.txt y ToS no cambian por ello.
+- **PRs de forks**: en Settings -> Actions -> General dejar *Fork pull request workflows* con aprobación
+  obligatoria para colaboradores externos. Los secretos no se pasan a forks, pero aun así **prohibido**
+  `pull_request_target` (ejecuta con secretos y contexto del repo base) y `workflow_run` encadenado sobre
+  código de forks. Mantener `timeout-minutes` para limitar abusos de runners.
+- **Historial git**: ya auditado, no contiene secretos. Repetir una comprobación rápida justo antes de
+  publicar (y mantener las claves rotadas).
+- **IP de GitHub**: ser público no cambia que las IP de Actions pueden ser bloqueadas por los portales; la
+  fase 1 sigue siendo necesaria.
+
 ## Plan de pruebas para AO-22
 
 1. Fase 1, solo `workflow_dispatch`: `pisos run --dry-run -v -s <fuente>` por fuente. Ver respuestas 200 y
@@ -133,9 +169,10 @@ simple y menos expuesto a bloqueos.
    duplicados respecto a lo ya enviado (Supabase), Telegram correcto, minutos consumidos.
 3. Forzar un fallo (secreto inválido o `timeout-minutes` bajo) y confirmar el aviso a Telegram.
 4. Disparar dos veces seguidas y comprobar que `concurrency` serializa.
-5. Fase 3: añadir `schedule` (p. ej. `17 6,9,12,15,18,21 * * *` UTC, equivalente a la rejilla actual de
-   8-23 h en invierno, con minuto distinto de 0). Observar una semana: pasadas omitidas o retrasadas y consumo
-   (Settings -> Billing).
+5. Fase 3: añadir `schedule` con `cron: '17 8-23/3 * * *'` y `timezone: "Europe/Madrid"` (misma rejilla que
+   el cron actual, minuto distinto de 0, sin desfase por horario de verano). Observar una semana: pasadas
+   omitidas o retrasadas y consumo (Settings -> Billing, solo relevante si sigue privado). Configurar el
+   latido externo (obligatorio si el repo es público).
 6. Documentar en el README como alternativa al cron de WSL, con la regla de conmutación.
 
 ## Decisión que se necesita del usuario
@@ -152,4 +189,8 @@ simple y menos expuesto a bloqueos.
 - Límites de Actions (6 h por job, concurrencia): <https://docs.github.com/en/actions/reference/limits>
 - Facturación de Actions (Free, 0,006 USD/min Linux): <https://docs.github.com/en/billing/concepts/product-billing/github-actions>
 - Concurrencia: <https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency>
-- Bloqueo de IP de GitHub Actions (caso Wikimedia, no oficial): <https://phabricator.wikimedia.org/>
+- Sintaxis de workflows (`timezone` en `on.schedule`): <https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax>
+- Facturación y uso gratuito en repos públicos: <https://docs.github.com/en/actions/concepts/billing-and-usage>
+
+Sobre el bloqueo de IP de datacenter no hay fuente oficial; solo comentarios generales de la comunidad, por lo
+que se trata como riesgo no cuantificado.
