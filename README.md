@@ -95,6 +95,38 @@ Opción B: Programador de tareas de Windows con la acción
 
 Solo rastrea mientras el PC está encendido.
 
+## Web / Supabase
+
+La web de anuncios usa [Supabase](https://supabase.com) (Postgres, **plan Free**) como base de datos:
+el scraper escribe con la service key y el frontend estático solo lee/escribe con la anon key.
+
+1. Alta del proyecto: en <https://supabase.com/dashboard> → *New project* (organización en plan
+   Free, nombre `pisos-baratos`, región de Europa). El proyecto actual es `egimuxzpwvtkpfghyfsy`
+   (región `eu-west-3`, París).
+2. Esquema: abre *SQL Editor*, pega el contenido de [`supabase/schema.sql`](supabase/schema.sql) y
+   ejecútalo. Es idempotente: se puede relanzar sin romper nada. Crea `listings`, `favorites` y
+   `comments`, sus índices y las políticas RLS.
+3. Claves: *Project Settings → API*. Ahí están la **Project URL**, la clave **anon / publishable** y la
+   clave **service_role**.
+
+Valores para el frontend (la anon key es pública por diseño; los permisos los limita RLS):
+
+```
+URL:  https://egimuxzpwvtkpfghyfsy.supabase.co
+anon: sb_publishable_NSS0UKzPFet1xCeySSFFSA_WQK0VOAv
+```
+
+La **service_role key se salta RLS: va SOLO en el `.env` del scraper**, nunca en el frontend ni en git:
+
+```
+SUPABASE_URL=https://egimuxzpwvtkpfghyfsy.supabase.co
+SUPABASE_SERVICE_KEY=<service_role key del Dashboard>
+```
+
+Permisos: `anon` solo lee `listings`; puede leer, crear y borrar `favorites` y `comments` (sin
+editar). Al no haber login, cualquiera con la anon key puede tocar favoritos y comentarios
+(decisión asumida: app privada).
+
 ## Datos de referencia
 
 - `data/municipios.csv` — población por municipio (INE, padrón). Regenerar si cambias
