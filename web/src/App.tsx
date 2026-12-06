@@ -1,15 +1,43 @@
+import { useState } from 'react'
 import ListingsPreview from './components/ListingsPreview'
+import NamePrompt from './components/NamePrompt'
+import { useUser } from './hooks/useUser'
 
 export default function App() {
+  const { name } = useUser()
+  const [cambiando, setCambiando] = useState(false)
+
+  // Sin nombre no se renderiza nada más (ni se hacen peticiones a Supabase).
+  if (!name) {
+    return (
+      <>
+        <header className="cabecera">
+          <h1>Pisos baratos</h1>
+        </header>
+        <NamePrompt />
+      </>
+    )
+  }
+
   return (
     <>
       <header className="cabecera">
         <h1>Pisos baratos</h1>
+        <div className="usuario">
+          <span>Hola, {name}</span>
+          <button type="button" className="boton boton-cabecera" onClick={() => setCambiando(true)}>
+            Cambiar nombre
+          </button>
+        </div>
       </header>
-      <main className="contenedor">
-        <h2>Últimos anuncios</h2>
-        <ListingsPreview />
-      </main>
+      {cambiando ? (
+        <NamePrompt onDone={() => setCambiando(false)} />
+      ) : (
+        <main className="contenedor">
+          <h2>Últimos anuncios</h2>
+          <ListingsPreview />
+        </main>
+      )}
     </>
   )
 }
