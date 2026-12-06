@@ -31,10 +31,13 @@ export function urlConAnuncio(clave: ClaveAnuncio | null): string {
   return url.pathname + url.search + url.hash
 }
 
+/** En `history.state` solo se marca que el detalle lo abrimos nosotros (los datos no se guardan). */
 interface EstadoHistorial {
   detalleAbierto?: boolean
-  anuncio?: Listing
 }
+
+/** Copia en memoria del anuncio abierto desde la tarjeta: se muestra mientras llega el fresco. */
+let precargado: Listing | null = null
 
 function avisar() {
   window.dispatchEvent(new Event(EVENTO_DETALLE))
@@ -42,7 +45,8 @@ function avisar() {
 
 /** Abre el detalle añadiendo una entrada al historial (el botón Atrás lo cierra). */
 export function abrirDetalle(anuncio: Listing) {
-  const estado: EstadoHistorial = { detalleAbierto: true, anuncio }
+  precargado = anuncio
+  const estado: EstadoHistorial = { detalleAbierto: true }
   window.history.pushState(estado, '', urlConAnuncio(anuncio))
   avisar()
 }
@@ -58,19 +62,27 @@ export function cerrarDetalle() {
   }
 }
 
-/** Anuncio ya cargado guardado en el historial para la clave dada (evita una petición). */
-export function anuncioEnHistorial(clave: ClaveAnuncio): Listing | null {
-  const a = (window.history.state as EstadoHistorial | null)?.anuncio
+/** Copia en memoria (no sobrevive a recargas) del anuncio abierto desde la tarjeta. */
+export function anuncioPrecargado(clave: ClaveAnuncio): Listing | null {
+  const a = precargado
   return a && a.source === clave.source && a.source_id === clave.source_id ? a : null
 }
 
+/** Descarta la copia en memoria (al cerrar el detalle). */
+export function olvidarPrecargado() {
+  precargado = null
+}
+
+/** Pide siempre el anuncio fresco; solo anuncios aceptados (`status = 'ok'`). */
 export async function fetchListing(clave: ClaveAnuncio): Promise<Listing | null> {
   const { data, error } = await supabase
     .from('listings')
     .select('*')
     .eq('source', clave.source)
     .eq('source_id', clave.source_id)
-    .maybeSingle()
+    .eq('status', 'ok')
+    .order('last_seen', { ascending: false })
+    .limit(1)
   if (error) throw new Error(error.message)
-  return (data as Listing | null) ?? null
+  return ((data ?? [])[0] as Listing | undefined) ?? null
 }

@@ -14,7 +14,7 @@ import ListingCard from './ListingCard'
 import ListingDetail from './ListingDetail'
 import ListingDetailHost from './ListingDetailHost'
 import { camposSubasta } from '../lib/detalleDatos'
-import { textoAClave, urlConAnuncio } from '../lib/detalle'
+import { EVENTO_DETALLE, cerrarDetalle, textoAClave, urlConAnuncio } from '../lib/detalle'
 
 function anuncio(extra: Partial<Listing> = {}): Listing {
   return {
@@ -87,6 +87,69 @@ describe('ListingDetail', () => {
     expect(onCerrar).toHaveBeenCalledOnce()
   })
 
+  it('Esc y Tab siguen funcionando si el foco está en el body', async () => {
+    const onCerrar = vi.fn()
+    const user = userEvent.setup()
+    render(<ListingDetail anuncio={anuncio()} onCerrar={onCerrar} />)
+    ;(document.activeElement as HTMLElement).blur()
+    expect(document.activeElement).toBe(document.body)
+    await user.tab()
+    expect(screen.getByRole('dialog').contains(document.activeElement)).toBe(true)
+    ;(document.activeElement as HTMLElement).blur()
+    await user.keyboard('{Escape}')
+    expect(onCerrar).toHaveBeenCalledOnce()
+  })
+
+  it('atrapa Tab y Shift+Tab en los extremos', async () => {
+    const user = userEvent.setup()
+    render(<ListingDetail anuncio={anuncio()} onCerrar={() => {}} />)
+    const d = screen.getByRole('dialog')
+    const enfocables = d.querySelectorAll<HTMLElement>('a[href], button')
+    const primero = enfocables[0]
+    const ultimo = enfocables[enfocables.length - 1]
+    expect(document.activeElement).toBe(primero)
+    await user.tab({ shift: true })
+    expect(document.activeElement).toBe(ultimo)
+    await user.tab()
+    expect(document.activeElement).toBe(primero)
+  })
+
+  it('deja el fondo inerte y sin scroll, y lo restaura al cerrar', () => {
+    document.body.innerHTML = '<div id="root"></div>'
+    const raiz = document.getElementById('root')!
+    const { unmount } = render(<ListingDetail anuncio={anuncio()} onCerrar={() => {}} />, {
+      container: raiz.appendChild(document.createElement('div')),
+    })
+    expect(raiz.hasAttribute('inert')).toBe(true)
+    expect(raiz.getAttribute('aria-hidden')).toBe('true')
+    expect(document.body.style.overflow).toBe('hidden')
+    unmount()
+    expect(raiz.hasAttribute('inert')).toBe(false)
+    expect(raiz.hasAttribute('aria-hidden')).toBe(false)
+    expect(document.body.style.overflow).toBe('')
+  })
+
+  it('restaura el foco en el elemento que abrió el diálogo', () => {
+    const boton = document.createElement('button')
+    document.body.appendChild(boton)
+    boton.focus()
+    const { unmount } = render(<ListingDetail anuncio={anuncio()} onCerrar={() => {}} />)
+    expect(document.activeElement).not.toBe(boton)
+    unmount()
+    expect(document.activeElement).toBe(boton)
+    boton.remove()
+  })
+
+  it('solo enlaza URLs http(s)', () => {
+    render(<ListingDetail anuncio={anuncio({ url: 'javascript:alert(1)' })} onCerrar={() => {}} />)
+    expect(screen.queryByRole('link', { name: /Ver en/ })).toBeNull()
+  })
+
+  it('muestra el botón de favorito dentro del detalle (sin provider no pinta nada)', () => {
+    render(<ListingDetail anuncio={anuncio()} onCerrar={() => {}} />)
+    expect(screen.queryByRole('button', { name: /favoritos/ })).toBeNull()
+  })
+
   it('renderiza el hueco para secciones futuras', () => {
     render(
       <ListingDetail anuncio={anuncio()} onCerrar={() => {}}>
@@ -115,29 +178,98 @@ describe('URL del detalle', () => {
   })
 })
 
+describe('cerrarDetalle', () => {
+  it('sin estado de historial quita solo el parámetro y avisa', () => {
+    window.history.replaceState(null, '', '/?f=1&anuncio=boe%3Ax#h')
+    const avisos = vi.fn()
+    window.addEventListener(EVENTO_DETALLE, avisos)
+    cerrarDetalle()
+    window.removeEventListener(EVENTO_DETALLE, avisos)
+    expect(window.location.search).toBe('?f=1')
+    expect(window.location.hash).toBe('#h')
+    expect(avisos).toHaveBeenCalledOnce()
+  })
+})
+
 describe('ListingDetailHost', () => {
   it('no muestra nada sin parámetro', () => {
     render(<ListingDetailHost />)
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
-  it('abre desde la tarjeta sin pedir a Supabase y cierra restaurando la URL', async () => {
+  it('abre desde la tarjeta, refresca los datos y cierra restaurando URL y foco', async () => {
     const user = userEvent.setup()
-    window.history.replaceState(null, '', '/?otro=1')
+    window.history.replaceState(null, '', '/?otro=1#h')
+    let resolver: (a: Listing) => void = () => {}
+    fetchListing.mockReturnValue(new Promise<Listing>((r) => (resolver = r)))
     render(
-      <ul>
-        <ListingCard anuncio={anuncio()} />
+      <main>
+        <ul>
+          <ListingCard anuncio={anuncio({ description: 'Vieja' })} />
+        </ul>
         <ListingDetailHost />
-      </ul>,
+      </main>,
     )
-    await user.click(screen.getByRole('link', { name: 'Ver detalle' }))
+    const enlace = screen.getByRole('link', { name: 'Ver detalle' })
+    expect(enlace.getAttribute('href')).toContain('otro=1')
+    expect(enlace.getAttribute('href')).toContain('#h')
+    await user.click(enlace)
+    // Mientras llega el fresco se ve la copia de la tarjeta.
     expect(screen.getByRole('dialog')).toBeTruthy()
+    expect(screen.getByText('Vieja')).toBeTruthy()
     expect(window.location.search).toContain('anuncio=')
     expect(window.location.search).toContain('otro=1')
-    expect(fetchListing).not.toHaveBeenCalled()
+    expect(window.history.state).toEqual({ detalleAbierto: true })
+    resolver(anuncio({ description: 'Nueva' }))
+    expect(await screen.findByText('Nueva')).toBeTruthy()
+    expect(fetchListing).toHaveBeenCalledOnce()
+
     await user.keyboard('{Escape}')
     await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(window.location.search).toBe('?otro=1')
+    expect(window.location.hash).toBe('#h')
+    expect(document.activeElement).toBe(enlace)
+  })
+
+  it('el botón Atrás cierra el detalle', async () => {
+    const user = userEvent.setup()
+    fetchListing.mockResolvedValue(anuncio())
+    render(
+      <>
+        <ListingCard anuncio={anuncio()} />
+        <ListingDetailHost />
+      </>,
+    )
+    await user.click(screen.getByRole('link', { name: 'Ver detalle' }))
+    expect(screen.getByRole('dialog')).toBeTruthy()
+    window.history.back()
+    await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(window.location.search).toBe('')
+  })
+
+  it('tras una recarga (history.state con marca) no usa datos guardados: pide el anuncio', async () => {
+    window.history.replaceState({ detalleAbierto: true }, '', '/?anuncio=boe%3ASUB-JA-1%232')
+    fetchListing.mockResolvedValue(anuncio({ description: 'Fresca' }))
+    render(<ListingDetailHost />)
+    expect(screen.getByText('Cargando anuncio…').getAttribute('role')).toBe('status')
+    expect(await screen.findByText('Fresca')).toBeTruthy()
+  })
+
+  it('enlace directo con # y otros parámetros: cerrar conserva el resto y enfoca el contenido', async () => {
+    window.history.replaceState(null, '', '/?f=1&anuncio=boe%3Ax#seccion')
+    fetchListing.mockResolvedValue(anuncio())
+    const user = userEvent.setup()
+    render(
+      <main>
+        <ListingDetailHost />
+      </main>,
+    )
+    await screen.findByText('Descripción completa del piso.')
+    await user.click(screen.getByRole('button', { name: 'Cerrar' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(window.location.search).toBe('?f=1')
+    expect(window.location.hash).toBe('#seccion')
+    expect(document.activeElement).toBe(document.querySelector('main'))
   })
 
   it('con URL directa pide el anuncio por id: carga y luego datos', async () => {

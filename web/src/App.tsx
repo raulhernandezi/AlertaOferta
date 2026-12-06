@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { FavoritesProvider } from './context/FavoritesContext'
 import ListingsList from './components/ListingsList'
 import ListingDetailHost from './components/ListingDetailHost'
 import NamePrompt from './components/NamePrompt'
@@ -36,8 +37,10 @@ export default function App() {
       ) : (
         <main className="contenedor">
           <h2>Anuncios</h2>
-          <ListingsList />
-          <ListingDetailHost />
+          <FavoritesProvider key={name} usuario={name}>
+            <ListingsList />
+            <ListingDetailHost />
+          </FavoritesProvider>
         </main>
       )}
     </>

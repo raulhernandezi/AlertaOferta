@@ -1,7 +1,10 @@
 import { formatEuros, formatNumero, formatPorcentaje } from '../lib/format'
 import type { Listing } from '../types'
 import { badgesDe } from '../lib/badges'
-import { abrirDetalle, claveATexto } from '../lib/detalle'
+import { urlSegura } from '../lib/detalleDatos'
+import { abrirDetalle, urlConAnuncio } from '../lib/detalle'
+import FavoriteButton from './FavoriteButton'
+import FavoritedBy from './FavoritedBy'
 
 export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
   const precio = a.effective_price ?? a.price
@@ -19,6 +22,9 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
             Sin foto
           </div>
         )}
+        <div className="favorito-posicion">
+          <FavoriteButton source={a.source} sourceId={a.source_id} />
+        </div>
         {a.discount != null && a.discount > 0 && (
           <span className="tarjeta-descuento">{formatPorcentaje(a.discount)} bajo mercado</span>
         )}
@@ -34,8 +40,8 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
           </ul>
         )}
         <h3>
-          {a.url ? (
-            <a href={a.url} target="_blank" rel="noopener noreferrer">
+          {urlSegura(a.url) ? (
+            <a href={urlSegura(a.url)!}target="_blank" rel="noopener noreferrer">
               {titulo}
             </a>
           ) : (
@@ -55,7 +61,7 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
         </p>
         <a
           className="boton tarjeta-detalle"
-          href={`?anuncio=${encodeURIComponent(claveATexto(a))}`}
+          href={urlConAnuncio(a)}
           onClick={(e) => {
             if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
             e.preventDefault()
@@ -64,6 +70,7 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
         >
           Ver detalle
         </a>
+        <FavoritedBy source={a.source} sourceId={a.source_id} />
       </div>
     </li>
   )

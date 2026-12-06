@@ -16,7 +16,18 @@ export const CHECKLIST_CESION_REMATE = [
   'Contar con abogado propio.',
 ]
 
-const ETIQUETAS: Record<string, string> = {
+/** Devuelve la URL solo si es http(s); evita esquemas como `javascript:`. */
+export function urlSegura(url: string | null | undefined): string | null {
+  if (!url) return null
+  try {
+    const u = new URL(url)
+    return u.protocol === 'http:' || u.protocol === 'https:' ? u.href : null
+  } catch {
+    return null
+  }
+}
+
+const ETIQUETAS:Record<string, string> = {
   tipo_subasta: 'Tipo de subasta',
   fecha_fin: 'Fecha de fin',
   tasacion: 'Tasación',

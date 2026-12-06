@@ -1,6 +1,9 @@
-import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import FavoriteButton from './FavoriteButton'
+import FavoritedBy from './FavoritedBy'
 import { badgesDe } from '../lib/badges'
-import { CHECKLIST_CESION_REMATE, SOURCE_NAMES, camposSubasta } from '../lib/detalleDatos'
+import { CHECKLIST_CESION_REMATE, SOURCE_NAMES, camposSubasta, urlSegura } from '../lib/detalleDatos'
 import { formatEuros, formatNumero, formatPorcentaje } from '../lib/format'
 import type { Listing } from '../types'
 
@@ -31,40 +34,89 @@ export default function ListingDetail({
   onReintentar,
   children,
 }: Props) {
+  const fondo = useRef<HTMLDivElement>(null)
   const dialogo = useRef<HTMLDivElement>(null)
   const cerrar = useRef<HTMLButtonElement>(null)
+  const alCerrar = useRef(onCerrar)
+  useEffect(() => {
+    alCerrar.current = onCerrar
+  })
 
-  // Foco al abrir y restauración al cerrar.
+  // Fondo inerte y sin scroll mientras el modal está abierto.
+  useEffect(() => {
+    const propio = fondo.current
+    const tocados: { el: Element; inert: boolean; oculto: string | null }[] = []
+    for (const el of Array.from(document.body.children)) {
+      if (el === propio || el.tagName === 'SCRIPT') continue
+      tocados.push({ el, inert: el.hasAttribute('inert'), oculto: el.getAttribute('aria-hidden') })
+      el.setAttribute('inert', '')
+      el.setAttribute('aria-hidden', 'true')
+    }
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = overflow
+      for (const t of tocados) {
+        if (!t.inert) t.el.removeAttribute('inert')
+        if (t.oculto === null) t.el.removeAttribute('aria-hidden')
+        else t.el.setAttribute('aria-hidden', t.oculto)
+      }
+    }
+  }, [])
+
+  // Foco al abrir y restauración al cerrar (sin foco previo útil, se va al contenido principal).
+  // Va después del efecto del fondo inerte: su limpieza debe ejecutarse con el fondo ya activo.
   useEffect(() => {
     const previo = document.activeElement as HTMLElement | null
     cerrar.current?.focus()
-    return () => previo?.focus?.()
+    return () => {
+      if (previo && previo !== document.body && previo.isConnected) {
+        previo.focus()
+        return
+      }
+      const principal = document.querySelector<HTMLElement>('main')
+      if (principal) {
+        if (!principal.hasAttribute('tabindex')) principal.setAttribute('tabindex', '-1')
+        principal.focus()
+      }
+    }
   }, [])
 
-  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-    if (e.key === 'Escape') {
-      e.stopPropagation()
-      onCerrar()
-      return
+  // Esc y trampa de Tab a nivel de documento: valen aunque el foco esté en <body>.
+  useEffect(() => {
+    function onKeyDown(e: globalThis.KeyboardEvent) {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        alCerrar.current()
+        return
+      }
+      if (e.key !== 'Tab' || !dialogo.current) return
+      const els = [...dialogo.current.querySelectorAll<HTMLElement>(FOCUSABLES)]
+      if (els.length === 0) return
+      const primero = els[0]
+      const ultimo = els[els.length - 1]
+      const activo = document.activeElement
+      const dentro = dialogo.current.contains(activo)
+      if (!dentro) {
+        e.preventDefault()
+        ;(e.shiftKey ? ultimo : primero).focus()
+      } else if (e.shiftKey && activo === primero) {
+        e.preventDefault()
+        ultimo.focus()
+      } else if (!e.shiftKey && activo === ultimo) {
+        e.preventDefault()
+        primero.focus()
+      }
     }
-    if (e.key !== 'Tab' || !dialogo.current) return
-    const els = [...dialogo.current.querySelectorAll<HTMLElement>(FOCUSABLES)]
-    if (els.length === 0) return
-    const primero = els[0]
-    const ultimo = els[els.length - 1]
-    if (e.shiftKey && document.activeElement === primero) {
-      e.preventDefault()
-      ultimo.focus()
-    } else if (!e.shiftKey && document.activeElement === ultimo) {
-      e.preventDefault()
-      primero.focus()
-    }
-  }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   const nombre = a ? (a.title ?? `${a.source} ${a.source_id}`) : 'Detalle del anuncio'
 
-  return (
+  return createPortal(
     <div
+      ref={fondo}
       className="detalle-fondo"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onCerrar()
@@ -76,7 +128,6 @@ export default function ListingDetail({
         role="dialog"
         aria-modal="true"
         aria-labelledby="detalle-titulo"
-        onKeyDown={onKeyDown}
       >
         <div className="detalle-cabecera">
           <h2 id="detalle-titulo">{nombre}</h2>
@@ -85,7 +136,11 @@ export default function ListingDetail({
           </button>
         </div>
 
-        {cargando && <p className="aviso">Cargando anuncio…</p>}
+        {cargando && (
+          <p className="aviso" role="status">
+            Cargando anuncio…
+          </p>
+        )}
 
         {error && (
           <div className="aviso aviso-error" role="alert">
@@ -106,7 +161,8 @@ export default function ListingDetail({
 
         {a && <Contenido a={a}>{children}</Contenido>}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -134,6 +190,11 @@ function Contenido({ a, children }: { a: Listing; children?: ReactNode }) {
           ))}
         </ul>
       )}
+
+      <div className="detalle-favorito">
+        <FavoriteButton source={a.source} sourceId={a.source_id} />
+        <FavoritedBy source={a.source} sourceId={a.source_id} />
+      </div>
 
       <p className="meta">
         📍 {ubicacion}
@@ -233,9 +294,9 @@ function Contenido({ a, children }: { a: Listing; children?: ReactNode }) {
         )}
       </section>
 
-      {a.url && (
+      {urlSegura(a.url) && (
         <p>
-          <a className="boton" href={a.url} target="_blank" rel="noopener noreferrer">
+          <a className="boton" href={urlSegura(a.url)!}target="_blank" rel="noopener noreferrer">
             Ver en {fuente}
           </a>
         </p>

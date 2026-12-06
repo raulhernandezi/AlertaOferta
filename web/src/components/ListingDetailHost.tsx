@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useClaveDetalle } from '../hooks/useClaveDetalle'
 import {
-  anuncioEnHistorial,
+  anuncioPrecargado,
   cerrarDetalle,
   fetchListing,
+  olvidarPrecargado,
   textoAClave,
   type ClaveAnuncio,
 } from '../lib/detalle'
@@ -32,14 +33,16 @@ function Cargador({ clave: claveProp }: { clave: ClaveAnuncio }) {
   const { source, source_id } = claveProp
   const clave = useMemo(() => ({ source, source_id }), [source, source_id])
   const [estado, setEstado] = useState<Estado>(() => {
-    const previo = anuncioEnHistorial(clave)
+    // Desde la tarjeta se muestra la copia que ya tenemos mientras llega la fresca.
+    const previo = anuncioPrecargado(clave)
     return { anuncio: previo, cargando: !previo, error: null }
   })
   const [intento, setIntento] = useState(0)
 
+  useEffect(() => olvidarPrecargado, [])
+
   useEffect(() => {
-    // Si vino de la tarjeta ya tenemos los datos; solo se pide por id en enlaces directos.
-    if (intento === 0 && anuncioEnHistorial(clave)) return
+    // Siempre se pide el anuncio fresco: la copia de la tarjeta puede estar desfasada.
     let vigente = true
     fetchListing(clave)
       .then((a) => {
@@ -47,11 +50,11 @@ function Cargador({ clave: claveProp }: { clave: ClaveAnuncio }) {
       })
       .catch((err: unknown) => {
         if (vigente)
-          setEstado({
-            anuncio: null,
+          setEstado((e) => ({
+            ...e,
             cargando: false,
             error: err instanceof Error ? err.message : 'error desconocido',
-          })
+          }))
       })
     return () => {
       vigente = false
@@ -59,7 +62,7 @@ function Cargador({ clave: claveProp }: { clave: ClaveAnuncio }) {
   }, [clave, intento])
 
   const reintentar = useCallback(() => {
-    setEstado({ anuncio: null, cargando: true, error: null })
+    setEstado((e) => ({ ...e, cargando: true, error: null }))
     setIntento((n) => n + 1)
   }, [])
 
