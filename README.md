@@ -123,7 +123,11 @@ SUPABASE_URL=https://egimuxzpwvtkpfghyfsy.supabase.co
 SUPABASE_SERVICE_KEY=<service_role key del Dashboard>
 ```
 
-Permisos: `anon` solo lee `listings`; puede leer, crear y borrar `favorites` y `comments` (sin
+`listings` guarda también el estado del scraper (anuncios descartados con su motivo en `reason`,
+`notified_at` y `last_notified_price` del último aviso). La política RLS deja a `anon` leer solo las
+filas con `status = 'ok'`: los descartados solo los ve la service key.
+
+Permisos: `anon` solo lee `listings` (solo `status = 'ok'`); puede leer, crear y borrar `favorites` y `comments` (sin
 editar). Al no haber login, cualquiera con la anon key puede tocar favoritos y comentarios
 (decisión asumida: app privada).
 

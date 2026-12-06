@@ -2,9 +2,11 @@
 -- Idempotente: se puede volver a ejecutar sin errores (SQL Editor del Dashboard o apply_migration).
 --
 -- Modelo de seguridad (app privada, SIN login):
---   * El scraper escribe en `listings` con la service_role key, que se salta RLS.
+--   * El scraper escribe en `listings` con la service_role key, que se salta RLS. `listings` es la
+--     unica fuente de verdad del scraper: guarda tambien los descartados (status = 'descartado',
+--     con su motivo en `reason`) y el estado de avisos (`notified_at`, `last_notified_price`).
 --   * El frontend usa solo la anon (publishable) key:
---       - listings: solo lectura.
+--       - listings: solo lectura y SOLO de filas con status = 'ok' (los descartados no se ven).
 --       - favorites y comments: lectura, alta y borrado (sin UPDATE).
 --   * DECISION ASUMIDA: al no haber autenticacion, cualquiera que tenga la anon key (que es
 --     publica por diseno, va en el frontend) puede leer, crear y borrar favoritos y comentarios
@@ -38,11 +40,43 @@ create table if not exists public.listings (
     photo_url         text,
     description       text,
     auction_fields    jsonb,
-    status            text        not null default 'ok',
+    -- Campos del Listing que no se muestran en la web pero hacen falta para reconstruirlo.
+    ine_code          text,
+    zone              text,
+    has_photos        boolean,
+    cargas            numeric,
+    ref_source        text,
+    -- Estado del scraper (antes data/pisos.db).
+    status            text        not null default 'ok',   -- 'ok' | 'descartado'
+    reason            text,                                -- motivo del descarte
+    notified_at       timestamptz,                         -- fecha del ultimo aviso
+    last_notified_price numeric,                           -- precio en el ultimo aviso
     first_seen        timestamptz not null default now(),
     last_seen         timestamptz not null default now(),
     primary key (source, source_id)
 );
+
+-- Reaplicacion sobre una tabla ya existente: anade lo que falte.
+alter table public.listings
+    add column if not exists ine_code            text,
+    add column if not exists zone                text,
+    add column if not exists has_photos          boolean,
+    add column if not exists cargas              numeric,
+    add column if not exists ref_source          text,
+    add column if not exists reason              text,
+    add column if not exists notified_at         timestamptz,
+    add column if not exists last_notified_price numeric;
+
+do $$
+begin
+    if not exists (
+        select 1 from pg_constraint
+        where conrelid = 'public.listings'::regclass and conname = 'listings_status_check'
+    ) then
+        alter table public.listings
+            add constraint listings_status_check check (status in ('ok', 'descartado'));
+    end if;
+end $$;
 
 create table if not exists public.favorites (
     user_name   text        not null check (length(btrim(user_name)) between 1 and 50),
@@ -72,6 +106,9 @@ create table if not exists public.comments (
 create index if not exists listings_first_seen_idx on public.listings (first_seen desc);
 create index if not exists listings_provincia_idx  on public.listings (provincia);
 create index if not exists listings_price_idx      on public.listings (price);
+-- Listados del scraper (`pisos list`, recientes por estado) y limpieza por ultimo visto.
+create index if not exists listings_status_first_seen_idx on public.listings (status, first_seen desc);
+create index if not exists listings_last_seen_idx         on public.listings (last_seen);
 
 -- La PK de favorites empieza por user_name: este indice cubre la FK y las consultas por anuncio.
 create index if not exists favorites_listing_idx on public.favorites (source, source_id);
@@ -98,7 +135,7 @@ alter table public.comments  enable row level security;
 
 drop policy if exists listings_anon_select on public.listings;
 create policy listings_anon_select on public.listings
-    for select to anon using (true);
+    for select to anon using (status = 'ok');
 
 drop policy if exists favorites_anon_select on public.favorites;
 create policy favorites_anon_select on public.favorites
@@ -120,4 +157,4 @@ drop policy if exists comments_anon_delete on public.comments;
 create policy comments_anon_delete on public.comments
     for delete to anon using (true);
 
--- Sin politicas de INSERT/UPDATE/DELETE para anon en listings, ni UPDATE en favorites/comments.
+-- service_role se salta RLS. Sin politicas de INSERT/UPDATE/DELETE para anon en listings, ni UPDATE en favorites/comments.
