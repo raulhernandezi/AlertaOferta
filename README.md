@@ -141,6 +141,22 @@ Permisos: `anon` solo lee `listings` (solo `status = 'ok'`); puede leer, crear y
 editar). Al no haber login, cualquiera con la anon key puede tocar favoritos y comentarios
 (decisión asumida: app privada).
 
+### Migración única de `data/pisos.db` a Supabase
+
+```bash
+uv run pisos migrate-sqlite --dry-run   # cuenta por estado (ok / descartado / avisados), sin enviar nada
+uv run pisos migrate-sqlite             # sube todo y muestra cuántos anuncios sube por estado
+```
+
+Sube **todo** lo de SQLite: anuncios `ok`, descartados (con su motivo, para no volver a descargar sus
+fichas) y el estado de avisos (`notified_at`, `last_notified_price`). **Ejecútala antes del primer
+`pisos run` contra Supabase**; si no, se volvería a avisar por Telegram de anuncios ya notificados.
+Es reejecutable: hace upsert por `(source, source_id)`, nunca pisa con NULL un aviso que ya exista en
+Supabase (conserva el más reciente) ni acorta `first_seen`/`last_seen`. Normaliza provincia y municipio
+con `data/municipios.csv`, igual que `pisos sync`. El contenido de las filas y su `status` se toman de
+SQLite, así que no la relances después de que `pisos run` haya actualizado anuncios en Supabase.
+Se puede retirar junto con SQLite.
+
 ## Datos de referencia
 
 - `data/municipios.csv` — población por municipio (INE, padrón). Regenerar si cambias
