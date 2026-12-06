@@ -57,6 +57,8 @@ describe('Paginas', () => {
     await user.click(enlace)
     expect(await screen.findByRole('article')).toBeTruthy()
     expect(enlace.closest('[hidden]')).not.toBeNull()
+    // Con el detalle abierto solo hay un h1 visible (el del listado queda oculto).
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     await user.click(screen.getByRole('button', { name: /Volver al listado/ }))
     await vi.waitFor(() => expect(screen.queryByRole('article')).toBeNull())
     expect(enlace.closest('[hidden]')).toBeNull()

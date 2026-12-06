@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { FavoritesProvider } from './context/FavoritesContext'
 import { CommentsProvider } from './context/CommentsContext'
 import Paginas from './components/Paginas'
@@ -19,6 +19,18 @@ function Marca() {
 export default function App() {
   const { name } = useUser()
   const [cambiando, setCambiando] = useState(false)
+  // Al cambiar de nombre la app queda montada (oculta) para no perder lo cargado ni el scroll.
+  const scrollGuardado = useRef<number | null>(null)
+  const cambiar = () => {
+    scrollGuardado.current = window.scrollY
+    setCambiando(true)
+  }
+  useLayoutEffect(() => {
+    if (!cambiando && scrollGuardado.current !== null) {
+      window.scrollTo(0, scrollGuardado.current)
+      scrollGuardado.current = null
+    }
+  }, [cambiando])
 
   // Sin nombre no se renderiza nada más (ni se hacen peticiones a Supabase).
   if (!name) {
@@ -41,24 +53,20 @@ export default function App() {
           <Marca />
           <div className="usuario">
             <span className="usuario-nombre">Hola, {name}</span>
-            <button type="button" className="boton boton-cabecera" onClick={() => setCambiando(true)}>
+            <button type="button" className="boton boton-cabecera" onClick={cambiar}>
               Cambiar nombre
             </button>
           </div>
         </div>
       </header>
-      {cambiando ? (
-        <NamePrompt onDone={() => setCambiando(false)} />
-      ) : (
-        <main className="contenedor">
-          <h1 className="solo-lectores">Anuncios</h1>
-          <FavoritesProvider key={name} usuario={name}>
-            <CommentsProvider>
-              <Paginas />
-            </CommentsProvider>
-          </FavoritesProvider>
-        </main>
-      )}
+      {cambiando && <NamePrompt onDone={() => setCambiando(false)} />}
+      <main className="contenedor" hidden={cambiando}>
+        <FavoritesProvider key={name} usuario={name}>
+          <CommentsProvider>
+            <Paginas />
+          </CommentsProvider>
+        </FavoritesProvider>
+      </main>
     </>
   )
 }

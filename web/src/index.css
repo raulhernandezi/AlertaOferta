@@ -10,6 +10,9 @@
   --papel: #eceeea;
   --superficie: #ffffff;
   --linea: #d3d8d3;
+  /* Bordes de controles interactivos: >= 3:1 frente a blanco y a --papel (WCAG 1.4.11). */
+  --borde-control: #6b7771;
+  --pista-off: #5f6b65;
   --cobalto: #1d3fbf;
   --cobalto-oscuro: #15308f;
   --senal: #ffc93c;
@@ -131,7 +134,7 @@ h3 {
   gap: 0.4rem;
   font: inherit;
   font-weight: 600;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.5rem 1rem;
   border: 1px solid transparent;
   border-radius: var(--radio-chico);
@@ -157,7 +160,7 @@ h3 {
 .boton-secundario {
   background: var(--superficie);
   color: var(--tinta);
-  border-color: var(--linea);
+  border-color: var(--borde-control);
 }
 .boton-secundario:hover {
   background: #e4e8e4;
@@ -166,8 +169,8 @@ h3 {
   background: transparent;
   color: #fff;
   border-color: rgb(255 255 255 / 0.35);
-  min-height: 2.25rem;
-  padding: 0.25rem 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.9rem;
   font-size: 0.9rem;
 }
 .boton-cabecera:hover {
@@ -179,7 +182,7 @@ h3 {
 .boton-volver {
   background: var(--superficie);
   color: var(--tinta);
-  border-color: var(--linea);
+  border-color: var(--borde-control);
 }
 .boton-volver:hover {
   background: #e4e8e4;
@@ -238,7 +241,7 @@ h3 {
   font: inherit;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #8a948f;
+  border: 1px solid var(--borde-control);
   border-radius: var(--radio-chico);
   background: #fff;
 }
@@ -307,9 +310,9 @@ input[type='search'],
 textarea {
   font: inherit;
   color: var(--tinta);
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.4rem 0.7rem;
-  border: 1px solid #8a948f;
+  border: 1px solid var(--borde-control);
   border-radius: var(--radio-chico);
   background-color: var(--superficie);
 }
@@ -346,8 +349,8 @@ select:disabled {
   gap: 0.5rem;
   font: inherit;
   font-weight: 700;
-  min-height: 2.5rem;
-  padding: 0 0.9rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
   border: 1px solid var(--tinta);
   border-radius: 999px;
   background: var(--superficie);
@@ -423,7 +426,7 @@ select:disabled {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   font-size: 1rem;
   font-weight: 600;
   color: var(--tinta);
@@ -442,7 +445,7 @@ select:disabled {
   width: 2.6rem;
   height: 1.5rem;
   border-radius: 999px;
-  background: #aab2ad;
+  background: var(--pista-off);
   transition: background-color 0.15s;
 }
 .interruptor::after {
@@ -509,7 +512,7 @@ select:disabled {
   padding: 0.9rem 1rem 1rem;
   flex: 1;
 }
-.tarjeta h3 {
+.tarjeta h2 {
   font-size: 1.05rem;
   font-weight: 700;
   display: -webkit-box;
@@ -531,7 +534,7 @@ select:disabled {
 .tarjeta:hover {
   border-color: var(--tinta);
 }
-.tarjeta:focus-within {
+.tarjeta:has(:focus-visible) {
   outline: 3px solid var(--cobalto);
   outline-offset: 2px;
 }
@@ -622,11 +625,11 @@ select:disabled {
 .favorito-boton {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   font-size: 1.3rem;
   line-height: 1;
-  border: 1px solid var(--linea);
+  border: 1px solid var(--borde-control);
   border-radius: 50%;
   background: rgb(255 255 255 / 0.95);
   color: var(--tinta);
@@ -811,10 +814,6 @@ select:disabled {
   align-items: center;
   gap: 0.5rem;
   margin-top: 0.5rem;
-}
-.comentario-acciones .boton {
-  min-height: 2rem;
-  padding: 0.2rem 0.75rem;
 }
 .comentarios-vacio {
   color: var(--tinta-suave);

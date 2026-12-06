@@ -17,7 +17,7 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
     <li className="tarjeta" data-testid="tarjeta">
       <div className="tarjeta-foto">
         {a.photo_url ? (
-          <img src={a.photo_url} alt={titulo} loading="lazy" />
+          <img src={a.photo_url} alt="" loading="lazy" />
         ) : (
           <div className="tarjeta-sin-foto" role="img" aria-label="Sin foto">
             Sin foto
@@ -40,7 +40,7 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
             ))}
           </ul>
         )}
-        <h3>
+        <h2>
           <a
             className="tarjeta-enlace"
             href={urlConAnuncio(a)}
@@ -52,7 +52,7 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
           >
             {titulo}
           </a>
-        </h3>
+        </h2>
         <p className="meta">📍 {ubicacion}</p>
         <p className="precio">{precio != null ? formatEuros(precio) : 'Precio desconocido'}</p>
         <p className="meta">

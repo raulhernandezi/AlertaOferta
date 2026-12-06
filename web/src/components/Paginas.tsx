@@ -49,6 +49,7 @@ export default function Paginas() {
     <>
       {listaMontada && (
         <div hidden={abierto}>
+          <h1 className="solo-lectores">Anuncios</h1>
           <ListingsList />
         </div>
       )}

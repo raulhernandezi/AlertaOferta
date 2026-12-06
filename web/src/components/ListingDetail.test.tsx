@@ -179,6 +179,18 @@ describe('ListingDetailHost', () => {
     expect(fetchListing).toHaveBeenCalledWith({ source: 'boe', source_id: 'SUB-JA-1#2' })
   })
 
+  it('enlace directo: un solo h1 y el foco queda en él cuando el anuncio ya ha cargado', async () => {
+    window.history.replaceState(null, '', '/?anuncio=boe%3ASUB-JA-1%232')
+    let resolver: (a: Listing) => void = () => {}
+    fetchListing.mockReturnValue(new Promise<Listing>((r) => (resolver = r)))
+    render(<ListingDetailHost />)
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    resolver(anuncio())
+    const h1 = await screen.findByRole('heading', { level: 1, name: 'Piso en Getafe' })
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(document.activeElement).toBe(h1)
+  })
+
   it('tras una recarga (history.state con marca) no usa datos guardados: pide el anuncio', async () => {
     window.history.replaceState({ detalleAbierto: true }, '', '/?anuncio=boe%3ASUB-JA-1%232')
     fetchListing.mockResolvedValue(anuncio({ description: 'Fresca' }))

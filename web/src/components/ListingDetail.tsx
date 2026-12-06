@@ -1,8 +1,9 @@
-import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import FavoriteButton from './FavoriteButton'
 import FavoritedBy from './FavoritedBy'
 import { badgesDe } from '../lib/badges'
 import { CHECKLIST_CESION_REMATE, SOURCE_NAMES, camposSubasta, urlSegura } from '../lib/detalleDatos'
+import { nombreProvincia } from '../lib/filters'
 import { formatEuros, formatNumero, formatPorcentaje } from '../lib/format'
 import type { Listing } from '../types'
 
@@ -33,6 +34,11 @@ export default function ListingDetail({
 }: Props) {
   const titulo = useRef<HTMLHeadingElement>(null)
   const nombre = a ? (a.title ?? `${a.source} ${a.source_id}`) : 'Detalle del anuncio'
+  const badges = a ? badgesDe(a) : []
+  const ubicacion = a
+    ? [a.municipio, nombreProvincia(a.provincia)].filter(Boolean).join(', ') ||
+      'Ubicación desconocida'
+    : ''
 
   // Al entrar en la página el foco va al título: el lector de pantalla anuncia la vista nueva.
   useEffect(() => {
@@ -56,11 +62,27 @@ export default function ListingDetail({
         </button>
       </nav>
 
-      {!a && (
+      {/* Un único h1 durante toda la vida de la página: así el foco inicial no se pierde al cargar. */}
+      <header className="detalle-encabezado">
+        {badges.length > 0 && (
+          <ul className="badges" aria-label="Etiquetas">
+            {badges.map((b) => (
+              <li key={b.clave} className={`badge badge-${b.tipo}`}>
+                {b.texto}
+              </li>
+            ))}
+          </ul>
+        )}
         <h1 id="detalle-titulo" ref={titulo} tabIndex={-1} className="detalle-titulo">
           {nombre}
         </h1>
-      )}
+        {a && (
+          <p className="meta">
+            📍 {ubicacion}
+            {a.postal_code ? ` (${a.postal_code})` : ''}
+          </p>
+        )}
+      </header>
 
       {cargando && (
         <p className="aviso" role="status">
@@ -86,61 +108,28 @@ export default function ListingDetail({
       )}
 
       {a && (
-        <Contenido a={a} nombre={nombre} titulo={titulo}>
-          {children}
-        </Contenido>
+        <Contenido a={a}>{children}</Contenido>
       )}
     </article>
   )
 }
 
-function Contenido({
-  a,
-  nombre,
-  titulo,
-  children,
-}: {
-  a: Listing
-  nombre: string
-  titulo: RefObject<HTMLHeadingElement | null>
-  children?: ReactNode
-}) {
-  const badges = badgesDe(a)
+function Contenido({ a, children }: { a: Listing; children?: ReactNode }) {
   const precio = a.effective_price ?? a.price
   const cargas =
     a.is_auction && a.price != null && a.effective_price != null && a.effective_price > a.price
       ? a.effective_price - a.price
       : null
-  const ubicacion = [a.municipio, a.provincia].filter(Boolean).join(', ') || 'Ubicación desconocida'
   const subasta = camposSubasta(a.auction_fields)
   const fuente = SOURCE_NAMES[a.source] ?? a.source
   const enlace = urlSegura(a.url)
 
   return (
     <>
-      <header className="detalle-encabezado">
-        {badges.length > 0 && (
-          <ul className="badges" aria-label="Etiquetas">
-            {badges.map((b) => (
-              <li key={b.clave} className={`badge badge-${b.tipo}`}>
-                {b.texto}
-              </li>
-            ))}
-          </ul>
-        )}
-        <h1 id="detalle-titulo" ref={titulo} tabIndex={-1} className="detalle-titulo">
-          {nombre}
-        </h1>
-        <p className="meta">
-          📍 {ubicacion}
-          {a.postal_code ? ` (${a.postal_code})` : ''}
-        </p>
-      </header>
-
       <div className="detalle-rejilla">
         <div className="detalle-media">
           {a.photo_url ? (
-            <img className="detalle-foto" src={a.photo_url} alt={a.title ?? 'Foto'} />
+            <img className="detalle-foto" src={a.photo_url} alt="" />
           ) : (
             <div className="detalle-foto detalle-sin-foto" role="img" aria-label="Sin foto">
               Sin foto
