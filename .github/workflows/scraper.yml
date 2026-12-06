@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: read
-  actions: write # solo para el keepalive (gh workflow enable)
 
 # Nunca dos pasadas a la vez (el lock de data/.run.lock no vale entre máquinas) y sin cancelar la que está en curso.
 concurrency:
@@ -23,14 +22,14 @@ jobs:
     name: pisos run
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
+      # Los secrets solo están en el env de los pasos que los usan (no en setup-uv ni uv sync).
       - name: Comprobar secrets
-        working-directory: .
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           faltan=0
           for nombre in SUPABASE_URL SUPABASE_SERVICE_KEY TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID; do
@@ -51,30 +50,46 @@ jobs:
 
       - run: uv sync --locked
 
-      # Si falla (código 1), el propio runner ya ha avisado por Telegram de los errores de fuentes/Supabase.
+      # Si termina con código 1, el runner suele avisar ya por Telegram (errores de fuentes o de Supabase
+      # durante la pasada), pero no si Supabase falla al abrirse o al cerrar.
       - name: Ejecutar scraper
-        id: run
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: uv run pisos run
 
-      # Fallo de arranque (dependencias, secret ausente, timeout): el runner no llegó a avisar.
-      # No se ejecuta si falló `pisos run` (ya avisó él). El token va por env, nunca en el log.
+      # Cubre cualquier fallo o cancelación (incluido timeout-minutes, que cancela el job y deja correr
+      # los pasos con always()/cancelled()). Puede duplicar el aviso del runner: mejor duplicado que ninguno.
+      # El token va por env, nunca en el log.
       - name: Avisar por Telegram del fallo
-        if: failure() && steps.run.outcome != 'failure'
+        if: failure() || cancelled()
         continue-on-error: true
-        working-directory: .
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ] || exit 0
           curl -sS -o /dev/null --fail-with-body \
             "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=⚠️ El scraper en GitHub Actions ha fallado antes de ejecutarse: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --data-urlencode "text=⚠️ El scraper en GitHub Actions ha fallado o se ha cancelado: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
             > /dev/null 2>&1 || echo "::warning::No se pudo enviar el aviso a Telegram."
 
+  # Job aparte para que solo él tenga actions: write.
+  keepalive:
+    name: Keepalive del schedule
+    needs: scrape
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
       # Reactivar el workflow cuenta como actividad y evita la desactivación del schedule a los 60 días.
-      - name: Keepalive del schedule
-        if: always()
+      - name: gh workflow enable
         continue-on-error: true
-        working-directory: .
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow enable scraper.yml --repo "$GITHUB_REPOSITORY"

@@ -116,13 +116,16 @@ gh workflow disable scraper.yml           # parar el scraper automático
 gh workflow enable scraper.yml            # volver a activarlo
 ```
 
-- **Avisos de fallo**: si `pisos run` termina con error (Supabase, una fuente), el propio scraper avisa por
-  Telegram y el job queda en rojo. Si falla antes de arrancar (dependencias, timeout), un paso final envía un
-  aviso con el enlace a la pasada. Además GitHub avisa por email de los fallos de workflows programados.
+- **Avisos de fallo**: si `pisos run` falla durante la pasada (fuentes, Supabase), el propio scraper avisa por
+  Telegram. Además, un paso final avisa con el enlace a la pasada ante cualquier fallo o cancelación (dependencias,
+  Supabase que no abre, timeout), así que a veces recibirás dos avisos. Con `timeout-minutes` GitHub cancela el
+  job y los pasos con `cancelled()` deberían ejecutarse, pero no lo he podido comprobar en un run real. Si faltan
+  los secrets de Telegram no hay aviso por esta vía; solo el email que GitHub envía por los fallos de workflows
+  programados.
 - **Logs públicos**: el repo es público, así que cualquiera ve los logs. El workflow no usa `-v` ni vuelca el
   entorno; los secrets se enmascaran. Nunca añadas `set -x` ni imprimas variables.
 - **Límite de 60 días**: GitHub desactiva los `schedule` de repos públicos tras 60 días sin actividad en el repo,
-  sin avisar. Cada pasada ejecuta `gh workflow enable scraper.yml` (permiso `actions: write`), que según se
+  sin avisar. Un job aparte tras cada pasada ejecuta `gh workflow enable scraper.yml` (único con permiso `actions: write`), que según se
   informa cuenta como actividad y evita la desactivación, pero **no es una garantía oficial**. Si dejara de haber
   avisos, mira la pestaña Actions y reactiva el workflow a mano. No hay latido externo.
 - **Bloqueo de IP**: los portales podrían bloquear las IP de GitHub (Azure); en ese caso la pasada falla y
