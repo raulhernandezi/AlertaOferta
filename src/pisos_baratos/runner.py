@@ -1,4 +1,4 @@
-"""Orquestación de una pasada: fuente → prefiltro → ficha → filtros → SQLite → Telegram."""
+"""Orquestación de una pasada: fuente → prefiltro → ficha → filtros → Supabase → Telegram."""
 
 from __future__ import annotations
 
@@ -17,7 +17,6 @@ from .http import Http
 from .models import Listing
 from .notify.format import format_errors, format_listing
 from .sources import REGISTRY, SourceContext
-from .storage import Storage
 from .supabase_storage import SupabaseStorage
 
 log = logging.getLogger(__name__)
@@ -74,7 +73,7 @@ def build_pipeline(cfg: Config) -> Pipeline:
 
 def run(
     cfg: Config,
-    storage: Storage | SupabaseStorage,
+    storage: SupabaseStorage,
     send: Callable[[str, str | None], None] | None,
     only: list[str] | None = None,
     dry_run: bool = False,
@@ -172,7 +171,9 @@ def _run_source(
             if dry_run:
                 continue
             storage.record(listing, "ok")
-            if send and Storage.should_notify(prev, listing, cfg.criterios.aviso_bajada_precio):
+            if send and SupabaseStorage.should_notify(
+                prev, listing, cfg.criterios.aviso_bajada_precio
+            ):
                 drop_from = prev.last_notified_price if prev and prev.notified_at else None
                 send(format_listing(listing, cfg, drop_from), listing.photo_url)
                 storage.mark_notified(listing)
