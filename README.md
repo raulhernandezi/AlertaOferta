@@ -92,7 +92,45 @@ Se avisa una vez por anuncio, y otra vez si baja de precio ≥ 5 %. La primera e
 lenta (descarga muchas fichas con pausas de 2–5 s entre peticiones); las siguientes solo
 procesan lo nuevo.
 
-## Ejecución periódica en WSL
+## Ejecución automática en GitHub Actions
+
+El scraper corre solo en GitHub Actions (`.github/workflows/scraper.yml`): cada 3 horas entre las 8 y las 23
+(hora de Madrid; cron `17 8-23/3 * * *` con `timezone: Europe/Madrid`) ejecuta `uv run pisos run`. Solo se
+dispara por calendario (no hay ejecución manual). El estado vive en Supabase, así que no hace falta guardar nada
+entre pasadas. Si el cron se retrasa o se omite alguna vez, la siguiente pasada recoge lo pendiente.
+
+**Secrets necesarios** (Settings > Secrets and variables > Actions, o `gh secret set <NOMBRE>`):
+`SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. El workflow comprueba al
+principio que existen y falla con un mensaje claro si falta alguno.
+
+**Importante: desactiva el cron local de WSL** (`crontab -e`, comenta la línea y comprueba con `crontab -l`; o
+quita la tarea de Windows) para no tener dos planificadores a la vez: el lock `data/.run.lock` no protege entre
+máquinas y los avisos podrían duplicarse.
+
+Gestión con `gh`:
+
+```bash
+gh run list --workflow scraper.yml        # últimas pasadas
+gh run view <id> --log                    # log de una pasada
+gh workflow disable scraper.yml           # parar el scraper automático
+gh workflow enable scraper.yml            # volver a activarlo
+```
+
+- **Avisos de fallo**: si `pisos run` termina con error (Supabase, una fuente), el propio scraper avisa por
+  Telegram y el job queda en rojo. Si falla antes de arrancar (dependencias, timeout), un paso final envía un
+  aviso con el enlace a la pasada. Además GitHub avisa por email de los fallos de workflows programados.
+- **Logs públicos**: el repo es público, así que cualquiera ve los logs. El workflow no usa `-v` ni vuelca el
+  entorno; los secrets se enmascaran. Nunca añadas `set -x` ni imprimas variables.
+- **Límite de 60 días**: GitHub desactiva los `schedule` de repos públicos tras 60 días sin actividad en el repo,
+  sin avisar. Cada pasada ejecuta `gh workflow enable scraper.yml` (permiso `actions: write`), que según se
+  informa cuenta como actividad y evita la desactivación, pero **no es una garantía oficial**. Si dejara de haber
+  avisos, mira la pestaña Actions y reactiva el workflow a mano. No hay latido externo.
+- **Bloqueo de IP**: los portales podrían bloquear las IP de GitHub (Azure); en ese caso la pasada falla y
+  avisa como cualquier otro error.
+
+## Ejecución periódica en WSL (alternativa)
+
+Ya no es la vía principal; úsala solo si desactivas el workflow de Actions (nunca las dos a la vez).
 
 WSL no arranca `cron` por defecto. Opción A (systemd en WSL):
 

@@ -149,7 +149,7 @@ scraper (service key) ──▶ Supabase Postgres ◀── web/ (anon key) ─�
   (`pages.yml`, push to master touching `web/**` or `pages.yml` itself, or manual `workflow_dispatch`): builds `web/` with `VITE_BASE=/AlertaOferta/` and
   secrets `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (fails early if missing), then deploys to
   <https://raulhernandezi.github.io/AlertaOferta/>. Keep real URLs/keys out of the repo; docs use placeholders.
-  `docs/spike-scraper-en-actions.md` is a research note on running the scraper itself in Actions (not implemented).
+  **Scraper** (`scraper.yml`, AO-22): runs `uv run pisos run` on `schedule` only (`17 8-23/3 * * *`, `timezone: Europe/Madrid`; no `workflow_dispatch`, never `pull_request*`), with secrets `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`; `concurrency: scraper` (no cancel), `timeout-minutes: 45`, no `-v` (public logs). `pisos run` exit 1 already notifies via Telegram (runner); a `failure()` step covers startup failures; a keepalive step (`gh workflow enable`, `actions: write`) mitigates the 60-day schedule auto-disable (unofficial). The local WSL cron must be off. `docs/spike-scraper-en-actions.md` is the research behind it.
 
 ## Data files
 
