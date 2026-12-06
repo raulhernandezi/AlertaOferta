@@ -66,7 +66,6 @@ class Config(BaseModel):
     telegram_chat_id: str | None = None
     supabase_url: str | None = None
     supabase_service_key: str | None = None
-    db_path: Path = DATA_DIR / "pisos.db"
     data_dir: Path = DATA_DIR
 
     @property

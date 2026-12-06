@@ -5,7 +5,7 @@ Una fuente hace dos cosas:
 - `enrich(ctx, stub)`: descarga la ficha y devuelve uno o varios Listing completos
   (varios cuando una subasta tiene lotes). Lista vacía si el anuncio ya no existe.
 
-El runner (cli.py) decide si hace falta llamar a `enrich` según lo que ya hay en SQLite,
+El runner (cli.py) decide si hace falta llamar a `enrich` según lo que ya hay en Supabase,
 así que las fuentes no tocan la base de datos; solo usan `ctx.is_known` para parar la
 paginación cuando dejan de aparecer anuncios nuevos.
 """
