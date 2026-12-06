@@ -231,6 +231,9 @@ h3 {
   gap: 0.5rem;
   padding: 1.25rem;
 }
+.nombre-form h2:focus {
+  outline: none;
+}
 .nombre-form h2 {
   font-size: 1.5rem;
 }

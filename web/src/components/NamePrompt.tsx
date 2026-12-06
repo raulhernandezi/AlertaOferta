@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useCallback, useState, type FormEvent } from 'react'
 import { useUser } from '../hooks/useUser'
 
 interface Props {
@@ -10,6 +10,8 @@ export default function NamePrompt({ onDone }: Props) {
   const { name, usuarios, errorUsuarios, recargarUsuarios, setName } = useUser()
   const [valor, setValor] = useState(name ?? '')
   const [error, setError] = useState<string | null>(null)
+  // Al aparecer el formulario el foco pasa al título para que se anuncie el cambio de pantalla.
+  const enfocarTitulo = useCallback((el: HTMLHeadingElement | null) => el?.focus(), [])
 
   const enviar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -22,7 +24,9 @@ export default function NamePrompt({ onDone }: Props) {
     return (
       <main className="contenedor">
         <div className="tarjeta nombre-form">
-          <h2>No se pudo cargar la lista de usuarios</h2>
+          <h2 ref={enfocarTitulo} tabIndex={-1}>
+            No se pudo cargar la lista de usuarios
+          </h2>
           <p role="alert" className="error-campo">
             {errorUsuarios}
           </p>
@@ -54,7 +58,9 @@ export default function NamePrompt({ onDone }: Props) {
   return (
     <main className="contenedor">
       <form className="tarjeta nombre-form" onSubmit={enviar} noValidate>
-        <h2>{name ? 'Cambiar de usuario' : '¿Quién eres?'}</h2>
+        <h2 ref={enfocarTitulo} tabIndex={-1}>
+          {name ? 'Cambiar de usuario' : '¿Quién eres?'}
+        </h2>
         <p className="meta">
           Sin contraseña: solo usamos tu usuario para marcar tus favoritos y comentarios.
         </p>

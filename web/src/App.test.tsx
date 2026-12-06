@@ -115,6 +115,29 @@ describe('identificación por lista cerrada de usuarios', () => {
     expect(localStorage.getItem(CLAVE_USUARIO)).toBe('Raúl J')
   })
 
+  it('el foco va al título al abrir el selector y vuelve al botón al cancelar o guardar', async () => {
+    localStorage.setItem(CLAVE_USUARIO, 'Puga')
+    const user = userEvent.setup()
+    montar()
+    await screen.findByText('Hola, Puga')
+    const boton = screen.getByRole('button', { name: 'Cambiar usuario' })
+
+    await user.click(boton)
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Cambiar de usuario' }))
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }))
+    expect(document.activeElement).toBe(boton)
+
+    await user.click(boton)
+    await user.click(screen.getByRole('radio', { name: 'Jose' }))
+    await user.click(screen.getByRole('button', { name: 'Guardar' }))
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Cambiar usuario' }))
+  })
+
+  it('en la pantalla inicial el foco va al título', async () => {
+    montar()
+    expect(await screen.findByRole('heading', { name: '¿Quién eres?' })).toBe(document.activeElement)
+  })
+
   it('si falla la carga muestra el error y permite reintentar', async () => {
     fetchUsuarios.mockRejectedValueOnce(new Error('sin conexión'))
     const user = userEvent.setup()
