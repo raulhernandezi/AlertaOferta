@@ -4,15 +4,16 @@ React + TypeScript + Vite. Habla directamente con Supabase usando solo la clave 
 
 ## Arrancar
 
+La guía completa (proyecto Supabase, esquema, scraper y despliegue) está en el [README de la raíz](../README.md#web-scraper--supabase--frontend).
+
 ```bash
 cd web
-cp .env.example .env.local   # opcional: ya trae la URL y la clave pública del proyecto
-npm install
-npm run dev                  # http://localhost:5173
+cp .env.example .env   # y rellenar VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY (anon, nunca la service key)
+npm ci
+npm run dev            # http://localhost:5173
 ```
 
-Sin `.env.local`, define `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en el entorno
-(o copia `.env.example`); si faltan, la app muestra un error claro.
+Si faltan las variables, la app muestra un error claro al arrancar.
 
 ## Scripts
 
@@ -29,21 +30,10 @@ Sin `.env.local`, define `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en el en
 
 ## Despliegue en GitHub Pages
 
-El workflow `.github/workflows/pages.yml` construye `web/` y lo publica en
-<https://raulhernandezi.github.io/AlertaOferta/> en cada push a `master` que toque `web/**` o el propio
-workflow, y a mano desde Actions (*Run workflow*). Usa `VITE_BASE=/AlertaOferta/`. La app no tiene router:
-el detalle y los filtros viajan en la query string (`?anuncio=`, `?fav=`...), así que funcionan bajo el subpath.
-
-Configuración (una sola vez):
-
-1. Secrets del repositorio (no se escriben en el código):
-   `gh secret set VITE_SUPABASE_URL` y `gh secret set VITE_SUPABASE_ANON_KEY` (te pedirá el valor), o en
-   *Settings → Secrets and variables → Actions → New repository secret*. Si falta alguno, el workflow
-   falla al principio con un mensaje claro.
-2. Habilitar Pages: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
-3. Lanza el workflow (*Actions → Desplegar web en GitHub Pages → Run workflow*) o haz push a `master`.
-
-Si rotas la clave, actualiza el secret y relanza el workflow.
+Lo hace `.github/workflows/pages.yml` (push a `master` que toque `web/**` o el propio workflow, o a mano con `workflow_dispatch` desde Actions) con
+`VITE_BASE=/AlertaOferta/`. Los secrets y la configuración de Pages están en el
+[README de la raíz](../README.md#5-despliegue-en-github-pages). La app no tiene router: el detalle y los filtros
+viajan en la query string (`?anuncio=`, `?fav=`...), así que funcionan bajo el subpath.
 
 ## Identificación
 
