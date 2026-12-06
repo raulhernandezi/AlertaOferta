@@ -126,12 +126,80 @@ body {
 .tarjeta {
   background: #fff;
   border-radius: 8px;
-  padding: 1rem;
+  overflow: hidden;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  display: flex;
+  flex-direction: column;
+}
+.tarjeta-foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #e5e7eb;
+}
+.tarjeta-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tarjeta-sin-foto {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #6b7280;
+}
+.tarjeta-descuento {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: #15803d;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+.tarjeta-cuerpo {
+  padding: 0.75rem 1rem 1rem;
 }
 .tarjeta h3 {
-  margin: 0 0 0.25rem;
+  margin: 0.25rem 0;
   font-size: 1rem;
+}
+.tarjeta h3 a {
+  color: inherit;
+}
+.badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+}
+.badge-estrella {
+  background: #fef3c7;
+  color: #92400e;
+}
+.badge-subasta {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.badge-remate {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+.badge-banco {
+  background: #fee2e2;
+  color: #991b1b;
 }
 .meta {
   margin: 0;
@@ -139,6 +207,34 @@ body {
   font-size: 0.875rem;
 }
 .precio {
-  margin: 0.5rem 0 0;
-  font-weight: 600;
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.barra-listado {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.barra-listado select {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background: #fff;
+}
+.mas {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.boton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+@media (max-width: 480px) {
+  .lista {
+    grid-template-columns: 1fr;
+  }
 }

@@ -6,7 +6,7 @@ import { UserProvider } from './context/UserContext'
 import { CLAVE_USUARIO } from './lib/user'
 
 const montaListings = vi.hoisted(() => vi.fn())
-vi.mock('./components/ListingsPreview', () => ({
+vi.mock('./components/ListingsList', () => ({
   default: () => {
     montaListings()
     return <p>listado</p>

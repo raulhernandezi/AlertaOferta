@@ -1,0 +1,134 @@
+import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { Listing } from '../types'
+
+const fetchListings = vi.hoisted(() => vi.fn())
+vi.mock('../lib/listings', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/listings')>()),
+  fetchListings,
+}))
+vi.mock('../lib/supabase', () => ({ supabase: {} }))
+
+import ListingsList from './ListingsList'
+import { TAMANO_PAGINA } from '../lib/listings'
+
+function anuncio(n: number, extra: Partial<Listing> = {}): Listing {
+  return {
+    source: 'pisoscom',
+    source_id: String(n),
+    url: `https://ejemplo.es/${n}`,
+    title: `Piso ${n}`,
+    municipio: 'Getafe',
+    provincia: 'Madrid',
+    postal_code: null,
+    price: 100000,
+    effective_price: 100000,
+    m2: 80,
+    eur_m2: 1250,
+    rooms: 3,
+    property_type: 'piso',
+    discount: 0.25,
+    ref_eur_m2: 1700,
+    is_auction: false,
+    is_cesion_remate: false,
+    origen: null,
+    tags: [],
+    warnings: [],
+    photo_url: `https://ejemplo.es/${n}.jpg`,
+    description: null,
+    auction_fields: null,
+    status: 'ok',
+    first_seen: '2026-01-01T00:00:00Z',
+    last_seen: '2026-01-01T00:00:00Z',
+    ...extra,
+  }
+}
+
+beforeEach(() => fetchListings.mockReset())
+afterEach(cleanup)
+
+describe('ListingsList', () => {
+  it('muestra el estado de carga y luego las tarjetas', async () => {
+    fetchListings.mockResolvedValue([anuncio(1)])
+    render(<ListingsList />)
+    expect(screen.getByText('Cargando anuncios…')).toBeTruthy()
+    const tarjeta = await screen.findByTestId('tarjeta')
+    const t = within(tarjeta)
+    expect(t.getByText(/100\.000\s€/)).toBeTruthy()
+    expect(t.getByText(/80 m² · 1250 €\/m² · 3 hab\./)).toBeTruthy()
+    expect(t.getByText('25 % bajo mercado')).toBeTruthy()
+    expect(t.getByText(/Getafe, Madrid/)).toBeTruthy()
+    expect(t.getByRole('img', { name: 'Piso 1' })).toBeTruthy()
+  })
+
+  it('usa un placeholder si no hay foto y muestra los badges', async () => {
+    fetchListings.mockResolvedValue([
+      anuncio(2, {
+        photo_url: null,
+        price: 70000,
+        effective_price: 80000,
+        is_auction: true,
+        origen: 'judicial',
+        is_cesion_remate: true,
+        source: 'solvia',
+        tags: ['ventaflash'],
+      }),
+    ])
+    render(<ListingsList />)
+    const t = within(await screen.findByTestId('tarjeta'))
+    expect(t.getByRole('img', { name: 'Sin foto' })).toBeTruthy()
+    for (const texto of [
+      '⭐ Estrella',
+      'Subasta · Judicial',
+      'Cesión de remate',
+      'Banco',
+      'Venta flash',
+    ]) {
+      expect(t.getByText(texto)).toBeTruthy()
+    }
+    expect(t.getByText(/80\.000\s€/)).toBeTruthy()
+  })
+
+  it('estado vacío', async () => {
+    fetchListings.mockResolvedValue([])
+    render(<ListingsList />)
+    expect(await screen.findByText('No hay anuncios que mostrar.')).toBeTruthy()
+    expect(screen.queryByText('Cargar más')).toBeNull()
+  })
+
+  it('estado de error con reintento', async () => {
+    fetchListings.mockRejectedValueOnce(new Error('sin red')).mockResolvedValueOnce([anuncio(1)])
+    const user = userEvent.setup()
+    render(<ListingsList />)
+    expect((await screen.findByRole('alert')).textContent).toMatch(/sin red/)
+    await user.click(screen.getByRole('button', { name: 'Reintentar' }))
+    expect(await screen.findByTestId('tarjeta')).toBeTruthy()
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('pagina con "Cargar más" y lo oculta en la última página', async () => {
+    const pagina1 = Array.from({ length: TAMANO_PAGINA }, (_, i) => anuncio(i))
+    fetchListings.mockResolvedValueOnce(pagina1).mockResolvedValueOnce([anuncio(999)])
+    const user = userEvent.setup()
+    render(<ListingsList />)
+    await screen.findAllByTestId('tarjeta')
+    await user.click(screen.getByRole('button', { name: 'Cargar más' }))
+    expect(await screen.findByText('Piso 999')).toBeTruthy()
+    expect(screen.getAllByTestId('tarjeta')).toHaveLength(TAMANO_PAGINA + 1)
+    expect(fetchListings).toHaveBeenLastCalledWith(expect.objectContaining({ pagina: 1 }))
+    expect(screen.queryByRole('button', { name: 'Cargar más' })).toBeNull()
+  })
+
+  it('cambiar el orden reinicia el listado desde la primera página', async () => {
+    fetchListings.mockResolvedValue([anuncio(1)])
+    const user = userEvent.setup()
+    render(<ListingsList />)
+    await screen.findByTestId('tarjeta')
+    await user.selectOptions(screen.getByLabelText('Ordenar por'), 'precio')
+    await screen.findByTestId('tarjeta')
+    expect(fetchListings).toHaveBeenLastCalledWith(
+      expect.objectContaining({ orden: 'precio', pagina: 0 }),
+    )
+  })
+})
