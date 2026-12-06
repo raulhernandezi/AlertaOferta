@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { FavoritesProvider } from './context/FavoritesContext'
-import ListingsList from './components/ListingsList'
+import { CommentsProvider } from './context/CommentsContext'
+import ListingsList from'./components/ListingsList'
 import ListingDetailHost from './components/ListingDetailHost'
 import NamePrompt from './components/NamePrompt'
 import { useUser } from './hooks/useUser'
@@ -38,8 +39,10 @@ export default function App() {
         <main className="contenedor">
           <h2>Anuncios</h2>
           <FavoritesProvider key={name} usuario={name}>
-            <ListingsList />
-            <ListingDetailHost />
+            <CommentsProvider>
+              <ListingsList />
+              <ListingDetailHost />
+            </CommentsProvider>
           </FavoritesProvider>
         </main>
       )}

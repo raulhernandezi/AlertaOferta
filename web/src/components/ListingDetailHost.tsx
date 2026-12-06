@@ -10,6 +10,7 @@ import {
 } from '../lib/detalle'
 import type { Listing } from '../types'
 import ListingDetail from './ListingDetail'
+import CommentsThread from './CommentsThread'
 
 interface Estado {
   anuncio: Listing | null
@@ -73,6 +74,14 @@ function Cargador({ clave: claveProp }: { clave: ClaveAnuncio }) {
       error={estado.error}
       onCerrar={cerrarDetalle}
       onReintentar={reintentar}
-    />
+    >
+      {estado.anuncio && (
+        <CommentsThread
+          key={`${estado.anuncio.source}:${estado.anuncio.source_id}`}
+          source={estado.anuncio.source}
+          sourceId={estado.anuncio.source_id}
+        />
+      )}
+    </ListingDetail>
   )
 }
