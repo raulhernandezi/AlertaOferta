@@ -6,6 +6,7 @@ import { urlSegura } from '../lib/detalleDatos'
 import { abrirDetalle, urlConAnuncio } from '../lib/detalle'
 import FavoriteButton from './FavoriteButton'
 import FavoritedBy from './FavoritedBy'
+import CommentCount from './CommentCount'
 
 export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
   const precio = a.effective_price ?? a.price
@@ -72,6 +73,7 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
           Ver detalle
         </a>
         <FavoritedBy source={a.source} sourceId={a.source_id} />
+        <CommentCount source={a.source} sourceId={a.source_id} />
       </div>
     </li>
   )
