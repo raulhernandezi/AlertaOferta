@@ -141,21 +141,13 @@ Permisos: `anon` solo lee `listings` (solo `status = 'ok'`); puede leer, crear y
 editar). Al no haber login, cualquiera con la anon key puede tocar favoritos y comentarios
 (decisión asumida: app privada).
 
-### Migración única de `data/pisos.db` a Supabase
+### Copia de seguridad de la base SQLite antigua
 
-```bash
-uv run pisos migrate-sqlite --dry-run   # cuenta por estado (ok / descartado / avisados), sin enviar nada
-uv run pisos migrate-sqlite             # sube todo y muestra cuántos anuncios sube por estado
-```
-
-Sube **todo** lo de SQLite: anuncios `ok`, descartados (con su motivo, para no volver a descargar sus
-fichas) y el estado de avisos (`notified_at`, `last_notified_price`). **Ejecútala antes del primer
-`pisos run` contra Supabase**; si no, se volvería a avisar por Telegram de anuncios ya notificados.
-Es reejecutable: hace upsert por `(source, source_id)`, nunca pisa con NULL un aviso que ya exista en
-Supabase (conserva el más reciente) ni acorta `first_seen`/`last_seen`. Normaliza provincia y municipio
-con `data/municipios.csv`, igual que `pisos sync`. El contenido de las filas y su `status` se toman de
-SQLite, así que no la relances después de que `pisos run` haya actualizado anuncios en Supabase.
-Se puede retirar junto con SQLite.
+Hasta la migración a Supabase el estado vivía en `data/pisos.db` (SQLite). Los 1.888 anuncios (1.845
+descartados y 43 `ok`; 43 con aviso) ya se subieron a Supabase y el código SQLite se ha retirado
+(`pisos sync`, `pisos migrate-sqlite` y `Storage` ya no existen). La copia local antigua se conserva en
+`data/backup/pisos.db.pre-migracion` (ignorada por git) hasta confirmar que todo funciona; después
+puedes borrarla. **Ya no hay que crear ni mantener `data/pisos.db`**: el estado vive solo en Supabase.
 
 ## Datos de referencia
 
