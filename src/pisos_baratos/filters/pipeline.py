@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 from ..config import Config
 from ..models import Listing
-from ..text import fmt_eur, norm, pretty_place
+from ..text import fmt_eur, norm
 from . import occupancy
 from .geo import Geo
 from .market import Market
@@ -61,14 +61,12 @@ class Pipeline:
         if not (listing.ine_code or listing.municipio):
             return OK
         crit = self.cfg.criterios
-        m = self.geo.resolve(listing.municipio, listing.provincia, listing.ine_code)
+        m = self.geo.normalize(listing)
         if m is None:
             # municipios.csv solo contiene las provincias objetivo
             return Decision(
                 False, f"fuera de zona o municipio desconocido: {listing.municipio}", "zona"
             )
-        listing.ine_code = m.ine_code
-        listing.municipio = pretty_place(m.nombre)
         if not Geo.eligible(m, crit.provincias, crit.poblacion_min):
             return Decision(
                 False, f"{listing.municipio}: {m.poblacion} hab. < {crit.poblacion_min}", "zona"

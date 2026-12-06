@@ -171,6 +171,12 @@ function limpiarPatron(s: string): string {
     .replace(/\s+/g, ' ')
 }
 
+/** Nombre de provincia para mostrar: acepta el código INE ("28"); otro valor se devuelve tal cual. */
+export function nombreProvincia(valor: string | null): string | null {
+  if (!valor) return null
+  return PROVINCIAS.find((p) => p.codigo === valor)?.nombre ?? valor
+}
+
 /** Aplica los filtros a una consulta de `listings`. Se ejecutan en Supabase, no en cliente. */
 export function aplicarFiltros<Q>(consulta: Q, f: Filtros, usuario = ''): Q {
   // Q sin restricción: comprobar el builder de supabase-js contra la interfaz es demasiado profundo para tsc.
@@ -191,7 +197,7 @@ export function aplicarFiltros<Q>(consulta: Q, f: Filtros, usuario = ''): Q {
     q = q.or(`title.ilike.${p},description.ilike.${p},municipio.ilike.${p}`)
   }
   // Sin usuario no hay "mis favoritos": se ignora el filtro.
-  return aplicarFiltroFavoritos(q as never, usuario ? f.favoritos : 'todos', usuario) as Q
+  return aplicarFiltroFavoritos(q, usuario ? f.favoritos : 'todos', usuario) as unknown as Q
 }
 
 /** Con 'mios'/'otros' la consulta necesita el join con `favorites` (ver `lib/favorites.ts`). */

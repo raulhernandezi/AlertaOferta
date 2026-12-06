@@ -265,4 +265,14 @@ describe('ListingsList', () => {
     expect(await screen.findByText('No se pudo contar los resultados')).toBeTruthy()
     expect(await screen.findByTestId('tarjeta')).toBeTruthy()
   })
+
+  it('la tarjeta muestra el nombre de la provincia aunque se guarde el código INE', async () => {
+    fetchListings.mockResolvedValue([
+      anuncio(1, { municipio: 'La Adrada', provincia: '05' }),
+      anuncio(2, { municipio: 'Getafe', provincia: 'Madrid' }),
+    ])
+    render(<ListingsList />)
+    expect(await screen.findByText(/La Adrada, Ávila/)).toBeTruthy()
+    expect(screen.getByText(/Getafe, Madrid/)).toBeTruthy()
+  })
 })

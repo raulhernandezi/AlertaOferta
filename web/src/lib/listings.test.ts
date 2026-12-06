@@ -83,6 +83,26 @@ describe('fetchListings', () => {
   })
 })
 
+describe('favoritos (AO-16) dentro de los filtros', () => {
+  // Comportamiento esperado de PostgREST: `favorites!inner(user_name)` embebe los favoritos como
+  // array de cada anuncio y descarta los anuncios sin hijos tras filtrar; no multiplica filas
+  // padre, así que dos socios con el mismo anuncio no lo duplican ni inflan el recuento.
+  // No verificable offline: prueba manual con dos nombres guardando el mismo anuncio.
+  it('"otros" y "mios" usan el join interno y filtran por el usuario embebido', async () => {
+    await fetchListings({
+      orden: 'fecha',
+      pagina: 0,
+      usuario: 'Ana',
+      filtros: { ...FILTROS_VACIOS, favoritos: 'otros' },
+    })
+    await countListings({ ...FILTROS_VACIOS, favoritos: 'mios' }, 'Ana')
+    const selects = consulta.llamadas.filter(([m]) => m === 'select').map(([, a]) => a[0])
+    expect(selects).toEqual(['*, favorites!inner(user_name)', '*, favorites!inner(user_name)'])
+    expect(consulta.llamadas).toContainEqual(['neq', ['favorites.user_name', 'Ana']])
+    expect(consulta.llamadas).toContainEqual(['eq', ['favorites.user_name', 'Ana']])
+  })
+})
+
 describe('countListings', () => {
   it('devuelve el recuento aplicando los mismos filtros', async () => {
     const total = await countListings({ ...FILTROS_VACIOS, fuente: 'boe' })

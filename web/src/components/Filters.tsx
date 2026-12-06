@@ -59,9 +59,10 @@ function Campo({
   )
 }
 
+/** Texto -> número. Igual que en la URL, 0 (o vacío/negativo/inválido) significa "sin filtro". */
 const aNumero = (v: string): number | null => {
   const n = Number(v)
-  return v.trim() === '' || !Number.isFinite(n) || n < 0 ? null : n
+  return v.trim() === '' || !Number.isFinite(n) || n <= 0 ? null : n
 }
 const deNumero = (n: number | null) => (n == null ? '' : String(n))
 
@@ -143,7 +144,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total, errorT
           </select>
         </div>
         <Campo
-          key={`${generacion}`}
+          key={`f-pmin-${generacion}`}
           id="f-pmin"
           etiqueta="Precio mínimo (€)"
           tipo="number"
@@ -151,7 +152,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total, errorT
           onCambio={(v) => onCambio({ precioMin: aNumero(v) })}
         />
         <Campo
-          key={`${generacion}`}
+          key={`f-pmax-${generacion}`}
           id="f-pmax"
           etiqueta="Precio máximo (€)"
           tipo="number"
@@ -159,7 +160,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total, errorT
           onCambio={(v) => onCambio({ precioMax: aNumero(v) })}
         />
         <Campo
-          key={`${generacion}`}
+          key={`f-desc-${generacion}`}
           id="f-desc"
           etiqueta="Descuento mínimo (%)"
           tipo="number"
@@ -182,7 +183,7 @@ export default function Filters({ filtros: f, onCambio, onLimpiar, total, errorT
           </select>
         </div>
         <Campo
-          key={`${generacion}`}
+          key={`f-texto-${generacion}`}
           id="f-texto"
           etiqueta="Buscar texto"
           tipo="search"

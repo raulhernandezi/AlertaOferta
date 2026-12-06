@@ -97,3 +97,27 @@ def test_sync_error_http_sin_claves(tmp_path, monkeypatch):
     res = runner.invoke(cli.app, ["sync"])
     assert res.exit_code == 1
     assert "HTTP 401" in res.output and "SECRET-KEY" not in res.output
+
+
+def test_sync_normaliza_filas_antiguas(tmp_path, monkeypatch):
+    """Filas guardadas con provincia en texto o vacía se suben con el código INE."""
+    cfg = _cfg(tmp_path)
+    cfg.data_dir = tmp_path
+    (tmp_path / "municipios.csv").write_text(
+        'ine_code,nombre,provincia,poblacion,es_capital\n05002,"Adrada, La",05,2847,0\n',
+        encoding="utf-8",
+    )
+    st = Storage(cfg.db_path)
+    st.record(_lst("B1", municipio="LA ADRADA", provincia="Ávila"), "ok")
+    st.close()
+    bodies: list[list[dict]] = []
+
+    def handler(req):
+        bodies.append(json.loads(req.content))
+        return httpx.Response(201)
+
+    monkeypatch.setattr(cli, "load_config", lambda: cfg)
+    monkeypatch.setattr(cli, "_http_client", httpx.Client(transport=httpx.MockTransport(handler)))
+    assert runner.invoke(cli.app, ["sync"]).exit_code == 0
+    fila = bodies[0][0]
+    assert (fila["provincia"], fila["municipio"]) == ("05", "La Adrada")

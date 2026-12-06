@@ -10,6 +10,7 @@ import httpx
 import typer
 
 from .config import load_config
+from .filters.geo import Geo
 from .models import Listing
 from .notify.format import format_listing
 from .notify.telegram import Telegram
@@ -145,12 +146,17 @@ def sync_cmd(
             )
             raise typer.Exit(1)
     storage = Storage(cfg.db_path)
+    # Las filas guardadas antes de normalizar `provincia` se corrigen aquí al subirlas.
+    municipios_csv = cfg.data_dir / "municipios.csv"
+    geo = Geo.load(municipios_csv) if municipios_csv.exists() else None
     try:
         rows = []
         for r in storage.all_ok():
             if not r["data"]:
                 continue
             listing = Storage.listing_from_row(r)
+            if geo is not None:
+                geo.normalize(listing)
             rows.append(
                 listing_to_row(
                     listing,
