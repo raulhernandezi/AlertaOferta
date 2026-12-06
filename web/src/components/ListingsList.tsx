@@ -1,16 +1,21 @@
-import { useState } from 'react'
+import { useFilters } from '../hooks/useFilters'
 import { useListings } from '../hooks/useListings'
+import { useTotal } from '../hooks/useTotal'
 import { ORDENES, type Orden } from '../lib/listings'
+import Filters from './Filters'
 import ListingCard from './ListingCard'
 
 export default function ListingsList() {
-  const [orden, setOrden] = useState<Orden>('fecha')
+  const { filtros, orden, setFiltros, setOrden, limpiar } = useFilters()
+  const total = useTotal(filtros)
   const { anuncios, cargando, cargandoMas, error, hayMas, cargarMas, reintentar } = useListings({
     orden,
+    filtros,
   })
 
   return (
     <section aria-label="Listado de anuncios">
+      <Filters filtros={filtros} onCambio={setFiltros} onLimpiar={limpiar} total={total} />
       <div className="barra-listado">
         <label htmlFor="orden">Ordenar por</label>
         <select id="orden" value={orden} onChange={(e) => setOrden(e.target.value as Orden)}>

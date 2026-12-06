@@ -1,12 +1,14 @@
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Listing } from '../types'
 
 const fetchListings = vi.hoisted(() => vi.fn())
+const countListings = vi.hoisted(() => vi.fn())
 vi.mock('../lib/listings', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/listings')>()),
   fetchListings,
+  countListings,
 }))
 vi.mock('../lib/supabase', () => ({ supabase: {} }))
 
@@ -45,7 +47,12 @@ function anuncio(n: number, extra: Partial<Listing> = {}): Listing {
   }
 }
 
-beforeEach(() => fetchListings.mockReset())
+beforeEach(() => {
+  fetchListings.mockReset()
+  countListings.mockReset()
+  countListings.mockResolvedValue(7)
+  window.history.replaceState(null, '', '/')
+})
 afterEach(cleanup)
 
 describe('ListingsList', () => {
@@ -130,5 +137,76 @@ describe('ListingsList', () => {
     expect(fetchListings).toHaveBeenLastCalledWith(
       expect.objectContaining({ orden: 'precio', pagina: 0 }),
     )
+  })
+
+  it('muestra el contador de resultados', async () => {
+    fetchListings.mockResolvedValue([anuncio(1)])
+    render(<ListingsList />)
+    expect(await screen.findByText('7 resultados')).toBeTruthy()
+  })
+
+  it('restaura los filtros desde la URL y los pasa a la consulta', async () => {
+    window.history.replaceState(null, '', '/?tipo=subasta&pmax=90000&remate=1&orden=precio')
+    fetchListings.mockResolvedValue([anuncio(1)])
+    render(<ListingsList />)
+    await screen.findByTestId('tarjeta')
+    expect(fetchListings).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        orden: 'precio',
+        filtros: expect.objectContaining({ tipo: 'subasta', precioMax: 90000, soloCesionRemate: true }),
+      }),
+    )
+    expect((screen.getByLabelText('Tipo') as HTMLSelectElement).value).toBe('subasta')
+    expect((screen.getByLabelText('Precio máximo (€)') as HTMLInputElement).value).toBe('90000')
+  })
+
+  it('cambiar un filtro actualiza la URL y reinicia la paginación', async () => {
+    const pagina1 = Array.from({ length: TAMANO_PAGINA }, (_, i) => anuncio(i))
+    fetchListings.mockResolvedValue(pagina1)
+    const user = userEvent.setup()
+    render(<ListingsList />)
+    await screen.findAllByTestId('tarjeta')
+    await user.click(screen.getByRole('button', { name: 'Cargar más' }))
+    await waitFor(() => expect(fetchListings).toHaveBeenLastCalledWith(expect.objectContaining({ pagina: 1 })))
+
+    await user.selectOptions(screen.getByLabelText('Fuente'), 'boe')
+    await waitFor(() =>
+      expect(fetchListings).toHaveBeenLastCalledWith(
+        expect.objectContaining({ pagina: 0, filtros: expect.objectContaining({ fuente: 'boe' }) }),
+      ),
+    )
+    expect(window.location.search).toBe('?fuente=boe')
+    await waitFor(() => expect(screen.getAllByTestId('tarjeta')).toHaveLength(TAMANO_PAGINA))
+  })
+
+  it('el texto se aplica tras una pausa y "Limpiar filtros" lo restablece', async () => {
+    fetchListings.mockResolvedValue([anuncio(1)])
+    const user = userEvent.setup()
+    render(<ListingsList />)
+    await screen.findByTestId('tarjeta')
+    await user.type(screen.getByLabelText('Municipio'), 'Getafe')
+    expect(fetchListings).not.toHaveBeenCalledWith(
+      expect.objectContaining({ filtros: expect.objectContaining({ municipio: 'Getafe' }) }),
+    )
+    await waitFor(() => expect(window.location.search).toBe('?municipio=Getafe'))
+
+    await user.click(screen.getByRole('button', { name: /Limpiar filtros/ }))
+    expect(window.location.search).toBe('')
+    expect((screen.getByLabelText('Municipio') as HTMLInputElement).value).toBe('')
+  })
+
+  it('descarta la respuesta obsoleta de filtros anteriores', async () => {
+    let resolverViejo!: (v: Listing[]) => void
+    fetchListings
+      .mockReturnValueOnce(new Promise((r) => (resolverViejo = r)))
+      .mockResolvedValueOnce([anuncio(2)])
+    const user = userEvent.setup()
+    render(<ListingsList />)
+    await user.selectOptions(screen.getByLabelText('Tipo'), 'venta')
+    expect(await screen.findByText('Piso 2')).toBeTruthy()
+    resolverViejo([anuncio(1)])
+    await Promise.resolve()
+    expect(screen.queryByText('Piso 1')).toBeNull()
+    expect(screen.getByText('Piso 2')).toBeTruthy()
   })
 })

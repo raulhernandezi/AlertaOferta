@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchListings, TAMANO_PAGINA, type Orden } from '../lib/listings'
+import type { Filtros } from '../lib/filters'
 import type { Listing } from '../types'
 
 export interface EstadoListado {
@@ -20,17 +21,30 @@ const INICIAL: EstadoListado = {
   hayMas: false,
 }
 
-/** Carga paginada de anuncios. Al cambiar `orden` se reinicia desde la primera página. */
-export function useListings({ orden, tamano = TAMANO_PAGINA }: { orden: Orden; tamano?: number }) {
+/**
+ * Carga paginada de anuncios. Al cambiar `orden` o `filtros` (por identidad: memoizarlos)
+ * se reinicia desde la primera página y se descartan las respuestas pendientes.
+ */
+export function useListings({
+  orden,
+  filtros,
+  tamano = TAMANO_PAGINA,
+}: {
+  orden: Orden
+  filtros?: Filtros
+  tamano?: number
+}) {
   const [estado, setEstado] = useState<EstadoListado>(INICIAL)
   const [ordenActual, setOrdenActual] = useState(orden)
+  const [filtrosActuales, setFiltrosActuales] = useState(filtros)
   const pagina = useRef(0)
   // Identifica la petición vigente para descartar respuestas de órdenes anteriores.
   const peticion = useRef(0)
 
   // Al cambiar el orden se vacía el listado durante el render (sin efecto intermedio).
-  if (orden !== ordenActual) {
+  if (orden !== ordenActual || filtros !== filtrosActuales) {
     setOrdenActual(orden)
+    setFiltrosActuales(filtros)
     setEstado(INICIAL)
   }
 
@@ -39,7 +53,7 @@ export function useListings({ orden, tamano = TAMANO_PAGINA }: { orden: Orden; t
     async (n: number, reiniciar: boolean) => {
       const id = ++peticion.current
       try {
-        const nuevos = await fetchListings({ orden, pagina: n, tamano })
+        const nuevos = await fetchListings({ orden, filtros, pagina: n, tamano })
         if (id !== peticion.current) return
         pagina.current = n
         setEstado((e) => ({
@@ -55,7 +69,7 @@ export function useListings({ orden, tamano = TAMANO_PAGINA }: { orden: Orden; t
         setEstado((s) => ({ ...s, cargando: false, cargandoMas: false, error: mensaje }))
       }
     },
-    [orden, tamano],
+    [orden, filtros, tamano],
   )
 
   useEffect(() => {

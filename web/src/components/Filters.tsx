@@ -1,0 +1,192 @@
+import { useEffect, useRef, useState } from 'react'
+import { contarActivos, FUENTES, type Filtros, type Tipo } from '../lib/filters'
+
+const RETARDO_MS = 400
+
+/** Campo que aplica su valor tras una pausa al escribir (evita una consulta por pulsación). */
+function Campo({
+  id,
+  etiqueta,
+  valor,
+  onCambio,
+  tipo = 'text',
+  placeholder,
+}: {
+  id: string
+  etiqueta: string
+  valor: string
+  onCambio: (v: string) => void
+  tipo?: 'text' | 'number' | 'search'
+  placeholder?: string
+}) {
+  const [borrador, setBorrador] = useState(valor)
+  const ultimoEmitido = useRef(valor)
+  const onCambioRef = useRef(onCambio)
+  useEffect(() => {
+    onCambioRef.current = onCambio
+  })
+
+  // Cambios externos (limpiar filtros, navegar en el historial) actualizan el borrador.
+  useEffect(() => {
+    if (valor !== ultimoEmitido.current) {
+      ultimoEmitido.current = valor
+      setBorrador(valor)
+    }
+  }, [valor])
+
+  useEffect(() => {
+    if (borrador === ultimoEmitido.current) return
+    const t = setTimeout(() => {
+      ultimoEmitido.current = borrador
+      onCambioRef.current(borrador)
+    }, RETARDO_MS)
+    return () => clearTimeout(t)
+  }, [borrador])
+
+  return (
+    <div className="filtro">
+      <label htmlFor={id}>{etiqueta}</label>
+      <input
+        id={id}
+        type={tipo}
+        min={tipo === 'number' ? 0 : undefined}
+        inputMode={tipo === 'number' ? 'numeric' : undefined}
+        placeholder={placeholder}
+        value={borrador}
+        onChange={(e) => setBorrador(e.target.value)}
+      />
+    </div>
+  )
+}
+
+const aNumero = (v: string): number | null => {
+  const n = Number(v)
+  return v.trim() === '' || !Number.isFinite(n) || n < 0 ? null : n
+}
+const deNumero = (n: number | null) => (n == null ? '' : String(n))
+
+interface Props {
+  filtros: Filtros
+  onCambio: (cambios: Partial<Filtros>) => void
+  onLimpiar: () => void
+  /** Total de resultados (null mientras se calcula o si falla). */
+  total: number | null
+}
+
+export default function Filters({ filtros: f, onCambio, onLimpiar, total }: Props) {
+  const activos = contarActivos(f)
+  return (
+    <form className="filtros" aria-label="Filtros" onSubmit={(e) => e.preventDefault()}>
+      <div className="filtros-rejilla">
+        <div className="filtro">
+          <label htmlFor="f-tipo">Tipo</label>
+          <select
+            id="f-tipo"
+            value={f.tipo}
+            onChange={(e) => onCambio({ tipo: e.target.value as Tipo })}
+          >
+            <option value="">Venta y subasta</option>
+            <option value="venta">Venta</option>
+            <option value="subasta">Subasta</option>
+          </select>
+        </div>
+        <div className="filtro">
+          <label htmlFor="f-fuente">Fuente</label>
+          <select
+            id="f-fuente"
+            value={f.fuente}
+            onChange={(e) => onCambio({ fuente: e.target.value })}
+          >
+            <option value="">Todas</option>
+            {FUENTES.map((o) => (
+              <option key={o.valor} value={o.valor}>
+                {o.etiqueta}
+              </option>
+            ))}
+          </select>
+        </div>
+        <Campo
+          id="f-provincia"
+          etiqueta="Provincia"
+          valor={f.provincia}
+          onCambio={(v) => onCambio({ provincia: v })}
+        />
+        <Campo
+          id="f-municipio"
+          etiqueta="Municipio"
+          valor={f.municipio}
+          onCambio={(v) => onCambio({ municipio: v })}
+        />
+        <Campo
+          id="f-pmin"
+          etiqueta="Precio mínimo (€)"
+          tipo="number"
+          valor={deNumero(f.precioMin)}
+          onCambio={(v) => onCambio({ precioMin: aNumero(v) })}
+        />
+        <Campo
+          id="f-pmax"
+          etiqueta="Precio máximo (€)"
+          tipo="number"
+          valor={deNumero(f.precioMax)}
+          onCambio={(v) => onCambio({ precioMax: aNumero(v) })}
+        />
+        <Campo
+          id="f-desc"
+          etiqueta="Descuento mínimo (%)"
+          tipo="number"
+          valor={deNumero(f.descuentoMin)}
+          onCambio={(v) => onCambio({ descuentoMin: aNumero(v) })}
+        />
+        <div className="filtro">
+          <label htmlFor="f-hab">Habitaciones</label>
+          <select
+            id="f-hab"
+            value={deNumero(f.habitaciones)}
+            onChange={(e) => onCambio({ habitaciones: aNumero(e.target.value) })}
+          >
+            <option value="">Cualquiera</option>
+            {[1, 2, 3, 4].map((n) => (
+              <option key={n} value={n}>
+                {`${n} o más`}
+              </option>
+            ))}
+          </select>
+        </div>
+        <Campo
+          id="f-texto"
+          etiqueta="Buscar texto"
+          tipo="search"
+          placeholder="Título, descripción o municipio"
+          valor={f.texto}
+          onCambio={(v) => onCambio({ texto: v })}
+        />
+        <div className="filtro filtro-check">
+          <label>
+            <input
+              type="checkbox"
+              checked={f.soloCesionRemate}
+              onChange={(e) => onCambio({ soloCesionRemate: e.target.checked })}
+            />
+            Solo cesión de remate
+          </label>
+        </div>
+      </div>
+      <div className="filtros-pie">
+        <span role="status" className="filtros-total">
+          {total == null
+            ? 'Contando resultados…'
+            : `${total} ${total === 1 ? 'resultado' : 'resultados'}`}
+        </span>
+        <button
+          type="button"
+          className="boton boton-secundario"
+          disabled={activos === 0}
+          onClick={onLimpiar}
+        >
+          Limpiar filtros{activos > 0 ? ` (${activos})` : ''}
+        </button>
+      </div>
+    </form>
+  )
+}

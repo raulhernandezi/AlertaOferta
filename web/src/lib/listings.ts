@@ -1,5 +1,6 @@
 import { supabase } from './supabase'
 import type { Listing } from '../types'
+import { aplicarFiltros, FILTROS_VACIOS, type Filtros } from './filters'
 
 export type Orden = 'fecha' | 'descuento' | 'precio'
 
@@ -20,24 +21,21 @@ const CRITERIO: Record<Orden, { columna: string; ascendente: boolean }> = {
 
 export interface OpcionesListado {
   orden: Orden
+  filtros?: Filtros
   pagina: number
   tamano?: number
 }
 
-/**
- * Pide una página de anuncios. Punto de extensión para los filtros (AO-14):
- * añadir aquí los `.eq()/.gte()/...` antes del `.order()`.
- */
+/** Pide una página de anuncios que cumplan los filtros (ver `lib/filters.ts`). */
 export async function fetchListings({
   orden,
+  filtros = FILTROS_VACIOS,
   pagina,
   tamano = TAMANO_PAGINA,
 }: OpcionesListado): Promise<Listing[]> {
   const { columna, ascendente } = CRITERIO[orden]
   const desde = pagina * tamano
-  const { data, error } = await supabase
-    .from('listings')
-    .select('*')
+  const { data, error } = await aplicarFiltros(supabase.from('listings').select('*'), filtros)
     .order(columna, { ascending: ascendente, nullsFirst: false })
     // Desempate estable: sin él, la paginación puede repetir u omitir filas empatadas.
     .order('source', { ascending: true })
@@ -45,4 +43,14 @@ export async function fetchListings({
     .range(desde, desde + tamano - 1)
   if (error) throw new Error(error.message)
   return (data ?? []) as Listing[]
+}
+
+/** Total de anuncios que cumplen los filtros (consulta `count` sin traer filas). */
+export async function countListings(filtros: Filtros = FILTROS_VACIOS): Promise<number> {
+  const { count, error } = await aplicarFiltros(
+    supabase.from('listings').select('*', { count: 'exact', head: true }),
+    filtros,
+  )
+  if (error) throw new Error(error.message)
+  return count ?? 0
 }

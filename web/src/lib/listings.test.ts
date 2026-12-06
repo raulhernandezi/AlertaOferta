@@ -4,17 +4,21 @@ const consulta = vi.hoisted(() => {
   const llamadas: [string, unknown[]][] = []
   const resultado = { data: [] as unknown[], error: null as { message: string } | null }
   const builder: Record<string, unknown> = {}
-  for (const m of ['select', 'order', 'range']) {
+  for (const m of ['select', 'order', 'range', 'eq', 'gte', 'lte', 'ilike', 'or']) {
     builder[m] = (...args: unknown[]) => {
       llamadas.push([m, args])
       return m === 'range' ? Promise.resolve(resultado) : builder
     }
   }
+  // Consulta de recuento (`select(..., { head: true })`): se espera directamente.
+  builder.then = (ok: (v: unknown) => unknown, ko: (e: unknown) => unknown) =>
+    Promise.resolve({ count: 42, error: resultado.error }).then(ok, ko)
   return { llamadas, resultado, from: vi.fn(() => builder) }
 })
 vi.mock('./supabase', () => ({ supabase: { from: consulta.from } }))
 
-import { fetchListings } from './listings'
+import { countListings, fetchListings } from './listings'
+import { FILTROS_VACIOS } from './filters'
 
 beforeEach(() => {
   consulta.llamadas.length = 0
@@ -48,5 +52,47 @@ describe('fetchListings', () => {
   it('lanza un error con el mensaje de Supabase', async () => {
     consulta.resultado.error = { message: 'boom' }
     await expect(fetchListings({ orden: 'fecha', pagina: 0 })).rejects.toThrow('boom')
+  })
+
+  it('aplica los filtros en Supabase antes de ordenar y paginar', async () => {
+    await fetchListings({
+      orden: 'fecha',
+      pagina: 0,
+      filtros: {
+        ...FILTROS_VACIOS,
+        tipo: 'subasta',
+        provincia: 'Madrid',
+        precioMax: 90000,
+        descuentoMin: 20,
+        habitaciones: 3,
+        soloCesionRemate: true,
+      },
+    })
+    const nombres = consulta.llamadas.map(([m]) => m)
+    expect(nombres.indexOf('order')).toBeGreaterThan(nombres.lastIndexOf('eq'))
+    expect(consulta.llamadas).toEqual(
+      expect.arrayContaining([
+        ['eq', ['is_auction', true]],
+        ['ilike', ['provincia', '%Madrid%']],
+        ['lte', ['effective_price', 90000]],
+        ['gte', ['discount', 0.2]],
+        ['gte', ['rooms', 3]],
+        ['eq', ['is_cesion_remate', true]],
+      ]),
+    )
+  })
+})
+
+describe('countListings', () => {
+  it('devuelve el recuento aplicando los mismos filtros', async () => {
+    const total = await countListings({ ...FILTROS_VACIOS, fuente: 'boe' })
+    expect(total).toBe(42)
+    expect(consulta.llamadas[0]).toEqual(['select', ['*', { count: 'exact', head: true }]])
+    expect(consulta.llamadas).toContainEqual(['eq', ['source', 'boe']])
+  })
+
+  it('lanza un error con el mensaje de Supabase', async () => {
+    consulta.resultado.error = { message: 'boom' }
+    await expect(countListings()).rejects.toThrow('boom')
   })
 })
