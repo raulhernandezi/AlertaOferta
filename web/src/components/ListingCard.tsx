@@ -1,6 +1,8 @@
 import { formatEuros, formatNumero, formatPorcentaje } from '../lib/format'
 import type { Listing } from '../types'
 import { badgesDe } from '../lib/badges'
+import { urlSegura } from '../lib/detalleDatos'
+import { abrirDetalle, urlConAnuncio } from '../lib/detalle'
 import FavoriteButton from './FavoriteButton'
 import FavoritedBy from './FavoritedBy'
 
@@ -38,8 +40,8 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
           </ul>
         )}
         <h3>
-          {a.url ? (
-            <a href={a.url} target="_blank" rel="noopener noreferrer">
+          {urlSegura(a.url) ? (
+            <a href={urlSegura(a.url)!}target="_blank" rel="noopener noreferrer">
               {titulo}
             </a>
           ) : (
@@ -57,6 +59,17 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
             .filter(Boolean)
             .join(' · ') || 'Sin datos de superficie'}
         </p>
+        <a
+          className="boton tarjeta-detalle"
+          href={urlConAnuncio(a)}
+          onClick={(e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
+            e.preventDefault()
+            abrirDetalle(a)
+          }}
+        >
+          Ver detalle
+        </a>
         <FavoritedBy source={a.source} sourceId={a.source_id} />
       </div>
     </li>
