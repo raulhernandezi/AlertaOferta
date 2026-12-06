@@ -144,6 +144,18 @@ class Storage:
         return self.db.execute(q + " ORDER BY first_seen DESC", (since,)).fetchall()
 
     @_locked
+    def all_ok(self) -> list[sqlite3.Row]:
+        """Todas las filas con status 'ok' (incluye `data`, `first_seen` y `last_seen`)."""
+        return self.db.execute(
+            "SELECT * FROM listings WHERE status='ok' ORDER BY first_seen, source, source_id"
+        ).fetchall()
+
+    @staticmethod
+    def listing_from_row(row: sqlite3.Row) -> Listing:
+        """Reconstruye el Listing guardado en la columna `data`."""
+        return Listing.from_dict(json.loads(row["data"]))
+
+    @_locked
     def commit(self) -> None:
         self.db.commit()
 

@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from typing import Annotated
 
+import httpx
 import typer
 
 from .config import load_config
@@ -13,6 +15,7 @@ from .notify.format import format_listing
 from .notify.telegram import Telegram
 from .runner import run as run_once
 from .storage import Storage
+from .sync import SupabaseSync, SyncError, listing_to_row
 from .text import fmt_eur
 
 app = typer.Typer(add_completion=False, help="Alertas de pisos baratos (portales y subastas).")
@@ -117,6 +120,60 @@ def list_cmd(
         )
     typer.echo(f"{len(rows)} registros")
     storage.close()
+
+
+# Cliente HTTP inyectable (los tests usan httpx.MockTransport).
+_http_client: httpx.Client | None = None
+
+
+@app.command("sync")
+def sync_cmd(
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Solo cuenta los anuncios, sin enviar nada")
+    ] = False,
+) -> None:
+    """Sube a Supabase todos los anuncios 'ok' de la base de datos local (carga inicial)."""
+    cfg = load_config()
+    sync = None
+    if not dry_run:
+        sync = SupabaseSync.from_config(cfg, client=_http_client)
+        if sync is None:
+            typer.secho(
+                "Faltan SUPABASE_URL / SUPABASE_SERVICE_KEY en .env: no se puede sincronizar.",
+                fg="red",
+                err=True,
+            )
+            raise typer.Exit(1)
+    storage = Storage(cfg.db_path)
+    try:
+        rows = []
+        for r in storage.all_ok():
+            if not r["data"]:
+                continue
+            listing = Storage.listing_from_row(r)
+            rows.append(
+                listing_to_row(
+                    listing,
+                    "ok",
+                    r["first_seen"],
+                    r["last_seen"],
+                    sumar_cargas=cfg.subastas.sumar_cargas,
+                )
+            )
+    except (json.JSONDecodeError, TypeError) as e:
+        typer.secho(f"Datos locales corruptos: {type(e).__name__}", fg="red", err=True)
+        raise typer.Exit(1) from None
+    finally:
+        storage.close()
+    if sync is None:
+        typer.echo(f"[dry-run] {len(rows)} anuncios se sincronizarían")
+        return
+    try:
+        n = sync.upsert(rows)
+    except SyncError as e:
+        typer.secho(f"Error al sincronizar: {e}", fg="red", err=True)
+        raise typer.Exit(1) from None
+    typer.echo(f"{n} anuncios sincronizados con Supabase")
 
 
 if __name__ == "__main__":
