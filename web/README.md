@@ -25,7 +25,25 @@ Sin `.env.local`, define `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en el en
 ## Variables de entorno
 
 - `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`: obligatorias (clave publishable, pública por diseño).
-- `VITE_BASE`: prefijo de ruta para servir bajo un subpath (p. ej. `/pisos-baratos/` en GitHub Pages). Por defecto `/`.
+- `VITE_BASE`: prefijo de ruta para servir bajo un subpath (p. ej. `/AlertaOferta/` en GitHub Pages). Por defecto `/`.
+
+## Despliegue en GitHub Pages
+
+El workflow `.github/workflows/pages.yml` construye `web/` y lo publica en
+<https://raulhernandezi.github.io/AlertaOferta/> en cada push a `master` que toque `web/**` o el propio
+workflow, y a mano desde Actions (*Run workflow*). Usa `VITE_BASE=/AlertaOferta/`. La app no tiene router:
+el detalle y los filtros viajan en la query string (`?anuncio=`, `?fav=`...), así que funcionan bajo el subpath.
+
+Configuración (una sola vez):
+
+1. Secrets del repositorio (no se escriben en el código):
+   `gh secret set VITE_SUPABASE_URL` y `gh secret set VITE_SUPABASE_ANON_KEY` (te pedirá el valor), o en
+   *Settings → Secrets and variables → Actions → New repository secret*. Si falta alguno, el workflow
+   falla al principio con un mensaje claro.
+2. Habilitar Pages: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
+3. Lanza el workflow (*Actions → Desplegar web en GitHub Pages → Run workflow*) o haz push a `master`.
+
+Si rotas la clave, actualiza el secret y relanza el workflow.
 
 ## Identificación
 
