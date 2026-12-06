@@ -1,6 +1,7 @@
 import { formatEuros, formatNumero, formatPorcentaje } from '../lib/format'
 import type { Listing } from '../types'
 import { badgesDe } from '../lib/badges'
+import { abrirDetalle, claveATexto } from '../lib/detalle'
 
 export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
   const precio = a.effective_price ?? a.price
@@ -52,6 +53,17 @@ export default function ListingCard({ anuncio: a }: { anuncio: Listing }) {
             .filter(Boolean)
             .join(' · ') || 'Sin datos de superficie'}
         </p>
+        <a
+          className="boton tarjeta-detalle"
+          href={`?anuncio=${encodeURIComponent(claveATexto(a))}`}
+          onClick={(e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return
+            e.preventDefault()
+            abrirDetalle(a)
+          }}
+        >
+          Ver detalle
+        </a>
       </div>
     </li>
   )

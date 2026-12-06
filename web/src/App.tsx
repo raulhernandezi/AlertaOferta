@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ListingsList from './components/ListingsList'
+import ListingDetailHost from './components/ListingDetailHost'
 import NamePrompt from './components/NamePrompt'
 import { useUser } from './hooks/useUser'
 
@@ -36,6 +37,7 @@ export default function App() {
         <main className="contenedor">
           <h2>Anuncios</h2>
           <ListingsList />
+          <ListingDetailHost />
         </main>
       )}
     </>
