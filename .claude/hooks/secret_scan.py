@@ -56,6 +56,18 @@ def main() -> int:
     d = re.search(r"-C\s+(\S+)", opciones)
     cwd = d.group(1) if d else None
     diffs = []
+    # Cadenas como `git add -A && git commit`: el índice aún no refleja el `add`, así que se mira también
+    # el árbol de trabajo completo (cambios y ficheros nuevos sin seguimiento) frente a HEAD.
+    if m_commit and re.search(r"\bgit(?:\s+-\S+(?:\s+\S+)?)*\s+add\b", comando):
+        diffs.append(git("diff", "HEAD", "-U0", cwd=cwd))
+        for nuevo in git("ls-files", "-o", "--exclude-standard", cwd=cwd).splitlines():
+            try:
+                ruta = os.path.join(cwd or ".", nuevo)
+                if os.path.getsize(ruta) < 1_000_000:
+                    with open(ruta, encoding="utf-8", errors="ignore") as f:
+                        diffs.append(f"+++ b/{nuevo}\n" + "".join("+" + x for x in f))
+            except OSError:
+                pass
     if m_commit:
         diffs.append(git("diff", "--cached", "-U0", cwd=cwd))
         if re.search(r"\s-\w*a\w*\b|--all\b", comando):  # commit -a / -am
@@ -65,6 +77,13 @@ def main() -> int:
         diffs.append(git("log", "-p", "-U0", "HEAD", "--not", "--remotes", cwd=cwd))
     pats = {**GENERICOS, **patrones_locales()}
     hallazgos, fichero = [], "?"
+    # También la propia línea de comandos (mensaje -m, variables inline): quedaría en el historial y en logs.
+    for nombre, pat in pats.items():
+        try:
+            if re.search(pat, comando):
+                hallazgos.append(f"(línea de comandos): {nombre}")
+        except re.error:
+            pass
     for linea in "\n".join(diffs).splitlines():
         if linea.startswith("+++ b/"):
             fichero = linea[6:]

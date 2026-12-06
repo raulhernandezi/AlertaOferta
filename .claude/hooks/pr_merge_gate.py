@@ -17,6 +17,13 @@ def main() -> int:
     except ValueError:
         return 0
     comando = (datos.get("tool_input") or {}).get("command", "")
+    # Atajos por la API de GitHub para mergear: no se pueden comprobar, se rechazan.
+    if re.search(r"\bgh\s+api\b[^\n;&|]*pulls/\d+/merge", comando):
+        print(
+            "pr_merge_gate: no mergees por `gh api`; usa `gh pr merge <n>` para que se compruebe el CI.",
+            file=sys.stderr,
+        )
+        return 2
     # `gh [opciones] pr merge`, también tras ; && | saltos de línea, `bash -c "…"` o comillas. No salta con
     # `echo gh pr merge` (la palabra gh debe abrir el comando).
     m = re.search(
