@@ -39,6 +39,24 @@ interface EstadoHistorial {
 /** Copia en memoria del anuncio abierto desde la tarjeta: se muestra mientras llega el fresco. */
 let precargado: Listing | null = null
 
+/** Posición del listado y elemento que abrió el detalle, para recuperarlos al volver. */
+let contexto: { scrollY: number; foco: HTMLElement | null } | null = null
+
+function guardarContexto() {
+  const activo = document.activeElement
+  contexto = {
+    scrollY: window.scrollY,
+    foco: activo instanceof HTMLElement && activo !== document.body ? activo : null,
+  }
+}
+
+/** Devuelve (una sola vez) lo guardado al abrir el detalle; null si se llegó por enlace directo. */
+export function tomarContexto() {
+  const c = contexto
+  contexto = null
+  return c
+}
+
 function avisar() {
   window.dispatchEvent(new Event(EVENTO_DETALLE))
 }
@@ -46,6 +64,7 @@ function avisar() {
 /** Abre el detalle añadiendo una entrada al historial (el botón Atrás lo cierra). */
 export function abrirDetalle(anuncio: Listing) {
   precargado = anuncio
+  guardarContexto()
   const estado: EstadoHistorial = { detalleAbierto: true }
   window.history.pushState(estado, '', urlConAnuncio(anuncio))
   avisar()

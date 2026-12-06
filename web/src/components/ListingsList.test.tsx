@@ -66,7 +66,10 @@ describe('ListingsList', () => {
     expect(t.getByText(/80 m² · 1250 €\/m² · 3 hab\./)).toBeTruthy()
     expect(t.getByText('25 % bajo mercado')).toBeTruthy()
     expect(t.getByText(/Getafe, Madrid/)).toBeTruthy()
-    expect(t.getByRole('img', { name: 'Piso 1' })).toBeTruthy()
+    const img = tarjeta.querySelector('img')
+    expect(img?.getAttribute('alt')).toBe('') // decorativa: el título ya es el texto del enlace
+    expect(img?.getAttribute('src')).toBeTruthy()
+    expect(t.getByRole('heading', { level: 2, name: 'Piso 1' })).toBeTruthy()
   })
 
   it('usa un placeholder si no hay foto y muestra los badges', async () => {
