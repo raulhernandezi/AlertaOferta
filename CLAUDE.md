@@ -155,6 +155,22 @@ scraper (service key) ──▶ Supabase Postgres ◀── web/ (anon key) ─�
   <https://raulhernandezi.github.io/AlertaOferta/>. Keep real URLs/keys out of the repo; docs use placeholders.
   **Scraper** (`scraper.yml`, AO-22): runs `uv run pisos run` on `schedule` only (`17 8-23/3 * * *`, `timezone: Europe/Madrid`; no `workflow_dispatch`, never `pull_request*`), with secrets `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`; `concurrency: scraper` (no cancel), `timeout-minutes: 45`, no `-v` (public logs). secrets are in step-level `env` only; the runner notifies on source/Supabase errors and a `failure() || cancelled()` step notifies on any failure (may duplicate); a separate `keepalive` job (`gh workflow enable`, the only one with `actions: write`) mitigates the 60-day schedule auto-disable (unofficial). The local WSL cron must be off. `docs/spike-scraper-en-actions.md` is the research behind it.
 
+## Claude Code workflow (`.claude/`)
+
+Tasks come from Jira (project AO) and run through agents; the procedures live in versioned skills/agents/hooks:
+
+- **Skills** (`.claude/skills/`): `ciclo-pr` (orchestrator in the main session: pick task → implementer → reviewer →
+  merge when CI is green → Jira "In test" → clean worktrees/branches), `jira-tarea` (implementer steps),
+  `anadir-fuente`, `cambiar-esquema`, `operar-despliegue` (keys/secrets/Pages/scraper cron), `verificar-ui`.
+- **Agents** (`.claude/agents/`): `implementador-jira` (worktree, background, never merges) and `revisor-pr`
+  (comments on the PR, never fixes or merges).
+- **Hooks** (`.claude/settings.json` → `.claude/hooks/`): `pr_merge_gate.py` blocks `gh pr merge` unless the PR's CI is
+  green; `secret_scan.py` blocks `git commit`/`git push` that add keys/tokens (extra project patterns go in
+  `.claude/local/secret_patterns.txt`).
+- **Jira data is NOT in the repo**: URL, cloudId and transition ids live in `.claude/local/jira.md` (git-ignored; agents
+  in worktrees don't see it, so the orchestrator passes it in the prompt). Never write them to versioned files.
+- Claude never uploads secrets (`gh secret set`): the owner does it with `! …` (see `operar-despliegue`).
+
 ## Data files
 
 `data/municipios.csv` and `data/precios_mercado.csv` are generated and committed. `data/precios_manual.csv` is
